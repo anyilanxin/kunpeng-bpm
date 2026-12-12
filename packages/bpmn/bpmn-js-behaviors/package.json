@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/bpmn-js-behaviors",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "orcheng 扩展缺省行为集（XML 卫生/建形补缺省）for @orcheng/bpmn-js",
   "type": "module",
   "main": "src/index.js",

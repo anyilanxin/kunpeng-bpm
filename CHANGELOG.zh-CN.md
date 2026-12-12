@@ -8,6 +8,8 @@
 
 ### Changed
 
+- 全线统一自有命名空间为 `http://anyilanxin.com/orcheng/schema/<域>/<版本>` 形态：BPMN 扩展命名空间为 `http://anyilanxin.com/orcheng/schema/bpmn/1.0`；DMN 扩展命名空间为 `http://anyilanxin.com/orcheng/schema/dmn/1.0`（引擎侧与建模器侧此前形态不一致——现已归一，orcheng 前缀的 DMN 扩展属性可跨建模器-引擎往返保留）；DMN 新建文档缺省 targetNamespace 为 `http://anyilanxin.com/orcheng/schema/dmn`；modeler 标记命名空间为 `http://anyilanxin.com/orcheng/schema/modeler/1.0`；element-templates JSON schema 的 `$id` 为 `http://anyilanxin.com/orcheng/schema/element-templates/1.0`。OMG 与 bpmn.io 标准命名空间不动。携带旧自有命名空间的文档不再被识别。
+- 全部可发布包统一升版 `2026.12.3`（取代 2026.12.2 线；内容实质变更的七包为两个 moddle 描述符、JSON schema、dmn-js、dmn-js-toolbar、linting 与 bpmn-js）。
 - 项目全量改名 **Kunpeng → Orcheng**：npm 作用域由 `@kunpeng-io/*` 换为 `@orcheng/*`（发布包版本统一自 `2026.12.2` 重新起版），携带品牌词的包名同步直换——`@orcheng/orcheng-bpmn-moddle`、`@orcheng/orcheng-dmn-moddle`、`@orcheng/bpmnlint-plugin-orcheng-compat`、`@orcheng/bpm-i18n`（i18n 包按仓内现行名发布）；旧 `@kunpeng-io` 作用域在 npm 上冻结不再维护。
 - BPMN / DMN 扩展命名空间由 `http://anyilanxin.com/schema/kunpeng/1.0` 换为 `http://anyilanxin.com/schema/orcheng/1.0`（属性前缀 `orcheng:`），与引擎侧对齐；旧版本导出的流程图不再被新工具链识别。
 - 仓内全量同步改名：类与模块名、文件与目录名、标识符、i18n 文案与文档中的旧品牌词统一换为 Orcheng。

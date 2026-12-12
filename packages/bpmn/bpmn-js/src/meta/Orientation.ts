@@ -41,7 +41,7 @@ export type ModelOrientation = 'horizontal' | 'vertical';
 export const ORIENTATION_ATTR = 'orcheng:orientation';
 
 /** orcheng 命名空间 URI（resources/orcheng.json 同源；宿主未注册扩展时兜底声明） */
-export const ORCHENG_NS_URI = 'http://anyilanxin.com/schema/orcheng/1.0';
+export const ORCHENG_NS_URI = 'http://anyilanxin.com/orcheng/schema/bpmn/1.0';
 
 export class OrientationService {
   static $inject = ['config', 'eventBus'];

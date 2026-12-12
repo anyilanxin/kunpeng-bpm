@@ -33,7 +33,7 @@ const reports = await linter.lint(xmlString);
 
 ## 平台判定
 
-文档携带 `modeler:executionPlatform` 标记（老线 XML，`xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0"`）时按标记平台取规则集；**未携带（新内核文档）回退缺省平台 `Orcheng Cloud` / `8.3.0`**——任何文档开箱即可校验。
+文档携带 `modeler:executionPlatform` 标记（老线 XML，`xmlns:modeler="http://anyilanxin.com/orcheng/schema/modeler/1.0"`）时按标记平台取规则集；**未携带（新内核文档）回退缺省平台 `Orcheng Cloud` / `8.3.0`**——任何文档开箱即可校验。
 
 ## 构建
 

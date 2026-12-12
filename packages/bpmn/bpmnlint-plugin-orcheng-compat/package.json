@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/bpmnlint-plugin-orcheng-compat",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "A bpmnlint plug-in for orcheng compatibility",
   "main": "index.js",
   "exports": {

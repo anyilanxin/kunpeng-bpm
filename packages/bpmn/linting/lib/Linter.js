@@ -47,9 +47,9 @@ export class Linter {
 
     this._moddle = new BpmnModdle({
       // 二开：将 modeler 命名空间 URI 改为鲲鹏自定义 URI，
-      // 与 orcheng-modeler 导出的 BPMN XML (xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0") 对齐，
+      // 与 orcheng-modeler 导出的 BPMN XML (xmlns:modeler="http://anyilanxin.com/orcheng/schema/modeler/1.0") 对齐，
       // 否则 rootElement.get('modeler:executionPlatform') 解析不到，校验直接返回空数组。
-      modeler: { ...modelerModdle, uri: 'http://anyilanxin.com/schema/modeler/1.0' },
+      modeler: { ...modelerModdle, uri: 'http://anyilanxin.com/orcheng/schema/modeler/1.0' },
 
       ...{ orcheng: orchengModdle }
     });

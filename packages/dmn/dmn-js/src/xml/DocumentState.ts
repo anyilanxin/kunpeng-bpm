@@ -41,7 +41,7 @@ export class DmnDocumentState {
   /** 新建空文档：主图 DI 骨架（新元素的 DI 节点挂接点），DRG 空集 */
   createEmpty(): void {
     this.resetIds();
-    const definitions = this.dmnFactory.createDefinitions('http://anyilanxin.com/schema/dmn');
+    const definitions = this.dmnFactory.createDefinitions('http://anyilanxin.com/orcheng/schema/dmn');
     definitions.dmnDI?.diagrams.push(this.dmnFactory.createDiagram());
     this.definitions = definitions;
     this.planeTargetId = '';

@@ -24,7 +24,7 @@ export function createInitialBpmn(): string {
   const definitionsId = nextId('Definitions_');
   const processId = nextId('Process_');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0" id="${definitionsId}" targetNamespace="http://bpmn.io/schema/bpmn" exporter="orcheng-modeler" exporterVersion="${APP_VERSION}" modeler:executionPlatform="Orcheng Cloud" modeler:executionPlatformVersion="${APP_VERSION}">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://anyilanxin.com/orcheng/schema/modeler/1.0" id="${definitionsId}" targetNamespace="http://bpmn.io/schema/bpmn" exporter="orcheng-modeler" exporterVersion="${APP_VERSION}" modeler:executionPlatform="Orcheng Cloud" modeler:executionPlatformVersion="${APP_VERSION}">
   <bpmn:process id="${processId}" isExecutable="true">
     <bpmn:startEvent id="StartEvent_1" />
   </bpmn:process>

@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/expression-builtins",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "Collection of builtin Camunda extensions for FEEL",
   "type": "module",
   "sideEffects": false,

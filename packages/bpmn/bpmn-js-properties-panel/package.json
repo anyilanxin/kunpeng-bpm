@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/bpmn-js-properties-panel",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "A simple properties panel for @orcheng/bpmn-js",
   "files": [
     "dist"

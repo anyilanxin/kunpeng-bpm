@@ -27,7 +27,7 @@ function createDefinitions(xml = '') {
       xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
       xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
       xmlns:modeler="http://camunda.org/schema/modeler/1.0"
-      xmlns:orcheng="http://anyilanxin.com/schema/orcheng/1.0"
+      xmlns:orcheng="http://anyilanxin.com/orcheng/schema/bpmn/1.0"
       id="Definitions_1">
       ${ xml }
     </bpmn:definitions>

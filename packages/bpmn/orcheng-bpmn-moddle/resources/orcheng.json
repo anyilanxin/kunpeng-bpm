@@ -1,7 +1,7 @@
 {
   "name": "orcheng",
   "prefix": "orcheng",
-  "uri": "http://anyilanxin.com/schema/orcheng/1.0",
+  "uri": "http://anyilanxin.com/orcheng/schema/bpmn/1.0",
   "xml": {
     "tagAlias": "lowerCase"
   },
