@@ -74,7 +74,7 @@ export class DmnFactory {
     const dmnDI = this.create<any>({ $type: 'dmndi:DMNDI', diagrams: [] });
     return this.create<any>({
       $type: 'dmn:Definitions',
-      targetNamespace: targetNamespace || 'http://anyilanxin.com/schema/dmn',
+      targetNamespace: targetNamespace || 'http://anyilanxin.com/orcheng/schema/dmn',
       drgElement: [],
       artifact: [],
       dmnDI

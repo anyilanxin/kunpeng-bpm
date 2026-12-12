@@ -21,7 +21,7 @@
  */
 /**
  * 重置画布缺省模板：单决策+单输入/输出空决策表（namespace 遵循内核示例
- * 惯例 anyilanxin.com/schema/dmn；带业务扩展命名空间的宿主应经
+ * 惯例 anyilanxin.com/orcheng/schema/dmn；带业务扩展命名空间的宿主应经
  * `dmnToolbar.resetXml` 覆盖为自家模板）。
  */
 export const DEFAULT_RESET_XML = `<?xml version="1.0" encoding="UTF-8"?>
@@ -29,7 +29,7 @@ export const DEFAULT_RESET_XML = `<?xml version="1.0" encoding="UTF-8"?>
                  xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
                  xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
                  id="Definitions_Reset"
-                 namespace="http://anyilanxin.com/schema/dmn">
+                 namespace="http://anyilanxin.com/orcheng/schema/dmn">
   <dmn:decision id="Decision_Reset" name="Decision 1">
     <dmn:decisionTable id="DecisionTable_Reset">
       <dmn:input id="Input_1">

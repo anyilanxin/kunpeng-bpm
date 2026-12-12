@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema",
-  "$id": "http://anyilanxin.com/schema/element-templates/1.0",
+  "$id": "http://anyilanxin.com/orcheng/schema/element-templates/1.0",
   "title": "Element Template Schema",
   "definitions": {
     "properties": {

@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/dmn-js-properties-panel",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "A properties panel for @orcheng/dmn-js",
   "files": [
     "dist"

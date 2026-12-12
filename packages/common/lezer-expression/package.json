@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/lezer-expression",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "Lezer-based FEEL grammar",
   "type": "module",
   "source": "./src/index.js",

@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/form-js-react",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "form-js 动态表单 React 渲染器（antd 直绑，校验单一事实源为 @orcheng/form-js 引擎）",
   "license": "GPL-2.0-only WITH Classpath-exception-2.0",
   "type": "module",

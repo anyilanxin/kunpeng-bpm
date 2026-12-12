@@ -1,6 +1,6 @@
 {
   "name": "@orcheng/expression-editor",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "Editor for FEEL expressions.",
   "type": "module",
   "main": "./dist/index.js",
