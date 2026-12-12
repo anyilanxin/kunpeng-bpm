@@ -58,7 +58,7 @@ import {
   spanStart,
   withSpan
 } from '../util/PoolGeometry';
-import { trimResizeHandles } from '@kunpeng-io/kernel-shared';
+import { trimResizeHandles } from '@orcheng/kernel-shared';
 
 export class LaneBandBehavior extends CommandInterceptor {
   static $inject = ['eventBus', 'modeling', 'orientationService', 'canvas'];

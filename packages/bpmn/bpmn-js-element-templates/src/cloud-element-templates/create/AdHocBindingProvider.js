@@ -2,7 +2,7 @@ import { ensureExtension } from '../CreateHelper';
 import { getDefaultValue } from '../Helper';
 
 /**
- * Provider for the `kunpeng:adHoc` binding. Ensures a single kunpeng:AdHoc extension
+ * Provider for the `orcheng:adHoc` binding. Ensures a single orcheng:AdHoc extension
  * element exists and sets the configured property on it.
  */
 export default class AdHocBindingProvider {
@@ -14,7 +14,7 @@ export default class AdHocBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const adHoc = ensureExtension(element, 'kunpeng:AdHoc', bpmnFactory);
+    const adHoc = ensureExtension(element, 'orcheng:AdHoc', bpmnFactory);
 
     adHoc.set(propertyName, value);
   }

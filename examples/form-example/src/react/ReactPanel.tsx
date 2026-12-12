@@ -4,10 +4,10 @@ import { Button, ConfigProvider } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import zhCN from 'antd/locale/zh_CN';
-import { FormEngine } from '@kunpeng-io/form-js';
-import type { FormData, FormSchema, FormValidationResult } from '@kunpeng-io/form-js';
-import { FormRenderer } from '@kunpeng-io/form-js-react';
-import type { FormRendererHandle } from '@kunpeng-io/form-js-react';
+import { FormEngine } from '@orcheng/form-js';
+import type { FormData, FormSchema, FormValidationResult } from '@orcheng/form-js';
+import { FormRenderer } from '@orcheng/form-js-react';
+import type { FormRendererHandle } from '@orcheng/form-js-react';
 import { demoSchema } from '../schema';
 
 dayjs.locale('zh-cn');

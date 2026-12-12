@@ -21,7 +21,7 @@ export default class TaskScheduleBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const taskSchedule = ensureExtension(element, 'kunpeng:TaskSchedule', bpmnFactory);
+    const taskSchedule = ensureExtension(element, 'orcheng:TaskSchedule', bpmnFactory);
 
     taskSchedule.set(propertyName, value);
   }

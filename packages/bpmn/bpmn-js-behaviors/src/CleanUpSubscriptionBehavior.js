@@ -1,14 +1,14 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
 import { getExtensionElementsList, removeExtensionElements } from './util/ExtensionElementsUtil.js';
 
 /**
- * Kunpeng BPMN behavior ensuring that kunpeng:subscription is removed from bpmn:Message
+ * Orcheng BPMN behavior ensuring that orcheng:subscription is removed from bpmn:Message
  * when it has no properties anymore.
  */
 export default class CleanUpSubscriptionBehavior extends CommandInterceptor {
@@ -73,7 +73,7 @@ function getMessageEventDefinition(event) {
 }
 
 function getSubscription(message) {
-  return getExtensionElementsList(message, 'kunpeng:Subscription')[ 0 ];
+  return getExtensionElementsList(message, 'orcheng:Subscription')[ 0 ];
 }
 
 function hasNoProperties(element) {

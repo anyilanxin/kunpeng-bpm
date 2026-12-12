@@ -1,4 +1,4 @@
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 
 import {
   findExtension,
@@ -16,7 +16,7 @@ import {
   createInputParameter,
   createOutputParameter,
   createTaskHeader,
-  createKunpengProperty,
+  createOrchengProperty,
   shouldUpdate,
 } from '../CreateHelper';
 
@@ -25,19 +25,19 @@ import { find, without } from 'min-dash';
 import {
   MESSAGE_BINDING_TYPES,
   MESSAGE_PROPERTY_TYPE,
-  MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE,
+  MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE,
   SIGNAL_PROPERTY_TYPE,
   TIMER_EVENT_DEFINITION_PROPERTY_TYPE,
   TASK_DEFINITION_TYPES,
-  KUNPENG_CALLED_DECISION,
-  KUNPENG_CALLED_ELEMENT,
-  KUNPENG_LINKED_RESOURCE_PROPERTY,
-  KUNPENG_SCRIPT_TASK,
-  KUNPENG_FORM_DEFINITION,
-  KUNPENG_ASSIGNMENT_DEFINITION,
-  KUNPENG_PRIORITY_DEFINITION,
-  KUNPENG_AD_HOC,
-  KUNPENG_TASK_SCHEDULE,
+  ORCHENG_CALLED_DECISION,
+  ORCHENG_CALLED_ELEMENT,
+  ORCHENG_LINKED_RESOURCE_PROPERTY,
+  ORCHENG_SCRIPT_TASK,
+  ORCHENG_FORM_DEFINITION,
+  ORCHENG_ASSIGNMENT_DEFINITION,
+  ORCHENG_PRIORITY_DEFINITION,
+  ORCHENG_AD_HOC,
+  ORCHENG_TASK_SCHEDULE,
 } from '../util/bindingTypes';
 
 import { getTaskDefinitionPropertyName } from '../util/taskDefinition';
@@ -47,12 +47,12 @@ import { removeMessage, removeSignal } from '../util/rootElementUtil';
 import { isExpression, createExpression } from '../util/bpmnExpressionUtil';
 
 /**
- * @typedef {import('@kunpeng-io/bpmn-js/lib/model/Types').Element} Element
+ * @typedef {import('@orcheng/bpmn-js/lib/model/Types').Element} Element
  */
 
 /**
- * Applies an element template to an element. Sets `kunpeng:modelerTemplate` and
- * `kunpeng:modelerTemplateVersion`.
+ * Applies an element template to an element. Sets `orcheng:modelerTemplate` and
+ * `orcheng:modelerTemplateVersion`.
  */
 export default class ChangeElementTemplateHandler {
   constructor(
@@ -89,11 +89,11 @@ export default class ChangeElementTemplateHandler {
 
     let element = context.element;
 
-    // update kunpeng:modelerTemplate attribute
-    this._updateKunpengModelerTemplate(element, newTemplate);
+    // update orcheng:modelerTemplate attribute
+    this._updateOrchengModelerTemplate(element, newTemplate);
 
-    // update kunpeng:modelerTemplateIcon
-    this._updateKunpengModelerTemplateIcon(element, newTemplate);
+    // update orcheng:modelerTemplateIcon
+    this._updateOrchengModelerTemplateIcon(element, newTemplate);
 
     // update element type
     element = context.element = this._updateElementType(
@@ -109,21 +109,21 @@ export default class ChangeElementTemplateHandler {
     // update properties
     this._updateProperties(element, oldTemplate, newTemplate);
 
-    // update kunpeng:TaskDefinition
-    this._updateKunpengTaskDefinition(element, oldTemplate, newTemplate);
+    // update orcheng:TaskDefinition
+    this._updateOrchengTaskDefinition(element, oldTemplate, newTemplate);
 
-    // update kunpeng:Input and kunpeng:Output properties
-    this._updateKunpengInputOutputParameterProperties(
+    // update orcheng:Input and orcheng:Output properties
+    this._updateOrchengInputOutputParameterProperties(
       element,
       oldTemplate,
       newTemplate,
     );
 
-    // update kunpeng:Header properties
-    this._updateKunpengTaskHeaderProperties(element, oldTemplate, newTemplate);
+    // update orcheng:Header properties
+    this._updateOrchengTaskHeaderProperties(element, oldTemplate, newTemplate);
 
-    // update kunpeng:Property properties
-    this._updateKunpengPropertyProperties(element, oldTemplate, newTemplate);
+    // update orcheng:Property properties
+    this._updateOrchengPropertyProperties(element, oldTemplate, newTemplate);
 
     this._updateMessage(element, oldTemplate, newTemplate);
 
@@ -131,7 +131,7 @@ export default class ChangeElementTemplateHandler {
 
     this._updateTimerEventDefinition(element, oldTemplate, newTemplate);
 
-    this._updateKunpengModelerTemplateOnReferencedElement(
+    this._updateOrchengModelerTemplateOnReferencedElement(
       element,
       oldTemplate,
       newTemplate,
@@ -143,17 +143,17 @@ export default class ChangeElementTemplateHandler {
 
     this._updateCalledDecision(element, oldTemplate, newTemplate);
 
-    this._updateKunpengFormDefinition(element, oldTemplate, newTemplate);
+    this._updateOrchengFormDefinition(element, oldTemplate, newTemplate);
 
     this._updateScriptTask(element, oldTemplate, newTemplate);
 
-    this._updateKunpengAssignmentDefinition(element, oldTemplate, newTemplate);
+    this._updateOrchengAssignmentDefinition(element, oldTemplate, newTemplate);
 
-    this._updateKunpengPriorityDefinition(element, oldTemplate, newTemplate);
+    this._updateOrchengPriorityDefinition(element, oldTemplate, newTemplate);
 
     this._updateAdHoc(element, oldTemplate, newTemplate);
 
-    this._updateKunpengTaskSchedule(element, oldTemplate, newTemplate);
+    this._updateOrchengTaskSchedule(element, oldTemplate, newTemplate);
   }
 
   _getOrCreateExtensionElements(
@@ -181,18 +181,18 @@ export default class ChangeElementTemplateHandler {
   }
 
   /**
-   * Update kunpeng:modelerTemplate property.
+   * Update orcheng:modelerTemplate property.
    *
    * @param {Element} element
    * @param {Object} [newTemplate]
    */
-  _updateKunpengModelerTemplate(element, newTemplate) {
+  _updateOrchengModelerTemplate(element, newTemplate) {
     const modeling = this._modeling;
 
     if (!newTemplate) {
       modeling.updateProperties(element, {
-        'kunpeng:modelerTemplate': undefined,
-        'kunpeng:modelerTemplateVersion': undefined,
+        'orcheng:modelerTemplate': undefined,
+        'orcheng:modelerTemplateVersion': undefined,
       });
 
       return;
@@ -206,24 +206,24 @@ export default class ChangeElementTemplateHandler {
       getTemplateVersion(element) !== newVersion
     ) {
       modeling.updateProperties(element, {
-        'kunpeng:modelerTemplate': newId,
-        'kunpeng:modelerTemplateVersion': newVersion,
+        'orcheng:modelerTemplate': newId,
+        'orcheng:modelerTemplateVersion': newVersion,
       });
     }
   }
 
   /**
-   * Update kunpeng:modelerTemplateIcon property.
+   * Update orcheng:modelerTemplateIcon property.
    *
    * @param {Element} element
    * @param {Object} [newTemplate]
    */
-  _updateKunpengModelerTemplateIcon(element, newTemplate) {
+  _updateOrchengModelerTemplateIcon(element, newTemplate) {
     const modeling = this._modeling;
 
     if (!newTemplate) {
       modeling.updateProperties(element, {
-        'kunpeng:modelerTemplateIcon': undefined,
+        'orcheng:modelerTemplateIcon': undefined,
       });
 
       return;
@@ -234,7 +234,7 @@ export default class ChangeElementTemplateHandler {
 
     if (getTemplateIcon(element) !== newIconContents) {
       modeling.updateProperties(element, {
-        'kunpeng:modelerTemplateIcon': newIconContents,
+        'orcheng:modelerTemplateIcon': newIconContents,
       });
     }
   }
@@ -333,30 +333,30 @@ export default class ChangeElementTemplateHandler {
   }
 
   /**
-   * Update `kunpeng:TaskDefinition` properties of specified business object. This
+   * Update `orcheng:TaskDefinition` properties of specified business object. This
    * can only exist in `bpmn:ExtensionElements`.
    *
    * @param {Element} element
    * @param {Object} [oldTemplate]
    * @param {Object} [newTemplate]
    */
-  _updateKunpengTaskDefinition(element, oldTemplate, newTemplate) {
+  _updateOrchengTaskDefinition(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
       bindingTypes: TASK_DEFINITION_TYPES,
-      extensionType: 'kunpeng:TaskDefinition',
+      extensionType: 'orcheng:TaskDefinition',
       getPropertyName: getTaskDefinitionPropertyName,
     });
   }
 
   /**
-   * Update `kunpeng:Input` and `kunpeng:Output` properties of specified business
-   * object. Both can only exist in `kunpeng:ioMapping` which can exist in `bpmn:ExtensionElements`.
+   * Update `orcheng:Input` and `orcheng:Output` properties of specified business
+   * object. Both can only exist in `orcheng:ioMapping` which can exist in `bpmn:ExtensionElements`.
    *
    * @param {Element} element
    * @param {Object} [oldTemplate]
    * @param {Object} [newTemplate]
    */
-  _updateKunpengInputOutputParameterProperties(
+  _updateOrchengInputOutputParameterProperties(
     element,
     oldTemplate,
     newTemplate,
@@ -372,15 +372,15 @@ export default class ChangeElementTemplateHandler {
           newBindingType = newBinding.type;
 
         return (
-          newBindingType === 'kunpeng:input' ||
-          newBindingType === 'kunpeng:output'
+          newBindingType === 'orcheng:input' ||
+          newBindingType === 'orcheng:output'
         );
       });
     }
 
     const businessObject = this._getOrCreateExtensionElements(element);
 
-    let ioMapping = findExtension(businessObject, 'kunpeng:IoMapping');
+    let ioMapping = findExtension(businessObject, 'orcheng:IoMapping');
 
     // (1) remove old mappings if no new specified
     if (!newProperties.length) {
@@ -398,7 +398,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     if (!ioMapping) {
-      ioMapping = bpmnFactory.create('kunpeng:IoMapping');
+      ioMapping = bpmnFactory.create('orcheng:IoMapping');
 
       ioMapping.$parent = businessObject;
 
@@ -411,12 +411,12 @@ export default class ChangeElementTemplateHandler {
       });
     }
 
-    const oldInputs = ioMapping.get('kunpeng:inputParameters')
-      ? ioMapping.get('kunpeng:inputParameters').slice()
+    const oldInputs = ioMapping.get('orcheng:inputParameters')
+      ? ioMapping.get('orcheng:inputParameters').slice()
       : [];
 
-    const oldOutputs = ioMapping.get('kunpeng:outputParameters')
-      ? ioMapping.get('kunpeng:outputParameters').slice()
+    const oldOutputs = ioMapping.get('orcheng:outputParameters')
+      ? ioMapping.get('orcheng:outputParameters').slice()
       : [];
 
     let propertyName;
@@ -439,7 +439,7 @@ export default class ChangeElementTemplateHandler {
           shouldUpdate(newPropertyValue, newProperty) ||
           shouldKeepValue(inputOrOutput, oldProperty, newProperty)
         ) {
-          if (is(inputOrOutput, 'kunpeng:Input')) {
+          if (is(inputOrOutput, 'orcheng:Input')) {
             remove(oldInputs, inputOrOutput);
           } else {
             remove(oldOutputs, inputOrOutput);
@@ -448,7 +448,7 @@ export default class ChangeElementTemplateHandler {
 
         // (2a) do updates (unless changed)
         if (!shouldKeepValue(inputOrOutput, oldProperty, newProperty)) {
-          if (is(inputOrOutput, 'kunpeng:Input')) {
+          if (is(inputOrOutput, 'orcheng:Input')) {
             properties = {
               source: newPropertyValue,
             };
@@ -468,7 +468,7 @@ export default class ChangeElementTemplateHandler {
 
       // (3) add new inputs and outputs (unless optional)
       else if (shouldUpdate(newPropertyValue, newProperty)) {
-        if (newBindingType === 'kunpeng:input') {
+        if (newBindingType === 'orcheng:input') {
           propertyName = 'inputParameters';
 
           newInputOrOutput = createInputParameter(
@@ -527,14 +527,14 @@ export default class ChangeElementTemplateHandler {
   }
 
   /**
-   * Update `kunpeng:Header` properties of specified business
-   * object. Those can only exist in `kunpeng:additionDynamics` which can exist in `bpmn:ExtensionElements`.
+   * Update `orcheng:Header` properties of specified business
+   * object. Those can only exist in `orcheng:additionDynamics` which can exist in `bpmn:ExtensionElements`.
    *
    * @param {Element} element
    * @param {Object} [oldTemplate]
    * @param {Object} [newTemplate]
    */
-  _updateKunpengTaskHeaderProperties(element, oldTemplate, newTemplate) {
+  _updateOrchengTaskHeaderProperties(element, oldTemplate, newTemplate) {
     const bpmnFactory = this._bpmnFactory,
       commandStack = this._commandStack;
 
@@ -545,13 +545,13 @@ export default class ChangeElementTemplateHandler {
         const newBinding = newProperty.binding,
           newBindingType = newBinding.type;
 
-        return newBindingType === 'kunpeng:taskHeader';
+        return newBindingType === 'orcheng:taskHeader';
       });
     }
 
     const businessObject = this._getOrCreateExtensionElements(element);
 
-    let additionDynamics = findExtension(businessObject, 'kunpeng:additionDynamics');
+    let additionDynamics = findExtension(businessObject, 'orcheng:additionDynamics');
 
     // (1) remove old headers if no new specified
     if (!newProperties.length) {
@@ -569,7 +569,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     if (!additionDynamics) {
-      additionDynamics = bpmnFactory.create('kunpeng:additionDynamics');
+      additionDynamics = bpmnFactory.create('orcheng:additionDynamics');
 
       additionDynamics.$parent = businessObject;
 
@@ -582,8 +582,8 @@ export default class ChangeElementTemplateHandler {
       });
     }
 
-    const oldHeaders = additionDynamics.get('kunpeng:values')
-      ? additionDynamics.get('kunpeng:values').slice()
+    const oldHeaders = additionDynamics.get('orcheng:values')
+      ? additionDynamics.get('orcheng:values').slice()
       : [];
 
     newProperties.forEach((newProperty) => {
@@ -644,13 +644,13 @@ export default class ChangeElementTemplateHandler {
   }
 
   /**
-   * Update kunpeng:Property properties of kunpeng:Properties extension element.
+   * Update orcheng:Property properties of orcheng:Properties extension element.
    *
    * @param {Element} element
    * @param {Object} [oldTemplate]
    * @param {Object} [newTemplate]
    */
-  _updateKunpengPropertyProperties(element, oldTemplate, newTemplate) {
+  _updateOrchengPropertyProperties(element, oldTemplate, newTemplate) {
     const bpmnFactory = this._bpmnFactory,
       commandStack = this._commandStack;
 
@@ -661,15 +661,15 @@ export default class ChangeElementTemplateHandler {
         const newBinding = newProperty.binding,
           newBindingType = newBinding.type;
 
-        return newBindingType === 'kunpeng:property';
+        return newBindingType === 'orcheng:property';
       });
     }
 
     const businessObject = this._getOrCreateExtensionElements(element);
 
-    let zeebeProperties = findExtension(businessObject, 'kunpeng:Properties');
+    let zeebeProperties = findExtension(businessObject, 'orcheng:Properties');
 
-    // (1) remove old kunpeng:Properties if no new kunpeng:Property properties
+    // (1) remove old orcheng:Properties if no new orcheng:Property properties
     if (!newProperties.length) {
       if (!zeebeProperties) {
         return;
@@ -685,7 +685,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     if (!zeebeProperties) {
-      zeebeProperties = bpmnFactory.create('kunpeng:Properties');
+      zeebeProperties = bpmnFactory.create('orcheng:Properties');
 
       zeebeProperties.$parent = businessObject;
 
@@ -698,29 +698,29 @@ export default class ChangeElementTemplateHandler {
       });
     }
 
-    const oldKunpengProperties = zeebeProperties.get('properties')
+    const oldOrchengProperties = zeebeProperties.get('properties')
       ? zeebeProperties.get('properties').slice()
       : [];
 
     newProperties.forEach((newProperty) => {
       const oldProperty = findOldProperty(oldTemplate, newProperty),
-        oldKunpengProperty = findBusinessObject(businessObject, newProperty),
+        oldOrchengProperty = findBusinessObject(businessObject, newProperty),
         newPropertyValue = getDefaultValue(newProperty),
         newBinding = newProperty.binding;
 
-      // (2) update old kunpeng:Property
-      if (oldKunpengProperty) {
+      // (2) update old orcheng:Property
+      if (oldOrchengProperty) {
         if (
           shouldUpdate(newPropertyValue, newProperty) ||
-          shouldKeepValue(oldKunpengProperty, oldProperty, newProperty)
+          shouldKeepValue(oldOrchengProperty, oldProperty, newProperty)
         ) {
-          remove(oldKunpengProperties, oldKunpengProperty);
+          remove(oldOrchengProperties, oldOrchengProperty);
         }
 
-        if (!shouldKeepValue(oldKunpengProperty, oldProperty, newProperty)) {
+        if (!shouldKeepValue(oldOrchengProperty, oldProperty, newProperty)) {
           commandStack.execute('element.updateModdleProperties', {
             element,
-            moddleElement: oldKunpengProperty,
+            moddleElement: oldOrchengProperty,
             properties: {
               value: newPropertyValue,
             },
@@ -728,9 +728,9 @@ export default class ChangeElementTemplateHandler {
         }
       }
 
-      // (3) add new kunpeng:Property
+      // (3) add new orcheng:Property
       else if (shouldUpdate(newPropertyValue, newProperty)) {
-        const newProperty = createKunpengProperty(
+        const newProperty = createOrchengProperty(
           newBinding,
           newPropertyValue,
           bpmnFactory,
@@ -748,15 +748,15 @@ export default class ChangeElementTemplateHandler {
       }
     });
 
-    // (4) remove old kunpeng:Property
-    if (oldKunpengProperties.length) {
+    // (4) remove old orcheng:Property
+    if (oldOrchengProperties.length) {
       commandStack.execute('element.updateModdleProperties', {
         element,
         moddleElement: zeebeProperties,
         properties: {
           properties: without(
             zeebeProperties.get('properties'),
-            (zeebeProperty) => oldKunpengProperties.includes(zeebeProperty),
+            (zeebeProperty) => oldOrchengProperties.includes(zeebeProperty),
           ),
         },
       });
@@ -767,8 +767,8 @@ export default class ChangeElementTemplateHandler {
     // update bpmn:Message properties
     this._updateMessageProperties(element, oldTemplate, newTemplate);
 
-    // update bpmn:Message kunpeng:subscription properties
-    this._updateMessageKunpengSubscriptionProperties(
+    // update bpmn:Message orcheng:subscription properties
+    this._updateMessageOrchengSubscriptionProperties(
       element,
       oldTemplate,
       newTemplate,
@@ -1091,13 +1091,13 @@ export default class ChangeElementTemplateHandler {
   }
 
   /**
-   * Update bpmn:Message#kunpeng:subscription properties.
+   * Update bpmn:Message#orcheng:subscription properties.
    *
    * @param {Element} element
    * @param {Object} [oldTemplate]
    * @param {Object} [newTemplate]
    */
-  _updateMessageKunpengSubscriptionProperties(
+  _updateMessageOrchengSubscriptionProperties(
     element,
     oldTemplate,
     newTemplate,
@@ -1110,7 +1110,7 @@ export default class ChangeElementTemplateHandler {
         const oldBinding = oldProperty.binding,
           oldBindingType = oldBinding.type;
 
-        return oldBindingType === MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE;
+        return oldBindingType === MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE;
       });
     }
 
@@ -1119,7 +1119,7 @@ export default class ChangeElementTemplateHandler {
         const newBinding = newProperty.binding,
           newBindingType = newBinding.type;
 
-        return newBindingType === MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE;
+        return newBindingType === MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE;
       });
     }
 
@@ -1172,7 +1172,7 @@ export default class ChangeElementTemplateHandler {
     } else {
       // create new Subscription
       const newSubscription = createElement(
-        'kunpeng:Subscription',
+        'orcheng:Subscription',
         propertiesToSet,
         message,
         this._bpmnFactory,
@@ -1202,7 +1202,7 @@ export default class ChangeElementTemplateHandler {
     );
   }
 
-  _updateKunpengModelerTemplateOnReferencedElement(
+  _updateOrchengModelerTemplateOnReferencedElement(
     element,
     oldTemplate,
     newTemplate,
@@ -1218,7 +1218,7 @@ export default class ChangeElementTemplateHandler {
       getTemplateId(referencedElement) !== newTemplate.id
     ) {
       this._modeling.updateModdleProperties(element, referencedElement, {
-        'kunpeng:modelerTemplate': newTemplate.id,
+        'orcheng:modelerTemplate': newTemplate.id,
       });
     }
   }
@@ -1226,7 +1226,7 @@ export default class ChangeElementTemplateHandler {
   _getSubscription(element, bo) {
     const extensionElements = this._getOrCreateExtensionElements(element, bo);
 
-    const extension = findExtension(extensionElements, 'kunpeng:Subscription');
+    const extension = findExtension(extensionElements, 'orcheng:Subscription');
 
     if (extension) {
       return extension;
@@ -1241,7 +1241,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     const message = this._bpmnFactory.create('bpmn:Message', {
-      'kunpeng:modelerTemplate': template.id,
+      'orcheng:modelerTemplate': template.id,
     });
 
     message.$parent = getRoot(bo);
@@ -1259,7 +1259,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     const signal = this._bpmnFactory.create('bpmn:Signal', {
-      'kunpeng:modelerTemplate': template.id,
+      'orcheng:modelerTemplate': template.id,
     });
 
     signal.$parent = getRoot(bo);
@@ -1299,7 +1299,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     // message is already templated, so we use it
-    if (message && message.get('kunpeng:modelerTemplate')) {
+    if (message && message.get('orcheng:modelerTemplate')) {
       return message;
     }
 
@@ -1324,7 +1324,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     // signal is already templated, so we use it
-    if (signal && signal.get('kunpeng:modelerTemplate')) {
+    if (signal && signal.get('orcheng:modelerTemplate')) {
       return signal;
     }
 
@@ -1339,7 +1339,7 @@ export default class ChangeElementTemplateHandler {
   }
 
   /**
-   * Update `kunpeng:CalledElement` properties of specified business object. This
+   * Update `orcheng:CalledElement` properties of specified business object. This
    * can only exist in `bpmn:ExtensionElements`.
    *
    * @param {Element} element
@@ -1348,14 +1348,14 @@ export default class ChangeElementTemplateHandler {
    */
   _updateCalledElement(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_CALLED_ELEMENT],
-      extensionType: 'kunpeng:CalledElement',
+      bindingTypes: [ORCHENG_CALLED_ELEMENT],
+      extensionType: 'orcheng:CalledElement',
       getPropertyName: (binding) => binding.property,
     });
   }
 
   /**
-   * Update `kunpeng:CalledDecision` properties of specified business object. This
+   * Update `orcheng:CalledDecision` properties of specified business object. This
    * can only exist in `bpmn:ExtensionElements`.
    *
    * @param {djs.model.Base} element
@@ -1364,14 +1364,14 @@ export default class ChangeElementTemplateHandler {
    */
   _updateCalledDecision(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_CALLED_DECISION],
-      extensionType: 'kunpeng:CalledDecision',
+      bindingTypes: [ORCHENG_CALLED_DECISION],
+      extensionType: 'orcheng:CalledDecision',
       getPropertyName: (binding) => binding.property,
     });
   }
 
   /**
-   * Update `kunpeng:Script` properties of specified business object. This
+   * Update `orcheng:Script` properties of specified business object. This
    * can only exist in `bpmn:ExtensionElements`.
    *
    * @param {djs.model.Base} element
@@ -1380,40 +1380,40 @@ export default class ChangeElementTemplateHandler {
    */
   _updateScriptTask(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_SCRIPT_TASK],
-      extensionType: 'kunpeng:Script',
+      bindingTypes: [ORCHENG_SCRIPT_TASK],
+      extensionType: 'orcheng:Script',
       getPropertyName: (binding) => binding.property,
     });
   }
 
-  _updateKunpengAssignmentDefinition(element, oldTemplate, newTemplate) {
+  _updateOrchengAssignmentDefinition(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_ASSIGNMENT_DEFINITION],
-      extensionType: 'kunpeng:AssignmentDefinition',
+      bindingTypes: [ORCHENG_ASSIGNMENT_DEFINITION],
+      extensionType: 'orcheng:AssignmentDefinition',
       getPropertyName: (binding) => binding.property,
     });
   }
 
-  _updateKunpengPriorityDefinition(element, oldTemplate, newTemplate) {
+  _updateOrchengPriorityDefinition(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_PRIORITY_DEFINITION],
-      extensionType: 'kunpeng:PriorityDefinition',
+      bindingTypes: [ORCHENG_PRIORITY_DEFINITION],
+      extensionType: 'orcheng:PriorityDefinition',
       getPropertyName: (binding) => binding.property,
     });
   }
 
   _updateAdHoc(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_AD_HOC],
-      extensionType: 'kunpeng:AdHoc',
+      bindingTypes: [ORCHENG_AD_HOC],
+      extensionType: 'orcheng:AdHoc',
       getPropertyName: (binding) => binding.property,
     });
   }
 
-  _updateKunpengTaskSchedule(element, oldTemplate, newTemplate) {
+  _updateOrchengTaskSchedule(element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_TASK_SCHEDULE],
-      extensionType: 'kunpeng:TaskSchedule',
+      bindingTypes: [ORCHENG_TASK_SCHEDULE],
+      extensionType: 'orcheng:TaskSchedule',
       getPropertyName: (binding) => binding.property,
     });
   }
@@ -1469,7 +1469,7 @@ export default class ChangeElementTemplateHandler {
         const oldBinding = oldProperty.binding,
           oldBindingType = oldBinding.type;
 
-        return oldBindingType === KUNPENG_LINKED_RESOURCE_PROPERTY;
+        return oldBindingType === ORCHENG_LINKED_RESOURCE_PROPERTY;
       });
     }
 
@@ -1478,7 +1478,7 @@ export default class ChangeElementTemplateHandler {
         const newBinding = newProperty.binding,
           newBindingType = newBinding.type;
 
-        return newBindingType === KUNPENG_LINKED_RESOURCE_PROPERTY;
+        return newBindingType === ORCHENG_LINKED_RESOURCE_PROPERTY;
       });
     }
 
@@ -1486,7 +1486,7 @@ export default class ChangeElementTemplateHandler {
 
     let linkedResources = findExtension(
       extensionElements,
-      'kunpeng:LinkedResources',
+      'orcheng:LinkedResources',
     );
 
     // (1) remove properties if no new specified
@@ -1506,7 +1506,7 @@ export default class ChangeElementTemplateHandler {
     }
 
     if (!linkedResources) {
-      linkedResources = bpmnFactory.create('kunpeng:LinkedResources');
+      linkedResources = bpmnFactory.create('orcheng:LinkedResources');
 
       linkedResources.$parent = extensionElements;
 
@@ -1565,7 +1565,7 @@ export default class ChangeElementTemplateHandler {
         };
 
         const newLinkedResource = createElement(
-          'kunpeng:LinkedResource',
+          'orcheng:LinkedResource',
           newProperties,
           extensionElements,
           bpmnFactory,
@@ -1623,10 +1623,10 @@ export default class ChangeElementTemplateHandler {
    * @param {Object} oldTemplate
    * @param {Object} newTemplate
    */
-  _updateKunpengFormDefinition = function (element, oldTemplate, newTemplate) {
+  _updateOrchengFormDefinition = function (element, oldTemplate, newTemplate) {
     this._updateSingleExtensionElement(element, oldTemplate, newTemplate, {
-      bindingTypes: [KUNPENG_FORM_DEFINITION],
-      extensionType: 'kunpeng:FormDefinition',
+      bindingTypes: [ORCHENG_FORM_DEFINITION],
+      extensionType: 'orcheng:FormDefinition',
       getPropertyName: (binding) => binding.property,
     });
   };
@@ -1639,22 +1639,22 @@ export default class ChangeElementTemplateHandler {
    * ```json
    * {
    *   properties: [
-   *    { binding: { type: 'kunpeng:taskDefinition', property: 'type' }, value: 'myTaskType' },
-   *    {binding: { type: 'kunpeng:taskDefinition', property: 'retries' }, value: 3}
+   *    { binding: { type: 'orcheng:taskDefinition', property: 'type' }, value: 'myTaskType' },
+   *    {binding: { type: 'orcheng:taskDefinition', property: 'retries' }, value: 3}
    *   ]
    * }
    *```
    * `getPropertyName` should return `binding.property`.
    *
-   * `bindingTypes` should be an array of binding types to consider, e.g. `['kunpeng:taskDefinition']`.
+   * `bindingTypes` should be an array of binding types to consider, e.g. `['orcheng:taskDefinition']`.
    *
-   * `extensionType` should be the type of the extension element to update, e.g. `'kunpeng:TaskDefinition'`.
+   * `extensionType` should be the type of the extension element to update, e.g. `'orcheng:TaskDefinition'`.
    *
    * The resulting XML will look like this:
    *
    * ```xml
    * <bpmn:extensionElements>
-   *   <kunpeng:taskDefinition type="myTaskType" retries="3" />
+   *   <orcheng:taskDefinition type="myTaskType" retries="3" />
    * </bpmn:extensionElements>
    *```
    * @param {Element} element
@@ -1801,53 +1801,53 @@ function findBusinessObject(element, property) {
     bindingType = binding.type;
 
   if (TASK_DEFINITION_TYPES.includes(bindingType)) {
-    return findExtension(businessObject, 'kunpeng:TaskDefinition');
+    return findExtension(businessObject, 'orcheng:TaskDefinition');
   }
 
-  if (bindingType === 'kunpeng:input' || bindingType === 'kunpeng:output') {
+  if (bindingType === 'orcheng:input' || bindingType === 'orcheng:output') {
     const extensionElements = findExtension(
       businessObject,
-      'kunpeng:IoMapping',
+      'orcheng:IoMapping',
     );
 
     if (!extensionElements) {
       return;
     }
 
-    if (bindingType === 'kunpeng:input') {
+    if (bindingType === 'orcheng:input') {
       return find(
-        extensionElements.get('kunpeng:inputParameters'),
+        extensionElements.get('orcheng:inputParameters'),
         function (input) {
-          return input.get('kunpeng:target') === binding.name;
+          return input.get('orcheng:target') === binding.name;
         },
       );
     } else {
       return find(
-        extensionElements.get('kunpeng:outputParameters'),
+        extensionElements.get('orcheng:outputParameters'),
         function (output) {
-          return output.get('kunpeng:source') === binding.source;
+          return output.get('orcheng:source') === binding.source;
         },
       );
     }
   }
 
-  if (bindingType === 'kunpeng:taskHeader') {
+  if (bindingType === 'orcheng:taskHeader') {
     const extensionElements = findExtension(
       businessObject,
-      'kunpeng:additionDynamics',
+      'orcheng:additionDynamics',
     );
 
     if (!extensionElements) {
       return;
     }
 
-    return find(extensionElements.get('kunpeng:values'), function (value) {
-      return value.get('kunpeng:key') === binding.key;
+    return find(extensionElements.get('orcheng:values'), function (value) {
+      return value.get('orcheng:key') === binding.key;
     });
   }
 
-  if (bindingType === 'kunpeng:property') {
-    const zeebeProperties = findExtension(businessObject, 'kunpeng:Properties');
+  if (bindingType === 'orcheng:property') {
+    const zeebeProperties = findExtension(businessObject, 'orcheng:Properties');
 
     if (!zeebeProperties) {
       return;
@@ -1858,10 +1858,10 @@ function findBusinessObject(element, property) {
     });
   }
 
-  if (bindingType === KUNPENG_LINKED_RESOURCE_PROPERTY) {
+  if (bindingType === ORCHENG_LINKED_RESOURCE_PROPERTY) {
     const linkedResources = findExtension(
       businessObject,
-      'kunpeng:LinkedResources',
+      'orcheng:LinkedResources',
     );
 
     if (!linkedResources) {
@@ -1912,13 +1912,13 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === 'kunpeng:input') {
+  if (newBindingType === 'orcheng:input') {
     return find(oldProperties, function (oldProperty) {
       const oldBinding = oldProperty.binding,
         oldBindingName = oldBinding.name,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== 'kunpeng:input') {
+      if (oldBindingType !== 'orcheng:input') {
         return;
       }
 
@@ -1926,12 +1926,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === 'kunpeng:output') {
+  if (newBindingType === 'orcheng:output') {
     return find(oldProperties, function (oldProperty) {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== 'kunpeng:output') {
+      if (oldBindingType !== 'orcheng:output') {
         return;
       }
 
@@ -1939,12 +1939,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === 'kunpeng:taskHeader') {
+  if (newBindingType === 'orcheng:taskHeader') {
     return find(oldProperties, function (oldProperty) {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== 'kunpeng:taskHeader') {
+      if (oldBindingType !== 'orcheng:taskHeader') {
         return;
       }
 
@@ -1952,12 +1952,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === 'kunpeng:property') {
+  if (newBindingType === 'orcheng:property') {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== 'kunpeng:property') {
+      if (oldBindingType !== 'orcheng:property') {
         return;
       }
 
@@ -1978,12 +1978,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE) {
+  if (newBindingType === MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE) {
+      if (oldBindingType !== MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE) {
         return;
       }
 
@@ -2004,12 +2004,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_LINKED_RESOURCE_PROPERTY) {
+  if (newBindingType === ORCHENG_LINKED_RESOURCE_PROPERTY) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_LINKED_RESOURCE_PROPERTY) {
+      if (oldBindingType !== ORCHENG_LINKED_RESOURCE_PROPERTY) {
         return;
       }
 
@@ -2020,12 +2020,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_CALLED_DECISION) {
+  if (newBindingType === ORCHENG_CALLED_DECISION) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_CALLED_DECISION) {
+      if (oldBindingType !== ORCHENG_CALLED_DECISION) {
         return;
       }
 
@@ -2036,12 +2036,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_SCRIPT_TASK) {
+  if (newBindingType === ORCHENG_SCRIPT_TASK) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_SCRIPT_TASK) {
+      if (oldBindingType !== ORCHENG_SCRIPT_TASK) {
         return;
       }
 
@@ -2052,12 +2052,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_FORM_DEFINITION) {
+  if (newBindingType === ORCHENG_FORM_DEFINITION) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_FORM_DEFINITION) {
+      if (oldBindingType !== ORCHENG_FORM_DEFINITION) {
         return;
       }
 
@@ -2068,12 +2068,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_ASSIGNMENT_DEFINITION) {
+  if (newBindingType === ORCHENG_ASSIGNMENT_DEFINITION) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_ASSIGNMENT_DEFINITION) {
+      if (oldBindingType !== ORCHENG_ASSIGNMENT_DEFINITION) {
         return;
       }
 
@@ -2084,12 +2084,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_PRIORITY_DEFINITION) {
+  if (newBindingType === ORCHENG_PRIORITY_DEFINITION) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_PRIORITY_DEFINITION) {
+      if (oldBindingType !== ORCHENG_PRIORITY_DEFINITION) {
         return;
       }
 
@@ -2100,12 +2100,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_AD_HOC) {
+  if (newBindingType === ORCHENG_AD_HOC) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_AD_HOC) {
+      if (oldBindingType !== ORCHENG_AD_HOC) {
         return;
       }
 
@@ -2116,12 +2116,12 @@ export function findOldProperty(oldTemplate, newProperty) {
     });
   }
 
-  if (newBindingType === KUNPENG_TASK_SCHEDULE) {
+  if (newBindingType === ORCHENG_TASK_SCHEDULE) {
     return oldProperties.find((oldProperty) => {
       const oldBinding = oldProperty.binding,
         oldBindingType = oldBinding.type;
 
-      if (oldBindingType !== KUNPENG_TASK_SCHEDULE) {
+      if (oldBindingType !== ORCHENG_TASK_SCHEDULE) {
         return;
       }
 
@@ -2219,27 +2219,27 @@ function getPropertyValue(element, property) {
     return businessObject.get(getTaskDefinitionPropertyName(binding));
   }
 
-  if (bindingType === 'kunpeng:input') {
-    return businessObject.get('kunpeng:source');
+  if (bindingType === 'orcheng:input') {
+    return businessObject.get('orcheng:source');
   }
 
-  if (bindingType === 'kunpeng:output') {
-    return businessObject.get('kunpeng:target');
+  if (bindingType === 'orcheng:output') {
+    return businessObject.get('orcheng:target');
   }
 
-  if (bindingType === 'kunpeng:taskHeader') {
-    return businessObject.get('kunpeng:value');
+  if (bindingType === 'orcheng:taskHeader') {
+    return businessObject.get('orcheng:value');
   }
 
-  if (bindingType === 'kunpeng:property') {
-    return businessObject.get('kunpeng:value');
+  if (bindingType === 'orcheng:property') {
+    return businessObject.get('orcheng:value');
   }
 
   if (bindingType === MESSAGE_PROPERTY_TYPE) {
     return businessObject.get(bindingName);
   }
 
-  if (bindingType === MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE) {
+  if (bindingType === MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE) {
     return businessObject.get(bindingName);
   }
 
@@ -2247,39 +2247,39 @@ function getPropertyValue(element, property) {
     return businessObject.get(bindingName);
   }
 
-  if (bindingType === KUNPENG_LINKED_RESOURCE_PROPERTY) {
+  if (bindingType === ORCHENG_LINKED_RESOURCE_PROPERTY) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_CALLED_DECISION) {
+  if (bindingType === ORCHENG_CALLED_DECISION) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_CALLED_ELEMENT) {
+  if (bindingType === ORCHENG_CALLED_ELEMENT) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_FORM_DEFINITION) {
+  if (bindingType === ORCHENG_FORM_DEFINITION) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_SCRIPT_TASK) {
+  if (bindingType === ORCHENG_SCRIPT_TASK) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_ASSIGNMENT_DEFINITION) {
+  if (bindingType === ORCHENG_ASSIGNMENT_DEFINITION) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_PRIORITY_DEFINITION) {
+  if (bindingType === ORCHENG_PRIORITY_DEFINITION) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_AD_HOC) {
+  if (bindingType === ORCHENG_AD_HOC) {
     return businessObject.get(bindingProperty);
   }
 
-  if (bindingType === KUNPENG_TASK_SCHEDULE) {
+  if (bindingType === ORCHENG_TASK_SCHEDULE) {
     return businessObject.get(bindingProperty);
   }
 

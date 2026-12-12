@@ -26,9 +26,9 @@
 -->
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { FormEngine } from '@kunpeng-io/form-js';
-import type { FormData, FormSchema, FormValidationResult } from '@kunpeng-io/form-js';
-import { FormRenderer } from '@kunpeng-io/form-js-vue';
+import { FormEngine } from '@orcheng/form-js';
+import type { FormData, FormSchema, FormValidationResult } from '@orcheng/form-js';
+import { FormRenderer } from '@orcheng/form-js-vue';
 
 const props = defineProps<{
   schema: FormSchema;

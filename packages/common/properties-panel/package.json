@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/properties-panel",
-  "version": "2026.11.13",
+  "name": "@orcheng/properties-panel",
+  "version": "2026.12.2",
   "description": "Library for creating bpmn-io properties panels.",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
@@ -61,7 +61,7 @@
     "@codemirror/lint": "catalog:",
     "@codemirror/state": "catalog:",
     "@codemirror/view": "catalog:",
-    "@kunpeng-io/expression-editor": "workspace:*",
+    "@orcheng/expression-editor": "workspace:*",
     "classnames": "catalog:",
     "focus-trap": "catalog:",
     "min-dash": "catalog:",

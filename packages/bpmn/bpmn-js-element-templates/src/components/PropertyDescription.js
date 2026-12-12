@@ -1,5 +1,5 @@
 import Markup from 'preact-markup';
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 
 import { sanitizeHTML } from '../utils/sanitize';
 

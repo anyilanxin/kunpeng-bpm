@@ -23,7 +23,7 @@
  * 字段模板：拖入新字段时的最小合法初始形态（结构校验可过的最小集）。
  * label 取类型中文名；未声明的可选键一律不写入（保持产出 Schema 干净）。
  */
-import type { FieldDefinition, TableColumnDefinition } from '@kunpeng-io/form-js';
+import type { FieldDefinition, TableColumnDefinition } from '@orcheng/form-js';
 
 export const FIELD_TYPE_LABELS: Record<FieldDefinition['type'], string> = {
   text: '单行文本',

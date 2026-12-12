@@ -17,7 +17,7 @@
  */
 /**
  * Decision 的字面表达式视图（DmnLiteralViewModule 载体）：
- * 三段式（对齐 kunpeng-modeler）——decision-properties 名（21px 就地编辑）+
+ * 三段式（对齐 orcheng-modeler）——decision-properties 名（21px 就地编辑）+
  * 形态标签 / monospace 文本域 / variables-table（变量名·类型·表达式语言）。
  * Decision 的非决策表形态（Context/List 等四族）与空态也由此视图承载
  * （占位件+形态切换菜单——决策表形态由 DmnDecisionTableModule 接管）。
@@ -106,7 +106,7 @@ function setVariableTypeRef(bo: any, v: string, deps: EditorDeps): void {
   }
 }
 
-// ---- Literal expression 三段式（对齐 kunpeng-modeler） ----
+// ---- Literal expression 三段式（对齐 orcheng-modeler） ----
 function renderLiteralExpression(
   body: HTMLElement,
   bo: any,

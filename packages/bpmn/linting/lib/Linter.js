@@ -14,7 +14,7 @@ import { is } from 'bpmnlint-utils';
 import { resolver as RulesResolver } from './compiled-config.js';
 
 import modelerModdle from 'modeler-moddle/resources/modeler.json';
-import kunpengModdle from '@kunpeng-io/kunpeng-bpmn-moddle/resources/kunpeng.json';
+import orchengModdle from '@orcheng/orcheng-bpmn-moddle/resources/orcheng.json';
 
 import { getErrorMessage } from './utils/error-messages.js';
 import { getEntryIds } from './utils/properties-panel.js';
@@ -32,7 +32,7 @@ const NoopResolver = new StaticResolver({});
  * @param {string} [options.modeler='desktop']
  * @param {Array<Object>} [options.plugins=[]]
  * @param {string} [options.type='cloud']
- * @param {string} [options.defaultExecutionPlatform='Kunpeng Cloud']
+ * @param {string} [options.defaultExecutionPlatform='Orcheng Cloud']
  * @param {string} [options.defaultExecutionPlatformVersion='8.3.0']
  */
 export class Linter {
@@ -41,23 +41,23 @@ export class Linter {
       modeler = 'desktop',
       plugins = [],
       type = 'cloud',
-      defaultExecutionPlatform = 'Kunpeng Cloud',
+      defaultExecutionPlatform = 'Orcheng Cloud',
       defaultExecutionPlatformVersion = '8.3.0'
     } = options;
 
     this._moddle = new BpmnModdle({
       // 二开：将 modeler 命名空间 URI 改为鲲鹏自定义 URI，
-      // 与 kunpeng-modeler 导出的 BPMN XML (xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0") 对齐，
+      // 与 orcheng-modeler 导出的 BPMN XML (xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0") 对齐，
       // 否则 rootElement.get('modeler:executionPlatform') 解析不到，校验直接返回空数组。
       modeler: { ...modelerModdle, uri: 'http://anyilanxin.com/schema/modeler/1.0' },
 
-      ...{ kunpeng: kunpengModdle }
+      ...{ orcheng: orchengModdle }
     });
 
     this._modeler = modeler;
     this._plugins = [ ...defaultPlugins, ...plugins ];
 
-    // 二开（2026-10-29 @kunpeng-io/bpmn-js 接入）：文档未携带 modeler:executionPlatform
+    // 二开（2026-10-29 @orcheng/bpmn-js 接入）：文档未携带 modeler:executionPlatform
     // 标记时按缺省平台校验——新内核不写该标记（XML 卫生：未知命名空间属性仅
     // 随原文档往返），缺省平台让任何文档开箱即可校验；带标记的旧线文档仍按
     // 自身平台版本取规则集（缺省仅兜底，不覆盖显式标记）。
@@ -129,7 +129,7 @@ export class Linter {
   _createConfig(configName) {
     const configs = [
       {
-        extends: `plugin:@kunpeng-io/bpmnlint-plugin-kunpeng-compat/${ configName }`
+        extends: `plugin:@orcheng/bpmnlint-plugin-orcheng-compat/${ configName }`
       },
       {
         extends: 'bpmnlint:correctness'
@@ -163,7 +163,7 @@ export class Linter {
   async _createResolver(configName) {
     // CJS 插件（workspace 链接包）经打包器互操作形态不一：default=module.exports
     // 或具名直挂，双形态取一
-    const pluginModule = await import('@kunpeng-io/bpmnlint-plugin-kunpeng-compat');
+    const pluginModule = await import('@orcheng/bpmnlint-plugin-orcheng-compat');
     const { configs } = pluginModule.default || pluginModule;
 
     let { [ configName ]: config } = configs;
@@ -179,7 +179,7 @@ export class Linter {
     });
 
     const ConfigResolver = new StaticResolver({
-      [ `config:@kunpeng-io/bpmnlint-plugin-kunpeng-compat/${ configName }` ]: config,
+      [ `config:@orcheng/bpmnlint-plugin-orcheng-compat/${ configName }` ]: config,
       'config:bpmnlint/correctness': bpmnlintConfig
     });
 
@@ -215,9 +215,9 @@ function getParticipantIdByProcessId(rootElement) {
 }
 
 function getConfigName(executionPlatform, executionPlatformVersion) {
-  // Kunpeng 平台对应 Camunda Cloud 的校验规则
-  if (/kunpeng/i.test(executionPlatform)) {
-    // Kunpeng Cloud → 使用 Camunda Cloud 最新版本（8.10）的校验规则
+  // Orcheng 平台对应 Camunda Cloud 的校验规则
+  if (/orcheng/i.test(executionPlatform)) {
+    // Orcheng Cloud → 使用 Camunda Cloud 最新版本（8.10）的校验规则
     return 'camunda-cloud-8-10';
   }
 

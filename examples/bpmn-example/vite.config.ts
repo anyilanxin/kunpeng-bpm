@@ -10,10 +10,10 @@ export default defineConfig({
       // 示例与未来 npm 使用方同款写法；别名直连组件源码，
       // 开发热更/示例构建不依赖先产出组件 dist
       // （styles 子路径须先于包根别名声明：rollup 别名按序前缀匹配）
-      '@kunpeng-io/bpmn-js/styles': fileURLToPath(
+      '@orcheng/bpmn-js/styles': fileURLToPath(
         new URL('../../packages/bpmn/bpmn-js/src/styles/bpmn-js.css', import.meta.url)
       ),
-      '@kunpeng-io/bpmn-js': fileURLToPath(
+      '@orcheng/bpmn-js': fileURLToPath(
         new URL('../../packages/bpmn/bpmn-js/src/index.ts', import.meta.url)
       )
     }

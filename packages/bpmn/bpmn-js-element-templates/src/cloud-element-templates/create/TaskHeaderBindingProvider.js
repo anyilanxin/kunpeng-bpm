@@ -18,7 +18,7 @@ export default class TaskHeaderBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const additionDynamics = ensureExtension(element, 'kunpeng:additionDynamics', bpmnFactory);
+    const additionDynamics = ensureExtension(element, 'orcheng:additionDynamics', bpmnFactory);
 
     const header = createTaskHeader(binding, value, bpmnFactory);
     header.$parent = additionDynamics;

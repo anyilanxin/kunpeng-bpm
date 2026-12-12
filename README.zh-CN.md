@@ -2,16 +2,16 @@
 
 [English](README.md) | 简体中文
 
-[![Stars](https://img.shields.io/github/stars/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/stargazers)
-[![Forks](https://img.shields.io/github/forks/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/network/members)
-[![Contributors](https://img.shields.io/github/contributors/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/graphs/contributors)
-[![Commit Activity](https://img.shields.io/github/commit-activity/m/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/commits)
-[![Release](https://img.shields.io/github/v/release/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/releases)
-[![Issues](https://img.shields.io/github/issues/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/issues)
+[![Stars](https://img.shields.io/github/stars/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/stargazers)
+[![Forks](https://img.shields.io/github/forks/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/network/members)
+[![Contributors](https://img.shields.io/github/contributors/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/graphs/contributors)
+[![Commit Activity](https://img.shields.io/github/commit-activity/m/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/commits)
+[![Release](https://img.shields.io/github/v/release/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/releases)
+[![Issues](https://img.shields.io/github/issues/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/issues)
 
-Kunpeng BPM 是一套 Web 端 **BPMN 2.0** 流程建模工具链（**pnpm + turbo** monorepo，**Vite + TypeScript** 构建）：功能完整的流程建模器（事件、任务、网关、子流程、池与泳道、水平 / 垂直布局切换、连线与标注编辑、元素颜色、撤销重做、标准 BPMN 2.0 XML 往返与 SVG 导出），并配套属性面板、FEEL 表达式工具链与 Vue 3 集成示例。
+Orcheng BPM 是一套 Web 端 **BPMN 2.0** 流程建模工具链（**pnpm + turbo** monorepo，**Vite + TypeScript** 构建）：功能完整的流程建模器（事件、任务、网关、子流程、池与泳道、水平 / 垂直布局切换、连线与标注编辑、元素颜色、撤销重做、标准 BPMN 2.0 XML 往返与 SVG 导出），并配套属性面板、FEEL 表达式工具链与 Vue 3 集成示例。
 
-**为什么选择 Kunpeng BPM？**
+**为什么选择 Orcheng BPM？**
 
 * 以 [BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2) 开放标准建模，标准 XML 导入导出
 * ESM / CJS 双格式自包含产物 + 完整类型声明，Node 与打包器开箱即用
@@ -24,16 +24,16 @@ Kunpeng BPM 是一套 Web 端 **BPMN 2.0** 流程建模工具链（**pnpm + turb
 
 | 包 | 说明 | 协议 |
 | --- | --- | --- |
-| `@kunpeng-io/bpmn-js` | BPMN 2.0 建模器 / 查看器内核（TypeScript） | GPL-2.0-with-CE |
-| `@kunpeng-io/kunpeng-bpmn-moddle` | kunpeng BPMN 扩展元模型 | MIT |
-| `@kunpeng-io/bpmn-js-properties-panel` | BPMN 属性面板 | MIT |
-| `@kunpeng-io/bpmn-js-element-templates` | 元素模板 | MIT |
-| `@kunpeng-io/element-templates-json-schema` / `-validator` | 模板 JSON Schema 与校验 | MIT |
-| `@kunpeng-io/extract-process-variables` | 流程变量提取 | MIT |
-| `@kunpeng-io/bpmn-js-behaviors` / `@kunpeng-io/linting` | 行为扩展 / 校验集成 | MIT |
-| `@kunpeng-io/properties-panel` | 通用属性面板基座 | MIT |
-| `@kunpeng-io/expression-analyzer` / `-builtins` / `-editor` / `-lint` | 表达式解析 / 内建函数 / 编辑器 / 校验 | MIT |
-| `@kunpeng-io/lang-expression` / `@kunpeng-io/lezer-expression` | 表达式语言支持与 Lezer 语法 | MIT |
+| `@orcheng/bpmn-js` | BPMN 2.0 建模器 / 查看器内核（TypeScript） | GPL-2.0-with-CE |
+| `@orcheng/orcheng-bpmn-moddle` | orcheng BPMN 扩展元模型 | MIT |
+| `@orcheng/bpmn-js-properties-panel` | BPMN 属性面板 | MIT |
+| `@orcheng/bpmn-js-element-templates` | 元素模板 | MIT |
+| `@orcheng/element-templates-json-schema` / `-validator` | 模板 JSON Schema 与校验 | MIT |
+| `@orcheng/extract-process-variables` | 流程变量提取 | MIT |
+| `@orcheng/bpmn-js-behaviors` / `@orcheng/linting` | 行为扩展 / 校验集成 | MIT |
+| `@orcheng/properties-panel` | 通用属性面板基座 | MIT |
+| `@orcheng/expression-analyzer` / `-builtins` / `-editor` / `-lint` | 表达式解析 / 内建函数 / 编辑器 / 校验 | MIT |
+| `@orcheng/lang-expression` / `@orcheng/lezer-expression` | 表达式语言支持与 Lezer 语法 | MIT |
 
 ## 快速开始
 
@@ -48,9 +48,9 @@ pnpm smoke       # 产物 Node 冒烟
 作为 npm 组件使用：
 
 ```ts
-import { Modeler } from '@kunpeng-io/bpmn-js';
+import { Modeler } from '@orcheng/bpmn-js';
 import 'diagram-js/assets/diagram-js.css';
-import '@kunpeng-io/bpmn-js/styles';
+import '@orcheng/bpmn-js/styles';
 
 const modeler = new Modeler({ container: '#canvas' });
 await modeler.importXML(xml);
@@ -60,7 +60,7 @@ const { xml: out } = await modeler.saveXML();
 三种实例化形态——编辑类服务按形态装配，程序化路径同样受限，不只是 UI 隐藏：
 
 ```ts
-import { Modeler, NavigatedViewer, Viewer } from '@kunpeng-io/bpmn-js';
+import { Modeler, NavigatedViewer, Viewer } from '@orcheng/bpmn-js';
 
 new Modeler({ container });          // 完整建模（palette / context pad / 撤销 / 直编…）
 new NavigatedViewer({ container });  // 只读 + 画布导航
@@ -72,8 +72,8 @@ new Viewer({ container });           // 纯查看（渲染 + 导入导出 + 元�
 * **预览 / 编辑模式** —— 构造项 `mode: 'preview'` 或运行期 `modeler.setMode('preview')`，`mode.changed` 事件供宿主 UI 联动
 * **元素颜色** —— `modeling.setColor(element, { fill?, stroke? })`，存 DI 属性 `bioc:fill` / `bioc:stroke` 随 XML 往返
 * **水平 / 垂直布局** —— 单命令全模型水平垂直切换，XML 往返稳定
-* **扩展命名空间** —— kunpeng 扩展内置；其他业务命名空间经 `moddleExtensions` 注入，往返无损
-* **属性面板** —— `@kunpeng-io/bpmn-js-properties-panel` 模块即插即用（接线方式见[示例](/examples/bpmn-example)）
+* **扩展命名空间** —— orcheng 扩展内置；其他业务命名空间经 `moddleExtensions` 注入，往返无损
+* **属性面板** —— `@orcheng/bpmn-js-properties-panel` 模块即插即用（接线方式见[示例](/examples/bpmn-example)）
 * **模型工具函数** —— 公开导出 `is` / `isAny` / `getBusinessObject` / `getLabel` / `setLabel` 等，供插件与宿主使用
 
 ## 相关链接
@@ -85,15 +85,15 @@ new Viewer({ container });           // 纯查看（渲染 + 导入导出 + 元�
 
 ## Star 趋势
 
-[![Star History Chart](https://api.star-history.com/svg?repos=anyilanxin/kunpeng-bpm&type=Date)](https://star-history.com/#anyilanxin/kunpeng-bpm&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=anyilanxin/orcheng-bpm&type=Date)](https://star-history.com/#anyilanxin/orcheng-bpm&Date)
 
 ## 许可证
 
-**默认许可：MIT**——除明确声明的例外包外，仓库内全部代码与文件均按 MIT 授权。**例外包**：建模器内核——`@kunpeng-io/bpmn-js`——采用 **GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0**（修改 / 扩充核心库再分发须整体以 GPL 开源并提供源码；任意许可证的独立模块链接 / 调用核心库不产生许可传染）。根 [LICENSE](/LICENSE) 声明协议归属，根 [NOTICE](/NOTICE) 承载版权归属，各协议完整文本存放在 [`licenses/`](/licenses)。
+**默认许可：MIT**——除明确声明的例外包外，仓库内全部代码与文件均按 MIT 授权。**例外包**：建模器内核——`@orcheng/bpmn-js`——采用 **GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0**（修改 / 扩充核心库再分发须整体以 GPL 开源并提供源码；任意许可证的独立模块链接 / 调用核心库不产生许可传染）。根 [LICENSE](/LICENSE) 声明协议归属，根 [NOTICE](/NOTICE) 承载版权归属，各协议完整文本存放在 [`licenses/`](/licenses)。
 
 ### 1. 使用许可
 
-1. [MIT](./licenses/MIT.txt) —— 默认协议；除建模器内核外的全部包（含 `@kunpeng-io/kunpeng-bpmn-moddle`）
+1. [MIT](./licenses/MIT.txt) —— 默认协议；除建模器内核外的全部包（含 `@orcheng/orcheng-bpmn-moddle`）
 2. [GPL-2.0](./licenses/GPL-2.0.txt) WITH [CLASSPATH-EXCEPTION-2.0](./licenses/CLASSPATH-EXCEPTION-2.0.txt) —— 唯一例外包 `packages/bpmn/bpmn-js`
 
 ### 2. 许可声明
@@ -109,7 +109,7 @@ new Viewer({ container });           // 纯查看（渲染 + 导入导出 + 元�
 
 如发现许可违规、版权归属错误或其他合规问题，欢迎反馈：
 
-1. 提交 [GitHub Issue](https://github.com/anyilanxin/kunpeng-bpm/issues/new)
+1. 提交 [GitHub Issue](https://github.com/anyilanxin/orcheng-bpm/issues/new)
 2. 邮件 anyilanxin@aliyun.com
 
 我们承诺及时核实每一份反馈，一经确认，将在合理期限内修复（补充归属、更正许可指定或移除相关代码），并在 Issue 中公布处理结果。

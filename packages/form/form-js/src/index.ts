@@ -21,7 +21,7 @@
  */
 
 /**
- * @kunpeng-io/form-js 出口：统一设计协议（类型 + 校验 + 引擎 + 序列化）。
+ * @orcheng/form-js 出口：统一设计协议（类型 + 校验 + 引擎 + 序列化）。
  * 渲染包（form-js-vue / form-js-react）从这里取协议与引擎，保证跨框架同源。
  */
 export {

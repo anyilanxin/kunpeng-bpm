@@ -18,7 +18,7 @@ export default class TaskDefinitionTypeBindingProvider {
     const value = getDefaultValue(property);
     const propertyName = getTaskDefinitionPropertyName(property.binding);
 
-    const taskDefinition = ensureExtension(element, 'kunpeng:TaskDefinition', bpmnFactory);
+    const taskDefinition = ensureExtension(element, 'orcheng:TaskDefinition', bpmnFactory);
     taskDefinition.set(propertyName, value);
   }
 }

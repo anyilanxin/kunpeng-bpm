@@ -1,4 +1,4 @@
-import { TextFieldEntry, isTextFieldEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry, isTextFieldEntryEdited } from '@orcheng/properties-panel';
 
 import {
   useService
@@ -10,7 +10,7 @@ import {
 } from '../utils/EventDefinitionUtil';
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

@@ -27,10 +27,10 @@
  * 用户指认文件见 IconSet 各条目注释）；集合未覆盖的（折叠钮/创建）保留自有设计（泳道系
  * 四钮 2026-11-18 改用 icon2 指认资产）；泳道系：横带 + 头带刻线，插入方向用 + 号位置表达；
  * 子流程折叠钮：盒内 +/-（规范折叠标记语义）。
- * 入口机制（toolIconHtml/toolEntryHtml）由 @kunpeng-io/kernel-shared 共享。
+ * 入口机制（toolIconHtml/toolEntryHtml）由 @orcheng/kernel-shared 共享。
  */
 import { iconSetAsset } from './IconSet';
-import { createToolIcons } from '@kunpeng-io/kernel-shared';
+import { createToolIcons } from '@orcheng/kernel-shared';
 
 const S = 'fill="none" stroke="currentColor" stroke-width="1.5"';
 

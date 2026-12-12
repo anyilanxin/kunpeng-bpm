@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/dmn-js-toolbar",
-  "version": "2026.11.19",
+  "name": "@orcheng/dmn-js-toolbar",
+  "version": "2026.12.2",
   "description": "DMN 建模器悬浮工具栏插件：相对画布居中，内置撤销/重做/缩放（无布局切换），宿主可注册自定义动作",
   "license": "GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0",
   "type": "module",
@@ -27,7 +27,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@kunpeng-io/dmn-js": "workspace:*",
+    "@orcheng/dmn-js": "workspace:*",
     "diagram-js": "^15.28.1",
     "rimraf": "catalog:",
     "typescript": "catalog:",

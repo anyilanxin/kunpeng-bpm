@@ -1,6 +1,6 @@
 import {
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
@@ -11,7 +11,7 @@ import {
 } from './util/TimerUtil.js';
 
 /**
- * Kunpeng BPMN behavior ensuring that bpmn:TimerEventDefinition has only allowed time properties of:
+ * Orcheng BPMN behavior ensuring that bpmn:TimerEventDefinition has only allowed time properties of:
  * - timeCycle
  * - timeDate
  * - timeDuration

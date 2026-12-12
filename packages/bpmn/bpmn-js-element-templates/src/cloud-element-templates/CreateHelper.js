@@ -1,4 +1,4 @@
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
 import { findExtension } from './Helper';
 import { createElement } from '../utils/ElementUtil';
@@ -19,7 +19,7 @@ export function createInputParameter(binding, value, bpmnFactory) {
     name
   } = binding;
 
-  return bpmnFactory.create('kunpeng:Input', {
+  return bpmnFactory.create('orcheng:Input', {
     source: value,
     target: name
   });
@@ -40,7 +40,7 @@ export function createOutputParameter(binding, value, bpmnFactory) {
     source
   } = binding;
 
-  return bpmnFactory.create('kunpeng:Output', {
+  return bpmnFactory.create('orcheng:Output', {
     source,
     target: value
   });
@@ -61,7 +61,7 @@ export function createTaskHeader(binding, value, bpmnFactory) {
     key
   } = binding;
 
-  return bpmnFactory.create('kunpeng:Header', {
+  return bpmnFactory.create('orcheng:Header', {
     key,
     value
   });
@@ -76,11 +76,11 @@ export function createTaskHeader(binding, value, bpmnFactory) {
  * @return {ModdleElement}
  */
 export function createTaskDefinition(attrs = {}, bpmnFactory) {
-  return bpmnFactory.create('kunpeng:TaskDefinition', attrs);
+  return bpmnFactory.create('orcheng:TaskDefinition', attrs);
 }
 
 /**
- * Create kunpeng:Property from the given binding.
+ * Create orcheng:Property from the given binding.
  *
  * @param {PropertyBinding} binding
  * @param {String} value
@@ -88,10 +88,10 @@ export function createTaskDefinition(attrs = {}, bpmnFactory) {
  *
  * @return {ModdleElement}
  */
-export function createKunpengProperty(binding, value = '', bpmnFactory) {
+export function createOrchengProperty(binding, value = '', bpmnFactory) {
   const { name } = binding;
 
-  return bpmnFactory.create('kunpeng:Property', {
+  return bpmnFactory.create('orcheng:Property', {
     name,
     value
   });

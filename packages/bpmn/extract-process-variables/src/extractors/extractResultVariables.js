@@ -9,7 +9,7 @@ import { createProcessVariable, addVariableToList } from '../util/ProcessVariabl
  *
  * <bpmn:businessRuleTask id="Task_1">
  *   <bpmn:extensionElements>
- *     <kunpeng:calledDecision resultVariable="foo" />
+ *     <orcheng:calledDecision resultVariable="foo" />
  *   </bpmn:extensionElements>
  * </bpmn:businessRuleTask>
  *
@@ -22,10 +22,10 @@ import { createProcessVariable, addVariableToList } from '../util/ProcessVariabl
  *
  * <bpmn:businessRuleTask id="Task_1">
  *   <bpmn:extensionElements>
- *     <kunpeng:calledDecision resultVariable="foo" />
- *     <kunpeng:ioMapping>
- *       <kunpeng:output target="foo" />
- *     </kunpeng:ioMapping>
+ *     <orcheng:calledDecision resultVariable="foo" />
+ *     <orcheng:ioMapping>
+ *       <orcheng:output target="foo" />
+ *     </orcheng:ioMapping>
  *   </bpmn:extensionElements>
  * </bpmn:businessRuleTask>
  *

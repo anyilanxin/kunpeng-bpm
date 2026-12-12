@@ -6,20 +6,20 @@ import {
   getBusinessObject,
   is,
   isAny
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 import { removeExtensionElements } from './util/ExtensionElementsUtil.js';
 
 /**
- * Kunpeng BPMN specific version tag behavior.
+ * Orcheng BPMN specific version tag behavior.
  */
 export default class VersionTagBehavior extends CommandInterceptor {
   constructor(eventBus, commandStack) {
     super(eventBus);
 
     /**
-     * Ensure that `kunpeng:BindingTypeSupported` (`kunpeng:CalledDecision`,
-     * `kunpeng:CalledElement` and `kunpeng:FormDefinition`) only has
-     * `kunpeng:versionTag` if `kunpeng:bindingType` is `versionTag`.
+     * Ensure that `orcheng:BindingTypeSupported` (`orcheng:CalledDecision`,
+     * `orcheng:CalledElement` and `orcheng:FormDefinition`) only has
+     * `orcheng:versionTag` if `orcheng:bindingType` is `versionTag`.
      */
     this.preExecute('element.updateModdleProperties', function(context) {
       const {
@@ -28,28 +28,28 @@ export default class VersionTagBehavior extends CommandInterceptor {
       } = context;
 
       if (!isAny(moddleElement, [
-        'kunpeng:CalledDecision',
-        'kunpeng:CalledElement',
-        'kunpeng:FormDefinition'
+        'orcheng:CalledDecision',
+        'orcheng:CalledElement',
+        'orcheng:FormDefinition'
       ])) {
         return;
       }
 
-      // unset `kunpeng:versionTag` if `kunpeng:bindingType` is not set to `versionTag`
+      // unset `orcheng:versionTag` if `orcheng:bindingType` is not set to `versionTag`
       if ('bindingType' in properties
         && properties.bindingType !== 'versionTag'
         && isDefined(moddleElement.get('versionTag'))) {
         properties.versionTag = undefined;
       }
 
-      // set `kunpeng:bindingType` to `versionTag` if `kunpeng:versionTag` is set
+      // set `orcheng:bindingType` to `versionTag` if `orcheng:versionTag` is set
       if (isDefined(properties.versionTag) && moddleElement.get('bindingType') !== 'versionTag') {
         properties.bindingType = 'versionTag';
       }
     }, true);
 
     /**
-     * Remove `kunpeng:VersionTag` if its value is empty.
+     * Remove `orcheng:VersionTag` if its value is empty.
      */
     this.postExecuted('element.updateModdleProperties', function(context) {
       const {
@@ -57,7 +57,7 @@ export default class VersionTagBehavior extends CommandInterceptor {
         moddleElement
       } = context;
 
-      if (!is(moddleElement, 'kunpeng:VersionTag')) {
+      if (!is(moddleElement, 'orcheng:VersionTag')) {
         return;
       }
 

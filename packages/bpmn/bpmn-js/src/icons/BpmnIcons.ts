@@ -57,7 +57,7 @@ import { EventDefinitions } from '../meta/EventDefinitions';
 import { SIZES, isEventFamily, isGatewayFamily } from '../meta/ElementTypes';
 import { loopKindOf, type LoopKind } from '../meta/LoopCharacteristics';
 import { iconSetAsset, iconSetSvg, MARKER_INK, MARKER_OPTICAL, type IconSetKey } from './IconSet';
-import { svgShell, entryShell } from '@kunpeng-io/kernel-shared';
+import { svgShell, entryShell } from '@orcheng/kernel-shared';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

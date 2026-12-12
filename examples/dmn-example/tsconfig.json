@@ -4,7 +4,7 @@
     "noEmit": true,
     "types": ["vite/client"],
     "paths": {
-      "@kunpeng-io/dmn-js": ["../../packages/dmn/dmn-js/src/index.ts"]
+      "@orcheng/dmn-js": ["../../packages/dmn/dmn-js/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue"]

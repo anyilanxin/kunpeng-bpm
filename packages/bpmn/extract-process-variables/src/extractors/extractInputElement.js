@@ -9,7 +9,7 @@ import { createProcessVariable, addVariableToList } from '../util/ProcessVariabl
  * <bpmn:serviceTask id="ServiceTask">
  *   <bpmn:multiInstanceLoopCharacteristics>
  *     <bpmn:extensionElements>
- *       <kunpeng:loopCharacteristics inputElement="inputElement" outputCollection="outputCollection" />
+ *       <orcheng:loopCharacteristics inputElement="inputElement" outputCollection="outputCollection" />
  *     </bpmn:extensionElements>
  *   </bpmn:multiInstanceLoopCharacteristics>
  * </bpmn:serviceTask>

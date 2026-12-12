@@ -21,7 +21,7 @@ export default class AssignmentDefinitionBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const assignmentDefinition = ensureExtension(element, 'kunpeng:AssignmentDefinition', bpmnFactory);
+    const assignmentDefinition = ensureExtension(element, 'orcheng:AssignmentDefinition', bpmnFactory);
 
     assignmentDefinition.set(propertyName, value);
   }

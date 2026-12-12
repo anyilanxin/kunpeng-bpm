@@ -16,7 +16,7 @@ import compatibility from './rules/element-templates-compatibility';
 
 import { BpmnModdle } from 'bpmn-moddle';
 
-import kunpengModdle from '@kunpeng-io/kunpeng-bpmn-moddle/resources/kunpeng.json';
+import orchengModdle from '@orcheng/orcheng-bpmn-moddle/resources/orcheng.json';
 
 import { Validator } from '../Validator';
 
@@ -26,7 +26,7 @@ let lastTemplates = [],
 export const ElementTemplateLinterPlugin = function(templates) {
 
   if (!templatesEqual(lastTemplates, templates)) {
-    const moddle = new BpmnModdle({ kunpeng: kunpengModdle });
+    const moddle = new BpmnModdle({ orcheng: orchengModdle });
 
     const validator = new Validator(moddle).addAll(templates);
     const validTemplates = validator.getValidTemplates();

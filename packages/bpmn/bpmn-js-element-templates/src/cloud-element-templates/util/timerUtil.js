@@ -1,4 +1,4 @@
-import { getBusinessObject, is, isAny } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is, isAny } from '@orcheng/bpmn-js';
 
 import { TIMER_EVENT_DEFINITION_PROPERTY_TYPE } from './bindingTypes';
 

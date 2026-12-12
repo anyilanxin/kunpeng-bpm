@@ -9,10 +9,10 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@kunpeng-io/form-js": "workspace:*",
-    "@kunpeng-io/form-js-designer": "workspace:*",
-    "@kunpeng-io/form-js-react": "workspace:*",
-    "@kunpeng-io/form-js-vue": "workspace:*",
+    "@orcheng/form-js": "workspace:*",
+    "@orcheng/form-js-designer": "workspace:*",
+    "@orcheng/form-js-react": "workspace:*",
+    "@orcheng/form-js-vue": "workspace:*",
     "antd": "catalog:",
     "dayjs": "catalog:",
     "element-plus": "catalog:",

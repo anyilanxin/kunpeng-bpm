@@ -16,7 +16,7 @@
  * that accompanied this work).
  */
 /**
- * 悬浮工具栏服务（对齐 bpmn 线 @kunpeng-io/bpmn-js-toolbar 契约，2026-10-28
+ * 悬浮工具栏服务（对齐 bpmn 线 @orcheng/bpmn-js-toolbar 契约，2026-10-28
  * 用户裁定：同款工具栏、**无布局（转置）钮**——dmn 无朝向模型）：渲染进画布
  * 容器、相对画布水平居中。内置动作（颜色组：设置/清除选中元素颜色 / 撤销
  * 重做组（含重置画布钮，经 dmnjs 门面重导模板，`dmnToolbar.resetXml` 可覆盖

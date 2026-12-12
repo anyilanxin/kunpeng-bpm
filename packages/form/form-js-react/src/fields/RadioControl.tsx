@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import { Radio } from 'antd';
-import type { RadioField } from '@kunpeng-io/form-js';
+import type { RadioField } from '@orcheng/form-js';
 import type { FieldComponentProps } from '../registry';
 
 export default function RadioControl({ field, value, disabled, onChange }: FieldComponentProps<RadioField>) {

@@ -22,8 +22,8 @@
 /**
  * 全模型布局朝向（水平/垂直池）单一事实源。
  *
- * 标记存放于 `<bpmn:definitions kunpeng:orientation="vertical|horizontal">`
- * （moddle 树属性；宿主注册 kunpeng 扩展描述时类型化读写，未注册时经 $attrs
+ * 标记存放于 `<bpmn:definitions orcheng:orientation="vertical|horizontal">`
+ * （moddle 树属性；宿主注册 orcheng 扩展描述时类型化读写，未注册时经 $attrs
  * 原文往返）。解析次序：
  *   1. 模型自带标记（含导入推断写回的）；
  *   2. 实例缺省 `new Modeler({ orientation })`；
@@ -37,11 +37,11 @@
 
 export type ModelOrientation = 'horizontal' | 'vertical';
 
-/** definitions 扩展属性名（kunpeng 命名空间，与 @kunpeng-io/kunpeng-bpmn-moddle 资源一致） */
-export const ORIENTATION_ATTR = 'kunpeng:orientation';
+/** definitions 扩展属性名（orcheng 命名空间，与 @orcheng/orcheng-bpmn-moddle 资源一致） */
+export const ORIENTATION_ATTR = 'orcheng:orientation';
 
-/** kunpeng 命名空间 URI（resources/kunpeng.json 同源；宿主未注册扩展时兜底声明） */
-export const KUNPENG_NS_URI = 'http://anyilanxin.com/schema/kunpeng/1.0';
+/** orcheng 命名空间 URI（resources/orcheng.json 同源；宿主未注册扩展时兜底声明） */
+export const ORCHENG_NS_URI = 'http://anyilanxin.com/schema/orcheng/1.0';
 
 export class OrientationService {
   static $inject = ['config', 'eventBus'];
@@ -103,7 +103,7 @@ export class OrientationService {
 }
 
 /**
- * 读标记：宿主注册 kunpeng 扩展时为树属性（局部名键 orientation）；
+ * 读标记：宿主注册 orcheng 扩展时为树属性（局部名键 orientation）；
  * 未注册时引擎把未知属性收进 $attrs（带前缀键）。
  */
 function readMarker(definitions: any): unknown {
@@ -124,6 +124,6 @@ function writeMarker(definitions: any, value: 'vertical' | undefined): void {
   }
   definitions.set(ORIENTATION_ATTR, value);
   if (definitions.$attrs?.[ORIENTATION_ATTR] !== undefined) {
-    definitions.$attrs['xmlns:kunpeng'] ??= KUNPENG_NS_URI;
+    definitions.$attrs['xmlns:orcheng'] ??= ORCHENG_NS_URI;
   }
 }

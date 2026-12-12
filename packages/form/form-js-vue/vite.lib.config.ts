@@ -26,7 +26,7 @@ import { defineConfig } from 'vite';
 /**
  * Vue 渲染器构建：
  * - peer（vue / element-plus）显式外部化——框架与 UI 库归宿主提供；
- * - @kunpeng-io/form-js 内联自包含（宿主免单独安装协议包；依赖项仅为其
+ * - @orcheng/form-js 内联自包含（宿主免单独安装协议包；依赖项仅为其
  *   类型声明解析保留，运行时代码已并入本产物）。
  */
 export default defineConfig({

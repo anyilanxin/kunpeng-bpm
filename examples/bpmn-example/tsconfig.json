@@ -3,8 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@kunpeng-io/bpmn-js": ["../../packages/bpmn/bpmn-js/src/index.ts"],
-      "@kunpeng-io/bpmn-js/styles": ["../../packages/bpmn/bpmn-js/src/styles/bpmn-js.css"]
+      "@orcheng/bpmn-js": ["../../packages/bpmn/bpmn-js/src/index.ts"],
+      "@orcheng/bpmn-js/styles": ["../../packages/bpmn/bpmn-js/src/styles/bpmn-js.css"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]

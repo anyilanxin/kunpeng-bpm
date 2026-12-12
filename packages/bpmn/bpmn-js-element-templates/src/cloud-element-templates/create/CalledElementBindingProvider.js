@@ -21,7 +21,7 @@ export class CalledElementBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const calledElement = ensureExtension(element, 'kunpeng:CalledElement', bpmnFactory);
+    const calledElement = ensureExtension(element, 'orcheng:CalledElement', bpmnFactory);
 
     // TODO(@barmac): remove if we decide to support propagation in templates
     ensureNoPropagation(calledElement);

@@ -1,4 +1,4 @@
-import { parser, trackVariables } from '@kunpeng-io/lezer-expression';
+import { parser, trackVariables } from '@orcheng/lezer-expression';
 
 import type { Tree } from '@lezer/common';
 

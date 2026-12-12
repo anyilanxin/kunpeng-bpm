@@ -2,7 +2,7 @@ import { find, groupBy } from 'min-dash';
 import { getPropertyValue, setPropertyValue, validateProperty } from '../../../util/propertyUtil';
 import { shouldCastToFeel, toFeelExpression } from '../../../util/FeelUtil';
 
-import { useCallback, useState } from '@kunpeng-io/properties-panel/preact/hooks';
+import { useCallback, useState } from '@orcheng/properties-panel/preact/hooks';
 
 export function usePropertyAccessors(bpmnFactory, commandStack, element, property) {
   const directSet = useCallback(propertySetter(bpmnFactory, commandStack, element, property), [ bpmnFactory, commandStack, element, property ]);
@@ -109,5 +109,5 @@ export function findCustomGroup(groups, id) {
  * @return {boolean}
  */
 export function isExternalProperty(property) {
-  return [ 'kunpeng:property', 'kunpeng:taskHeader' ].includes(property.binding.type);
+  return [ 'orcheng:property', 'orcheng:taskHeader' ].includes(property.binding.type);
 }

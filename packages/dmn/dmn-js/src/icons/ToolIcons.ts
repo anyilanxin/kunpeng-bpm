@@ -25,10 +25,10 @@
  * 通用工具（抓手/套索/扳手/垃圾桶）内嵌标准图标集（icons/IconSet）剪影；
  * DMN 域条目（连线=信息需求箭头、创建四类记法、注记）走用户资产 dmnicons
  * （32 视框等比缩进，palette/pad/画布/角标同源，2026-10-26 定规）。
- * 入口机制（toolIconHtml/toolEntryHtml）由 @kunpeng-io/kernel-shared 共享。
+ * 入口机制（toolIconHtml/toolEntryHtml）由 @orcheng/kernel-shared 共享。
  */
 import { iconSetAsset } from './IconSet';
-import { createToolIcons } from '@kunpeng-io/kernel-shared';
+import { createToolIcons } from '@orcheng/kernel-shared';
 import { dmnIconBody, type DmnIconName } from './DmnIconSet';
 
 /** 图标集剪影缩进 18 视框（按资产各自 viewBox 等比缩放，currentColor 继承） */

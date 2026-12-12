@@ -1,8 +1,8 @@
 /**
- * kunpeng 扩展缺省行为集（源码直出包，JS 源 + 手写类型面）。
+ * orcheng 扩展缺省行为集（源码直出包，JS 源 + 手写类型面）。
  *
  * 用法：宿主 additionalModules 直插——
- *   import behaviorsModule from '@kunpeng-io/bpmn-js-behaviors';
+ *   import behaviorsModule from '@orcheng/bpmn-js-behaviors';
  *   new Modeler({ additionalModules: [behaviorsModule] })
  */
 declare const behaviorsModule: {

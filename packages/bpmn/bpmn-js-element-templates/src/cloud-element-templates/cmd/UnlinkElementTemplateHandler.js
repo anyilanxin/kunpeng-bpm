@@ -9,7 +9,7 @@ export default class UnlinkElementTemplateHandler {
       oldTemplate
     } = context;
 
-    this._commandStack.execute('propertiesPanel.kunpeng.changeTemplate', {
+    this._commandStack.execute('propertiesPanel.orcheng.changeTemplate', {
       element,
       oldTemplate,
       newTemplate: null,

@@ -1,17 +1,17 @@
 import {
   getLabel
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   is,
   getBusinessObject
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   isExpanded,
   isEventSubProcess,
   isInterrupting
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   useService
@@ -93,7 +93,7 @@ export const PanelHeaderProvider = (translate) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const config = useService('config.elementTemplateIconRenderer', false);
 
-      const { iconProperty = 'kunpeng:modelerTemplateIcon' } = config || {};
+      const { iconProperty = 'orcheng:modelerTemplateIcon' } = config || {};
 
       const templateIcon = getBusinessObject(element).get(iconProperty);
 
@@ -101,7 +101,7 @@ export const PanelHeaderProvider = (translate) => {
         return () => <img class="bio-properties-panel-header-template-icon" width="32" height="32" src={ templateIcon } alt="" />;
       }
 
-      // 宿主注入的 BPMN 记法图标渲染器（如 @kunpeng-io/bpmn-js 的 BpmnIcons.iconOfElement，
+      // 宿主注入的 BPMN 记法图标渲染器（如 @orcheng/bpmn-js 的 BpmnIcons.iconOfElement，
       // 画布/palette/面板头部三处同源）：返回 SVG html 字符串（本包包装为组件）或直接返回
       // preact 组件；未注入回落本包自带图标集
       const iconRenderer = useService('config.bpmnElementIconRenderer', false);

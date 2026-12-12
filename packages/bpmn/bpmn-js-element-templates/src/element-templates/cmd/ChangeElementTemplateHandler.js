@@ -1,4 +1,4 @@
-import { getBusinessObject, is, isAny } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is, isAny } from '@orcheng/bpmn-js';
 
 import {
   findCamundaErrorEventDefinition,

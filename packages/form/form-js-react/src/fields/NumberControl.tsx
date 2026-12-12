@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import { InputNumber } from 'antd';
-import type { NumberField } from '@kunpeng-io/form-js';
+import type { NumberField } from '@orcheng/form-js';
 import type { FieldComponentProps } from '../registry';
 
 export default function NumberControl({ field, value, disabled, onChange }: FieldComponentProps<NumberField>) {

@@ -10,7 +10,7 @@
 
 import ElementTemplates from '../../ElementTemplates';
 import EventBus from 'diagram-js/lib/core/EventBus';
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
 import { getPropertyValue, validateProperty } from '../../util/propertyUtil';
 

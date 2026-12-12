@@ -25,7 +25,7 @@ import { defineConfig } from 'vite';
 
 /**
  * 设计器构建：与渲染包同策略——peer（vue / element-plus）与 sortablejs 外部化，
- * @kunpeng-io/form-js（及预览用的 form-js-vue）内联自包含。
+ * @orcheng/form-js（及预览用的 form-js-vue）内联自包含。
  */
 export default defineConfig({
   plugins: [vue()],

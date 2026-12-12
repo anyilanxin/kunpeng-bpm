@@ -1,6 +1,6 @@
-import { TextAreaEntry, isTextAreaEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextAreaEntry, isTextAreaEntryEdited } from '@orcheng/properties-panel';
 
-import { getBusinessObject } from '@kunpeng-io/dmn-js';
+import { getBusinessObject } from '@orcheng/dmn-js';
 
 import {
   useService
@@ -9,10 +9,10 @@ import {
 import {
   is,
   isAny
-} from '@kunpeng-io/dmn-js';
+} from '@orcheng/dmn-js';
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

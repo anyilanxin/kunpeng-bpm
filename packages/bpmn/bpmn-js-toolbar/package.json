@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/bpmn-js-toolbar",
-  "version": "2026.11.19",
+  "name": "@orcheng/bpmn-js-toolbar",
+  "version": "2026.12.2",
   "description": "BPMN 建模器悬浮工具栏插件：相对画布居中，内置撤销/重做/缩放/转置，宿主可注册自定义动作",
   "license": "GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0",
   "type": "module",
@@ -27,7 +27,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@kunpeng-io/bpmn-js": "workspace:*",
+    "@orcheng/bpmn-js": "workspace:*",
     "diagram-js": "^15.28.1",
     "rimraf": "catalog:",
     "typescript": "catalog:",

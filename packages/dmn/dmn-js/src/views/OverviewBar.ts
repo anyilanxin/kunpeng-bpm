@@ -16,7 +16,7 @@
  * that accompanied this work).
  */
 /**
- * 下钻视图顶部概览工具条（样式对齐 kunpeng-modeler，逻辑自研）：
+ * 下钻视图顶部概览工具条（样式对齐 orcheng-modeler，逻辑自研）：
  * - Edit DRD：返回 DRD 画布（onEditDrd 回调，由 DmnViews.close 承担）
  * - Open overview：左缘折叠面板（默认宽 300，拖宽 150–650，× 关闭），
  *   内容为主画布 SVG 的静态快照（克隆即只读，改图后 150ms 防抖重拍）。

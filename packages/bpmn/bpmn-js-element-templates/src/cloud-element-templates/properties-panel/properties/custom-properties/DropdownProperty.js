@@ -1,7 +1,7 @@
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 import { PropertyDescription } from '../../../../components/PropertyDescription';
 import { PropertyTooltip } from '../../components/PropertyTooltip';
-import { SelectEntry } from '@kunpeng-io/properties-panel';
+import { SelectEntry } from '@orcheng/properties-panel';
 import { propertyGetter, propertySetter, propertyValidator } from './util';
 
 export function DropdownProperty(props) {

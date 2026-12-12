@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import type { Component } from 'vue';
-import type { DataFieldType } from '@kunpeng-io/form-js';
+import type { DataFieldType } from '@orcheng/form-js';
 
 /**
  * 字段组件注册表：宿主按 type 覆盖内置字段组件（接自家 UI 库 / 自定义控件的正式口子）。

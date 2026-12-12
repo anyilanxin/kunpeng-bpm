@@ -4,7 +4,7 @@ import {
 import { getDefaultValue } from '../Helper';
 
 
-export default class KunpengFormDefinitionBindingProvider {
+export default class OrchengFormDefinitionBindingProvider {
   static create(element, options) {
     const {
       property,
@@ -21,7 +21,7 @@ export default class KunpengFormDefinitionBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const formDefinition = ensureExtension(element, 'kunpeng:FormDefinition', bpmnFactory);
+    const formDefinition = ensureExtension(element, 'orcheng:FormDefinition', bpmnFactory);
 
     formDefinition.set(propertyName, value);
   }

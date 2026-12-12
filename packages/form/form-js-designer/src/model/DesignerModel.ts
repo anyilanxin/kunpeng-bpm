@@ -34,7 +34,7 @@ import type {
   FormSchema,
   TableColumnDefinition,
   TableField
-} from '@kunpeng-io/form-js';
+} from '@orcheng/form-js';
 import { columnTemplate, fieldTemplate } from './templates';
 
 /** 落位目标：parentId 缺省 = 根；index 缺省 = 列表尾 */

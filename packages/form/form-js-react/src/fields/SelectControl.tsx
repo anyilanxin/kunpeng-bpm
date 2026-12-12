@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import { Select } from 'antd';
-import type { FieldValue, SelectField } from '@kunpeng-io/form-js';
+import type { FieldValue, SelectField } from '@orcheng/form-js';
 import type { FieldComponentProps } from '../registry';
 
 export default function SelectControl({ field, value, disabled, onChange }: FieldComponentProps<SelectField>) {

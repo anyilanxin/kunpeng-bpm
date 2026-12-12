@@ -39,7 +39,7 @@
 import type PopupMenu from 'diagram-js/lib/features/popup-menu/PopupMenu';
 import type Canvas from 'diagram-js/lib/core/Canvas';
 import type EventBus from 'diagram-js/lib/core/EventBus';
-import { observeBox } from '@kunpeng-io/kernel-shared';
+import { observeBox } from '@orcheng/kernel-shared';
 
 export type BpmnPopupAnchor =
   | { readonly kind: 'palette' }
@@ -177,7 +177,7 @@ export class BpmnPopup {
     const vh = window.innerHeight;
     // 钳制基准：弹框渲染在画布容器内，取画布容器与视口的交集——容器内嵌
     // 宿主 chrome（底部状态栏/右侧属性面板）时按容器缘收，不再压宿主 UI
-    // （kunpeng-modeler 底部状态栏被压 13px 实案，2026-11-05）；容器满幅的
+    // （orcheng-modeler 底部状态栏被压 13px 实案，2026-11-05）；容器满幅的
     // 宿主（示例）交集即视口，行为不变
     const cRect = this.canvas.getContainer().getBoundingClientRect();
     const boundsLeft = Math.max(0, cRect.left);

@@ -11,16 +11,16 @@ import {
   isTextFieldEntryEdited,
   isFeelEntryEdited,
   isNumberFieldEntryEdited
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 import {
   PROPERTY_TYPE,
-  KUNPENG_TASK_DEFINITION_TYPE_TYPE,
-  KUNPENG_TASK_DEFINITION,
+  ORCHENG_TASK_DEFINITION_TYPE_TYPE,
+  ORCHENG_TASK_DEFINITION,
   KUNNG_INPUT_TYPE,
-  KUNPENG_OUTPUT_TYPE,
-  KUNPENG_PROPERTY_TYPE,
-  KUNPENG_TASK_HEADER_TYPE
+  ORCHENG_OUTPUT_TYPE,
+  ORCHENG_PROPERTY_TYPE,
+  ORCHENG_TASK_HEADER_TYPE
 } from '../../../util/bindingTypes';
 
 import { groupByGroupId, findCustomGroup } from './util';
@@ -207,12 +207,12 @@ function getDefaultType(property) {
 
   if ([
     PROPERTY_TYPE,
-    KUNPENG_TASK_DEFINITION_TYPE_TYPE,
-    KUNPENG_TASK_DEFINITION,
+    ORCHENG_TASK_DEFINITION_TYPE_TYPE,
+    ORCHENG_TASK_DEFINITION,
     KUNNG_INPUT_TYPE,
-    KUNPENG_OUTPUT_TYPE,
-    KUNPENG_PROPERTY_TYPE,
-    KUNPENG_TASK_HEADER_TYPE
+    ORCHENG_OUTPUT_TYPE,
+    ORCHENG_PROPERTY_TYPE,
+    ORCHENG_TASK_HEADER_TYPE
   ].includes(type)) {
     return 'String';
   }

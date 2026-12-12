@@ -3,7 +3,7 @@ import { BpmnModdle } from 'bpmn-moddle';
 import { isArray } from 'min-dash';
 
 import modelerModdleSchema from 'modeler-moddle/resources/modeler.json';
-import kunpengModdleSchema from '@kunpeng/bpmn-moddle/resources/kunpeng.json';
+import orchengModdleSchema from '@orcheng/bpmn-moddle/resources/orcheng.json';
 
 export async function createModdle(xml, executionPlatform = 'camunda-cloud') {
   const moddle = createBpmnModdle(executionPlatform);
@@ -86,7 +86,7 @@ export function createElementCamundaPlatform(type, properties) {
 }
 
 function createBpmnModdle(executionPlatform) {
-  const moddleSchema =  { kunpeng: kunpengModdleSchema };
+  const moddleSchema =  { orcheng: orchengModdleSchema };
 
   return new BpmnModdle({
     modeler: modelerModdleSchema,

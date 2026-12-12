@@ -1,7 +1,7 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 import { findMessage, findSignal } from '../Helper';
 
 export function removeRootElement(rootElement, injector) {
@@ -28,7 +28,7 @@ export function removeRootElement(rootElement, injector) {
 /**
  * Remove message from element and the diagram.
  *
- * @param {import('@kunpeng-io/bpmn-js/lib/model/Types').Element} element
+ * @param {import('@orcheng/bpmn-js/lib/model/Types').Element} element
  * @param {import('didi').Injector} injector
  */
 export function removeMessage(element, injector) {
@@ -56,7 +56,7 @@ export function removeMessage(element, injector) {
 /**
  * Remove signal from element and the diagram.
  *
- * @param {import('@kunpeng-io/bpmn-js/lib/model/Types').Element} element
+ * @param {import('@orcheng/bpmn-js/lib/model/Types').Element} element
  * @param {import('didi').Injector} injector
  */
 export function removeSignal(element, injector) {

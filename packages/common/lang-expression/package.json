@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/lang-expression",
-  "version": "2026.10.3",
+  "name": "@orcheng/lang-expression",
+  "version": "2026.12.2",
   "description": "FEEL language support for the CodeMirror code editor",
   "scripts": {
     "build": "rimraf dist && vite build",
@@ -27,7 +27,7 @@
   "dependencies": {
     "@codemirror/autocomplete": "catalog:",
     "@codemirror/language": "catalog:",
-    "@kunpeng-io/lezer-expression": "workspace:*",
+    "@orcheng/lezer-expression": "workspace:*",
     "@lezer/common": "catalog:"
   },
   "devDependencies": {

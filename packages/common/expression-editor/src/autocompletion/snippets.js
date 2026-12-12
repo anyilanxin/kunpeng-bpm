@@ -1,4 +1,4 @@
-import { snippets, snippetCompletion } from '@kunpeng-io/lang-expression';
+import { snippets, snippetCompletion } from '@orcheng/lang-expression';
 
 /**
  * A completion source for snippets, including:

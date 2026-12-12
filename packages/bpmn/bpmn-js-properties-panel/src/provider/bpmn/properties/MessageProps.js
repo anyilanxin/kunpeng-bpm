@@ -1,12 +1,12 @@
 import {
   getBusinessObject
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   sortBy
 } from 'min-dash';
 
-import { TextFieldEntry, isTextFieldEntryEdited, isSelectEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry, isTextFieldEntryEdited, isSelectEntryEdited } from '@orcheng/properties-panel';
 import ReferenceSelect from '../../../entries/ReferenceSelect';
 
 import { useService } from '../../../hooks';
@@ -32,7 +32,7 @@ export const CREATE_NEW_OPTION = 'create-new';
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

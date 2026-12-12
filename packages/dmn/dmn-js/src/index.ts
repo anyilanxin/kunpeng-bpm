@@ -19,7 +19,7 @@
  * 2 along with this work; if not, write to the Free Software Foundation,
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
-/** @kunpeng-io/dmn-js 出口（U2：fork bpmn-js 内核 + DMN 域层） */
+/** @orcheng/dmn-js 出口（U2：fork bpmn-js 内核 + DMN 域层） */
 export { Modeler } from './Modeler';
 export type { ModelerOptions } from './Types';
 export { Viewer, NavigatedViewer } from './Viewer';

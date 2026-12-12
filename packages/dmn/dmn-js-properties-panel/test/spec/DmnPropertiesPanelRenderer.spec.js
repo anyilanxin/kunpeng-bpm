@@ -29,7 +29,7 @@ import CamundaModdle from 'camunda-dmn-moddle/resources/camunda';
 import ZeebeModdle from 'zeebe-dmn-moddle/resources/zeebe';
 
 import CamundaPropertiesProvider from 'src/provider/camunda';
-import ZeebePropertiesProvider from 'src/provider/kunpeng';
+import ZeebePropertiesProvider from 'src/provider/orcheng';
 
 import ZeebeTooltipProvider from 'src/contextProvider/TooltipProvider';
 
@@ -137,7 +137,7 @@ describe('<DmnPropertiesPanelRenderer>', function() {
         ],
       },
       moddleExtensions: {
-        kunpeng: ZeebeModdle
+        orcheng: ZeebeModdle
       }
     });
 

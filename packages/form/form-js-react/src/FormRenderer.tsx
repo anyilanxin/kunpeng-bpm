@@ -31,8 +31,8 @@
  */
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Form } from 'antd';
-import { FormEngine, emptyRow } from '@kunpeng-io/form-js';
-import type { FieldValue, FormData, FormSchema, FormValidationResult, TableField } from '@kunpeng-io/form-js';
+import { FormEngine, emptyRow } from '@orcheng/form-js';
+import type { FieldValue, FormData, FormSchema, FormValidationResult, TableField } from '@orcheng/form-js';
 import FieldRow from './FieldRow';
 import GroupSection from './GroupSection';
 import TableControl from './TableControl';

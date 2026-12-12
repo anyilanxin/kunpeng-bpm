@@ -12,7 +12,7 @@ import { default as DefaultElementTemplates } from '../element-templates/Element
 import { isTimerTemplateApplicable } from './util/timerUtil';
 
 /**
- * @typedef {import('@kunpeng-io/bpmn-js/lib/model/Types').Element} Element
+ * @typedef {import('@orcheng/bpmn-js/lib/model/Types').Element} Element
  */
 
 /**
@@ -138,7 +138,7 @@ export default class ElementTemplates extends DefaultElementTemplates {
 
     const event = oldTemplate?.id === newTemplate?.id ? 'update' : 'apply';
 
-    this._commandStack.execute('propertiesPanel.kunpeng.changeTemplate', context);
+    this._commandStack.execute('propertiesPanel.orcheng.changeTemplate', context);
 
     this._fire(event, {
       element,

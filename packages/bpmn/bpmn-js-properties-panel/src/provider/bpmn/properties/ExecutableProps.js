@@ -1,8 +1,8 @@
 import {
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
-import { CheckboxEntry, isCheckboxEntryEdited } from '@kunpeng-io/properties-panel';
+import { CheckboxEntry, isCheckboxEntryEdited } from '@orcheng/properties-panel';
 
 import {
   useService
@@ -10,7 +10,7 @@ import {
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

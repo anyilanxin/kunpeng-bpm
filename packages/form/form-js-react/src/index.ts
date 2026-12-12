@@ -25,4 +25,4 @@ export { FormRenderer } from './FormRenderer';
 export type { FormRendererHandle, FormRendererProps } from './FormRenderer';
 export { registerField, getFieldComponent } from './registry';
 export type { FieldComponent, FieldComponentProps } from './registry';
-export * from '@kunpeng-io/form-js';
+export * from '@orcheng/form-js';

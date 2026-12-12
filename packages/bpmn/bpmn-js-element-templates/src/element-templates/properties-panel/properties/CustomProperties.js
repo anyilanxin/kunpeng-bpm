@@ -7,9 +7,9 @@ import {
   isUndefined,
 } from 'min-dash';
 
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 
 import {
   Group,
@@ -21,7 +21,7 @@ import {
   isTextAreaEntryEdited,
   TextFieldEntry,
   isTextFieldEntryEdited,
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 import { PropertyDescription } from '../../../components/PropertyDescription';
 

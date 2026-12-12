@@ -59,7 +59,7 @@ interface ModelingLike {
   setColor(elements: ColorElementLike[], colors: { fill?: string; stroke?: string }): void;
 }
 
-/** 校验服务（@kunpeng-io/linting/modeler 装配时存在）：激活开关契约 */
+/** 校验服务（@orcheng/linting/modeler 装配时存在）：激活开关契约 */
 interface LintingLike {
   isActive(): boolean;
   activate(): void;
@@ -200,7 +200,7 @@ export class BpmnToolbar {
     if (lastGroup !== null) {
       this.root.appendChild(separator());
     }
-    // 校验单钮：宿主装配 @kunpeng-io/linting/modeler（linting 服务）时才有——
+    // 校验单钮：宿主装配 @orcheng/linting/modeler（linting 服务）时才有——
     // 非严格解析缺失即无钮，工具栏对未装校验的宿主零变化；激活态高亮随开关
     if (this.linting) {
       this.lintBtn = iconButton('lint', t('Enable linting'), ICONS.lint, () => this.toggleLint());

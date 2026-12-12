@@ -29,9 +29,9 @@
 <script setup lang="ts">
 import { computed, provide, ref, watch } from 'vue';
 import { ElButton, ElDialog, ElInput, ElMessage, ElRadioButton, ElRadioGroup } from 'element-plus';
-import { parseSchema, serializeSchema } from '@kunpeng-io/form-js';
+import { parseSchema, serializeSchema } from '@orcheng/form-js';
 import { DesignerModel } from '../model/DesignerModel';
-import type { FieldDefinition, FormSchema } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FormSchema } from '@orcheng/form-js';
 import { DESIGNER_CONTEXT } from '../context';
 import FieldPalette from './FieldPalette.vue';
 import DesignCanvas from './DesignCanvas.vue';

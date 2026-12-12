@@ -31,8 +31,8 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue';
 import { ElForm } from 'element-plus';
-import { FormEngine, emptyRow } from '@kunpeng-io/form-js';
-import type { FieldValue, FormData, FormSchema, FormValidationResult, TableField } from '@kunpeng-io/form-js';
+import { FormEngine, emptyRow } from '@orcheng/form-js';
+import type { FieldValue, FormData, FormSchema, FormValidationResult, TableField } from '@orcheng/form-js';
 import FieldRow from './FieldRow.vue';
 import GroupSection from './GroupSection.vue';
 import TableFieldVue from './TableField.vue';

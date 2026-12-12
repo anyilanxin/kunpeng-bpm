@@ -15,9 +15,9 @@ export default defineConfig({
       fileName: () => 'index.js'
     },
     rollupOptions: {
-      // Externalize all declared deps, plus @kunpeng-io/* workspace packages
+      // Externalize all declared deps, plus @orcheng/* workspace packages
       // that source code may reference with a different name than package.json
-      external: (id) => nonbundledDependencies.some((d) => id === d || id.startsWith(d + '/')) || id.startsWith('@kunpeng-io/')
+      external: (id) => nonbundledDependencies.some((d) => id === d || id.startsWith(d + '/')) || id.startsWith('@orcheng/')
     }
   }
 });

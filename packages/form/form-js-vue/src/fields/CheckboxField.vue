@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ElCheckbox, ElCheckboxGroup } from 'element-plus';
-import type { CheckboxField, FieldValue } from '@kunpeng-io/form-js';
+import type { CheckboxField, FieldValue } from '@orcheng/form-js';
 
 const props = defineProps<{
   field: CheckboxField;

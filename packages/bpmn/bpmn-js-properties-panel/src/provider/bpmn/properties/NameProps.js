@@ -1,22 +1,22 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
-import { isAny } from '@kunpeng-io/bpmn-js';
+import { isAny } from '@orcheng/bpmn-js';
 
 import {
   add as collectionAdd
 } from 'diagram-js/lib/util/Collections';
 
-import { TextAreaEntry, isTextAreaEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextAreaEntry, isTextAreaEntryEdited } from '@orcheng/properties-panel';
 
 import {
   useService
 } from '../../../hooks';
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

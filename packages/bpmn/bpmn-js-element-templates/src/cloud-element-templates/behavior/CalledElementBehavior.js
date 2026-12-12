@@ -1,5 +1,5 @@
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor';
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
 import { findExtension } from '../Helper';
 
@@ -35,7 +35,7 @@ export class CalledElementBehavior extends CommandInterceptor {
       return;
     }
 
-    const calledElement = findExtension(element, 'kunpeng:CalledElement');
+    const calledElement = findExtension(element, 'orcheng:CalledElement');
 
     if (!calledElement) {
       return;

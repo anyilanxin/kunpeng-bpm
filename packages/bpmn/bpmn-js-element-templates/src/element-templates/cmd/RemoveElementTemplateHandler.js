@@ -1,9 +1,9 @@
 import {
   getLabel,
   setLabel,
-} from '@kunpeng-io/bpmn-js';
-import { getShapeIdFromPlane, isPlane } from '@kunpeng-io/bpmn-js';
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
+import { getShapeIdFromPlane, isPlane } from '@orcheng/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 
 export default class RemoveElementTemplateHandler {
   constructor(

@@ -458,23 +458,23 @@
                       "properties": {
                         "type": {
                           "enum": [
-                            "kunpeng:input",
-                            "kunpeng:output",
-                            "kunpeng:property",
-                            "kunpeng:taskHeader",
-                            "kunpeng:taskDefinition:type",
+                            "orcheng:input",
+                            "orcheng:output",
+                            "orcheng:property",
+                            "orcheng:taskHeader",
+                            "orcheng:taskDefinition:type",
                             "bpmn:Message#property",
-                            "bpmn:Message#kunpeng:subscription#property",
-                            "kunpeng:taskDefinition",
-                            "kunpeng:calledElement",
-                            "kunpeng:linkedResource",
-                            "kunpeng:formDefinition",
-                            "kunpeng:calledDecision",
-                            "kunpeng:script",
-                            "kunpeng:assignmentDefinition",
-                            "kunpeng:priorityDefinition",
-                            "kunpeng:adHoc",
-                            "kunpeng:taskSchedule"
+                            "bpmn:Message#orcheng:subscription#property",
+                            "orcheng:taskDefinition",
+                            "orcheng:calledElement",
+                            "orcheng:linkedResource",
+                            "orcheng:formDefinition",
+                            "orcheng:calledDecision",
+                            "orcheng:script",
+                            "orcheng:assignmentDefinition",
+                            "orcheng:priorityDefinition",
+                            "orcheng:adHoc",
+                            "orcheng:taskSchedule"
                           ]
                         }
                       },
@@ -519,10 +519,10 @@
                       "properties": {
                         "type": {
                           "enum": [
-                            "kunpeng:input",
-                            "kunpeng:output",
-                            "kunpeng:property",
-                            "kunpeng:taskHeader"
+                            "orcheng:input",
+                            "orcheng:output",
+                            "orcheng:property",
+                            "orcheng:taskHeader"
                           ]
                         }
                       },
@@ -709,7 +709,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:linkedResource"
+                          "const": "orcheng:linkedResource"
                         }
                       },
                       "required": [
@@ -754,8 +754,8 @@
                           "properties": {
                             "type": {
                               "enum": [
-                                "kunpeng:input",
-                                "kunpeng:output"
+                                "orcheng:input",
+                                "orcheng:output"
                               ]
                             }
                           },
@@ -791,7 +791,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:formDefinition"
+                          "const": "orcheng:formDefinition"
                         },
                         "property": {
                           "const": "formId"
@@ -821,7 +821,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:formDefinition"
+                          "const": "orcheng:formDefinition"
                         },
                         "property": {
                           "enum": [
@@ -862,7 +862,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:calledDecision"
+                          "const": "orcheng:calledDecision"
                         },
                         "property": {
                           "const": "resultVariable"
@@ -892,7 +892,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:calledDecision"
+                          "const": "orcheng:calledDecision"
                         },
                         "property": {
                           "enum": [
@@ -933,7 +933,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:script"
+                          "const": "orcheng:script"
                         },
                         "property": {
                           "const": "resultVariable"
@@ -969,7 +969,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:script"
+                          "const": "orcheng:script"
                         },
                         "property": {
                           "const": "expression"
@@ -1005,7 +1005,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:script"
+                          "const": "orcheng:script"
                         },
                         "property": {
                           "enum": [
@@ -1052,10 +1052,10 @@
                             },
                             "type": {
                               "enum": [
-                                "kunpeng:calledDecision",
-                                "kunpeng:formDefinition",
-                                "kunpeng:calledElement",
-                                "kunpeng:linkedResource"
+                                "orcheng:calledDecision",
+                                "orcheng:formDefinition",
+                                "orcheng:calledElement",
+                                "orcheng:linkedResource"
                               ]
                             }
                           },
@@ -1115,10 +1115,10 @@
                             },
                             "type": {
                               "enum": [
-                                "kunpeng:calledDecision",
-                                "kunpeng:formDefinition",
-                                "kunpeng:calledElement",
-                                "kunpeng:linkedResource"
+                                "orcheng:calledDecision",
+                                "orcheng:formDefinition",
+                                "orcheng:calledElement",
+                                "orcheng:linkedResource"
                               ]
                             }
                           },
@@ -1167,7 +1167,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:assignmentDefinition"
+                          "const": "orcheng:assignmentDefinition"
                         },
                         "property": {
                           "enum": [
@@ -1212,7 +1212,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:priorityDefinition"
+                              "const": "orcheng:priorityDefinition"
                             },
                             "property": {
                               "const": "priority"
@@ -1274,7 +1274,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:priorityDefinition"
+                              "const": "orcheng:priorityDefinition"
                             },
                             "property": {
                               "const": "priority"
@@ -1315,7 +1315,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:priorityDefinition"
+                              "const": "orcheng:priorityDefinition"
                             },
                             "property": {
                               "const": "priority"
@@ -1362,7 +1362,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:adHoc"
+                              "const": "orcheng:adHoc"
                             },
                             "property": {
                               "enum": [
@@ -1404,7 +1404,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:adHoc"
+                              "const": "orcheng:adHoc"
                             },
                             "property": {
                               "const": "outputCollection"
@@ -1438,7 +1438,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:taskSchedule"
+                              "const": "orcheng:taskSchedule"
                             },
                             "property": {
                               "enum": [
@@ -1479,7 +1479,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:taskSchedule"
+                              "const": "orcheng:taskSchedule"
                             },
                             "property": {
                               "enum": [
@@ -1559,7 +1559,7 @@
                     "binding": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:calledElement"
+                          "const": "orcheng:calledElement"
                         },
                         "property": {
                           "enum": [
@@ -1657,10 +1657,10 @@
                         "type": {
                           "enum": [
                             "property",
-                            "kunpeng:property",
-                            "kunpeng:input",
+                            "orcheng:property",
+                            "orcheng:input",
                             "bpmn:Message#property",
-                            "bpmn:Message#kunpeng:subscription#property",
+                            "bpmn:Message#orcheng:subscription#property",
                             "bpmn:Signal#property",
                             "bpmn:TimerEventDefinition#property"
                           ]
@@ -1680,7 +1680,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:output"
+                          "const": "orcheng:output"
                         }
                       },
                       "required": [
@@ -1697,7 +1697,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:taskHeader"
+                          "const": "orcheng:taskHeader"
                         }
                       },
                       "required": [
@@ -1714,7 +1714,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:taskDefinition"
+                          "const": "orcheng:taskDefinition"
                         }
                       },
                       "required": [
@@ -1739,7 +1739,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:taskDefinition:type"
+                          "const": "orcheng:taskDefinition:type"
                         }
                       },
                       "required": [
@@ -1754,7 +1754,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:calledElement"
+                          "const": "orcheng:calledElement"
                         }
                       },
                       "required": [
@@ -1782,7 +1782,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:script"
+                          "const": "orcheng:script"
                         }
                       },
                       "required": [
@@ -1807,7 +1807,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:formDefinition"
+                          "const": "orcheng:formDefinition"
                         }
                       },
                       "required": [
@@ -1834,7 +1834,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:calledDecision"
+                          "const": "orcheng:calledDecision"
                         }
                       },
                       "required": [
@@ -1861,7 +1861,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:assignmentDefinition"
+                          "const": "orcheng:assignmentDefinition"
                         }
                       },
                       "required": [
@@ -1887,7 +1887,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:priorityDefinition"
+                          "const": "orcheng:priorityDefinition"
                         }
                       },
                       "required": [
@@ -1909,7 +1909,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:adHoc"
+                          "const": "orcheng:adHoc"
                         }
                       },
                       "required": [
@@ -1935,7 +1935,7 @@
                     "if": {
                       "properties": {
                         "type": {
-                          "const": "kunpeng:taskSchedule"
+                          "const": "orcheng:taskSchedule"
                         }
                       },
                       "required": [
@@ -2011,27 +2011,27 @@
                         "name": "name"
                       },
                       {
-                        "type": "kunpeng:input",
+                        "type": "orcheng:input",
                         "name": "input"
                       },
                       {
-                        "type": "kunpeng:output",
+                        "type": "orcheng:output",
                         "source": "output"
                       },
                       {
-                        "type": "kunpeng:property",
+                        "type": "orcheng:property",
                         "name": "property"
                       },
                       {
-                        "type": "kunpeng:taskHeader",
+                        "type": "orcheng:taskHeader",
                         "key": "key"
                       },
                       {
-                        "type": "kunpeng:taskDefinition",
+                        "type": "orcheng:taskDefinition",
                         "property": "retries"
                       },
                       {
-                        "type": "kunpeng:taskDefinition",
+                        "type": "orcheng:taskDefinition",
                         "property": "type"
                       }
                     ]
@@ -2044,23 +2044,23 @@
                     "description": "The type of a property binding.",
                     "enum": [
                       "property",
-                      "kunpeng:taskDefinition:type",
-                      "kunpeng:input",
-                      "kunpeng:output",
-                      "kunpeng:property",
-                      "kunpeng:taskHeader",
+                      "orcheng:taskDefinition:type",
+                      "orcheng:input",
+                      "orcheng:output",
+                      "orcheng:property",
+                      "orcheng:taskHeader",
                       "bpmn:Message#property",
-                      "bpmn:Message#kunpeng:subscription#property",
-                      "kunpeng:taskDefinition",
-                      "kunpeng:calledElement",
-                      "kunpeng:linkedResource",
-                      "kunpeng:formDefinition",
-                      "kunpeng:calledDecision",
-                      "kunpeng:script",
-                      "kunpeng:assignmentDefinition",
-                      "kunpeng:priorityDefinition",
-                      "kunpeng:adHoc",
-                      "kunpeng:taskSchedule",
+                      "bpmn:Message#orcheng:subscription#property",
+                      "orcheng:taskDefinition",
+                      "orcheng:calledElement",
+                      "orcheng:linkedResource",
+                      "orcheng:formDefinition",
+                      "orcheng:calledDecision",
+                      "orcheng:script",
+                      "orcheng:assignmentDefinition",
+                      "orcheng:priorityDefinition",
+                      "orcheng:adHoc",
+                      "orcheng:taskSchedule",
                       "bpmn:Signal#property",
                       "bpmn:TimerEventDefinition#property"
                     ]
@@ -2073,12 +2073,12 @@
                   "source": {
                     "$id": "#/properties/property/binding/source",
                     "type": "string",
-                    "description": "Source of the output parameter for an output mapping (created with kunpeng:output)."
+                    "description": "Source of the output parameter for an output mapping (created with orcheng:output)."
                   },
                   "key": {
                     "$id": "#/properties/property/binding/key",
                     "type": "string",
-                    "description": "Key of a task header (created with kunpeng:taskHeader)."
+                    "description": "Key of a task header (created with orcheng:taskHeader)."
                   },
                   "property": {
                     "$id": "#/properties/property/binding/property",
@@ -2088,7 +2088,7 @@
                   "linkName": {
                     "$id": "#/properties/property/binding/linkName",
                     "type": "string",
-                    "description": "The `linkName` of the element (kunpeng:linkedResource)."
+                    "description": "The `linkName` of the element (orcheng:linkedResource)."
                   }
                 }
               },
@@ -2403,7 +2403,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "bpmn:Message#kunpeng:subscription#property"
+                              "const": "bpmn:Message#orcheng:subscription#property"
                             }
                           },
                           "required": [
@@ -2480,7 +2480,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:calledElement"
+                              "const": "orcheng:calledElement"
                             }
                           },
                           "required": [
@@ -2537,7 +2537,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:calledElement"
+                              "const": "orcheng:calledElement"
                             },
                             "property": {
                               "const": "processId"
@@ -2569,7 +2569,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:calledDecision"
+                              "const": "orcheng:calledDecision"
                             }
                           },
                           "required": [
@@ -2676,8 +2676,8 @@
                                 "properties": {
                                   "type": {
                                     "enum": [
-                                      "kunpeng:taskDefinition",
-                                      "kunpeng:taskDefinition:type"
+                                      "orcheng:taskDefinition",
+                                      "orcheng:taskDefinition:type"
                                     ]
                                   }
                                 },
@@ -2709,7 +2709,7 @@
                         "binding": {
                           "properties": {
                             "type": {
-                              "const": "kunpeng:script"
+                              "const": "orcheng:script"
                             }
                           },
                           "required": [
@@ -2816,8 +2816,8 @@
                                 "properties": {
                                   "type": {
                                     "enum": [
-                                      "kunpeng:taskDefinition",
-                                      "kunpeng:taskDefinition:type"
+                                      "orcheng:taskDefinition",
+                                      "orcheng:taskDefinition:type"
                                     ]
                                   }
                                 },
@@ -2855,10 +2855,10 @@
                                 },
                                 "type": {
                                   "enum": [
-                                    "kunpeng:calledDecision",
-                                    "kunpeng:formDefinition",
-                                    "kunpeng:calledElement",
-                                    "kunpeng:linkedResource"
+                                    "orcheng:calledDecision",
+                                    "orcheng:formDefinition",
+                                    "orcheng:calledElement",
+                                    "orcheng:linkedResource"
                                   ]
                                 }
                               },
@@ -2891,10 +2891,10 @@
                               "properties": {
                                 "type": {
                                   "enum": [
-                                    "kunpeng:calledDecision",
-                                    "kunpeng:formDefinition",
-                                    "kunpeng:calledElement",
-                                    "kunpeng:linkedResource"
+                                    "orcheng:calledDecision",
+                                    "orcheng:formDefinition",
+                                    "orcheng:calledElement",
+                                    "orcheng:linkedResource"
                                   ]
                                 },
                                 "property": {
@@ -2928,10 +2928,10 @@
                               "properties": {
                                 "type": {
                                   "enum": [
-                                    "kunpeng:calledDecision",
-                                    "kunpeng:calledElement",
-                                    "kunpeng:formDefinition",
-                                    "kunpeng:linkedResource"
+                                    "orcheng:calledDecision",
+                                    "orcheng:calledElement",
+                                    "orcheng:formDefinition",
+                                    "orcheng:linkedResource"
                                   ]
                                 },
                                 "property": {
@@ -3005,7 +3005,7 @@
                                   "const": "bindingType"
                                 },
                                 "type": {
-                                  "const": "kunpeng:formDefinition"
+                                  "const": "orcheng:formDefinition"
                                 }
                               },
                               "required": [
@@ -3032,7 +3032,7 @@
                             "binding": {
                               "properties": {
                                 "type": {
-                                  "const": "kunpeng:formDefinition"
+                                  "const": "orcheng:formDefinition"
                                 },
                                 "property": {
                                   "const": "formId"
@@ -3069,7 +3069,7 @@
                               "const": "formId"
                             },
                             "type": {
-                              "const": "kunpeng:formDefinition"
+                              "const": "orcheng:formDefinition"
                             }
                           },
                           "required": [
@@ -3097,7 +3097,7 @@
                           "binding": {
                             "properties": {
                               "type": {
-                                "const": "kunpeng:formDefinition"
+                                "const": "orcheng:formDefinition"
                               },
                               "property": {
                                 "const": "externalReference"
@@ -3132,7 +3132,7 @@
                             "binding": {
                               "properties": {
                                 "type": {
-                                  "const": "kunpeng:adHoc"
+                                  "const": "orcheng:adHoc"
                                 }
                               },
                               "required": [
@@ -3185,7 +3185,7 @@
                   }
                 },
                 {
-                  "$comment": "When kunpeng:adHoc output properties are used, both required bindings must be present together",
+                  "$comment": "When orcheng:adHoc output properties are used, both required bindings must be present together",
                   "if": {
                     "properties": {
                       "properties": {
@@ -3194,7 +3194,7 @@
                             "binding": {
                               "properties": {
                                 "type": {
-                                  "const": "kunpeng:adHoc"
+                                  "const": "orcheng:adHoc"
                                 },
                                 "property": {
                                   "enum": [
@@ -3229,7 +3229,7 @@
                                 "binding": {
                                   "properties": {
                                     "type": {
-                                      "const": "kunpeng:adHoc"
+                                      "const": "orcheng:adHoc"
                                     },
                                     "property": {
                                       "const": "outputElement"
@@ -3252,7 +3252,7 @@
                                 "binding": {
                                   "properties": {
                                     "type": {
-                                      "const": "kunpeng:adHoc"
+                                      "const": "orcheng:adHoc"
                                     },
                                     "property": {
                                       "const": "outputCollection"
@@ -3278,7 +3278,7 @@
                   }
                 },
                 {
-                  "$comment": "When kunpeng:taskDefinition is used, bpmn:cancelRemainingInstances, bpmn:completionCondition, and kunpeng:activeElementsCollection properties are not allowed",
+                  "$comment": "When orcheng:taskDefinition is used, bpmn:cancelRemainingInstances, bpmn:completionCondition, and orcheng:activeElementsCollection properties are not allowed",
                   "if": {
                     "allOf": [
                       {
@@ -3323,7 +3323,7 @@
                                 "binding": {
                                   "properties": {
                                     "type": {
-                                      "const": "kunpeng:taskDefinition"
+                                      "const": "orcheng:taskDefinition"
                                     },
                                     "property": {
                                       "const": "type"
@@ -3393,7 +3393,7 @@
                                   "binding": {
                                     "properties": {
                                       "type": {
-                                        "const": "kunpeng:adHoc"
+                                        "const": "orcheng:adHoc"
                                       },
                                       "property": {
                                         "const": "activeElementsCollection"
@@ -4006,7 +4006,7 @@
                           "binding": {
                             "properties": {
                               "type": {
-                                "const": "kunpeng:adHoc"
+                                "const": "orcheng:adHoc"
                               },
                               "property": {
                                 "const": "outputElement"

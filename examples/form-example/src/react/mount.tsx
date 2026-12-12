@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
-import type { FormSchema } from '@kunpeng-io/form-js';
+import type { FormSchema } from '@orcheng/form-js';
 import ReactPanel from './ReactPanel';
 
 let root: Root | null = null;

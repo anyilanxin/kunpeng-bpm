@@ -1,12 +1,12 @@
 import { without } from 'min-dash';
 
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
-import { TextFieldEntry } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry } from '@orcheng/properties-panel';
 
 import { findCamundaErrorEventDefinition, findExtensions } from '../../Helper';
 
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 
 {
   /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */

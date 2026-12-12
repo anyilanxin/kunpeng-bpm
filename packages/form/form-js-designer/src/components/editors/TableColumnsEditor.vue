@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { inject, ref } from 'vue';
 import { ElButton, ElInput, ElOption, ElSelect, ElSwitch } from 'element-plus';
-import type { TableField, TableColumnDefinition } from '@kunpeng-io/form-js';
+import type { TableField, TableColumnDefinition } from '@orcheng/form-js';
 import { DESIGNER_CONTEXT } from '../../context';
 import { COLUMN_TYPES, FIELD_TYPE_LABELS } from '../../model/templates';
 

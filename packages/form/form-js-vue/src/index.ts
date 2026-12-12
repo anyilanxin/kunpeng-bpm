@@ -21,7 +21,7 @@
  */
 
 /**
- * @kunpeng-io/form-js-vue 出口：FormRenderer + 字段注册表，并同源透传
+ * @orcheng/form-js-vue 出口：FormRenderer + 字段注册表，并同源透传
  * 协议包全部导出（宿主单包接入即可拿到类型与引擎）。
  *
  * 宿主接入要点：
@@ -30,4 +30,4 @@
  */
 export { default as FormRenderer } from './FormRenderer.vue';
 export { getFieldComponent, registerField, type FieldComponent } from './registry';
-export * from '@kunpeng-io/form-js';
+export * from '@orcheng/form-js';

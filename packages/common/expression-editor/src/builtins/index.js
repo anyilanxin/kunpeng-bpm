@@ -1,7 +1,7 @@
 import { domify } from 'min-dom';
-import { kunpengBuiltins } from '@kunpeng-io/expression-builtins';
+import { orchengBuiltins } from '@orcheng/expression-builtins';
 
-export const domifiedBuiltins = kunpengBuiltins.map(builtin => ({
+export const domifiedBuiltins = orchengBuiltins.map(builtin => ({
   ...builtin,
   info: () => domify(builtin.info),
 }));

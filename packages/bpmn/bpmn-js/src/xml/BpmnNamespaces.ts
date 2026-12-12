@@ -23,7 +23,7 @@
  * 命名空间注册表：标准 BPMN/DI 前缀 + 实例化时外部提供的 moddle 扩展。
  *
  * 组件包只内置规范命名空间（Namespace.STANDARD_PREFIXES）；业务扩展
- * （kunpeng 等）经 Modeler 的 moddleExtensions 选项以 moddle 资源
+ * （orcheng 等）经 Modeler 的 moddleExtensions 选项以 moddle 资源
  * 描述符形式注入。未注入时按标准 BPMN 2.0 兜底——扩展命名空间的
  * 属性与 xmlns 声明按原文保留往返（BpmnReader/BpmnWriter 通用路径），
  * 不解析语义。

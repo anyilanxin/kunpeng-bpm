@@ -1,6 +1,6 @@
-import { isEventSubProcess } from '@kunpeng-io/bpmn-js';
+import { isEventSubProcess } from '@orcheng/bpmn-js';
 import { getPropertyValue } from './util/propertyUtil';
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 import { shouldCastToFeel } from './util/FeelUtil';
 
 /**
@@ -91,7 +91,7 @@ function isPropertyAllowed(element, property) {
   const { type } = binding;
 
   if (
-    type === 'bpmn:Message#kunpeng:subscription#property' &&
+    type === 'bpmn:Message#orcheng:subscription#property' &&
     binding.name === 'correlationKey' &&
     is(element, 'bpmn:StartEvent') &&
     !isEventSubProcess(element.parent)

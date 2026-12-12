@@ -1,7 +1,7 @@
 {
-  "name": "@kunpeng-io/bpmn-js-behaviors",
-  "version": "2026.11.2",
-  "description": "kunpeng 扩展缺省行为集（XML 卫生/建形补缺省）for @kunpeng-io/bpmn-js",
+  "name": "@orcheng/bpmn-js-behaviors",
+  "version": "2026.12.2",
+  "description": "orcheng 扩展缺省行为集（XML 卫生/建形补缺省）for @orcheng/bpmn-js",
   "type": "module",
   "main": "src/index.js",
   "module": "src/index.js",
@@ -13,13 +13,13 @@
   "keywords": [
     "bpmn",
     "bpmn20",
-    "kunpeng",
+    "orcheng",
     "modeling",
     "bpmn-js"
   ],
   "license": "MIT",
   "dependencies": {
-    "@kunpeng-io/bpmn-js": "workspace:*",
+    "@orcheng/bpmn-js": "workspace:*",
     "diagram-js": "catalog:",
     "ids": "catalog:",
     "min-dash": "catalog:"

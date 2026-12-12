@@ -1,10 +1,10 @@
-import { FeelNumberEntry, NumberFieldEntry } from '@kunpeng-io/properties-panel';
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { FeelNumberEntry, NumberFieldEntry } from '@orcheng/properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 import { propertyValidator, usePropertyAccessors } from './util';
 import { shouldCastToFeel } from '../../../util/FeelUtil';
 import { PropertyDescription } from '../../../../components/PropertyDescription';
 import { PropertyTooltip } from '../../components/PropertyTooltip';
-import { useCallback } from '@kunpeng-io/properties-panel/preact/hooks';
+import { useCallback } from '@orcheng/properties-panel/preact/hooks';
 import { isNumber } from 'min-dash';
 
 export function NumberProperty(props) {

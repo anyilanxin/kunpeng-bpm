@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, shallowRef, watch } from 'vue';
 import { ElButton } from 'element-plus';
-import { FormDesigner } from '@kunpeng-io/form-js-designer';
-import type { FormSchema } from '@kunpeng-io/form-js';
+import { FormDesigner } from '@orcheng/form-js-designer';
+import type { FormSchema } from '@orcheng/form-js';
 import { demoSchema } from './schema';
 
 /** 设计器视图：拖拽搭建 + 实时 Schema 产出（设计器内置导入/导出/预览；此处 dump 作双证） */

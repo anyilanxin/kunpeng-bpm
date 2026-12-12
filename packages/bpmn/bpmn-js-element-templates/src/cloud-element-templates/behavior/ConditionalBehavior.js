@@ -4,8 +4,8 @@ import { isObject } from 'min-dash';
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor';
 
 import {
-  KUNPENG_TASK_DEFINITION,
-  KUNPENG_TASK_DEFINITION_TYPE_TYPE,
+  ORCHENG_TASK_DEFINITION,
+  ORCHENG_TASK_DEFINITION_TYPE_TYPE,
 } from '../util/bindingTypes';
 
 /**
@@ -17,7 +17,7 @@ export default class ConditionalBehavior extends CommandInterceptor {
    * @param {import('diagram-js/lib/core/EventBus').default} eventBus
    * @param {import('../ElementTemplates').default} elementTemplates
    * @param {import('diagram-js/lib/command/CommandStack').default} commandStack
-   * @param {import('@kunpeng-io/bpmn-js/lib/features/modeling/BpmnFactory').default} bpmnFactory
+   * @param {import('@orcheng/bpmn-js/lib/features/modeling/BpmnFactory').default} bpmnFactory
    * @param {import('didi').Injector} injector
    */
   constructor(eventBus, elementTemplates, commandStack, bpmnFactory, injector) {
@@ -52,7 +52,7 @@ export default class ConditionalBehavior extends CommandInterceptor {
       [
         'element.updateProperties',
         'element.updateModdleProperties',
-        'propertiesPanel.kunpeng.changeTemplate',
+        'propertiesPanel.orcheng.changeTemplate',
         'element.move',
       ],
       this._applyConditions,
@@ -62,7 +62,7 @@ export default class ConditionalBehavior extends CommandInterceptor {
 
     // (3) set conditions before changing the template
     this.preExecute(
-      ['propertiesPanel.kunpeng.changeTemplate'],
+      ['propertiesPanel.orcheng.changeTemplate'],
       this._ensureConditional,
       true,
       this,
@@ -116,7 +116,7 @@ export default class ConditionalBehavior extends CommandInterceptor {
     };
 
     this._commandStack.execute(
-      'propertiesPanel.kunpeng.changeTemplate',
+      'propertiesPanel.orcheng.changeTemplate',
       changeContext,
     );
   }
@@ -221,10 +221,10 @@ function areBindingsEqual(binding1, binding2) {
  * Convert deprecated binding type to new type.
  */
 function normalizeBinding(binding) {
-  if (binding.type === KUNPENG_TASK_DEFINITION_TYPE_TYPE) {
+  if (binding.type === ORCHENG_TASK_DEFINITION_TYPE_TYPE) {
     return {
       ...binding,
-      type: KUNPENG_TASK_DEFINITION,
+      type: ORCHENG_TASK_DEFINITION,
       property: 'type',
     };
   }
@@ -242,8 +242,8 @@ function equals(a, b) {
 /**
  * Checks if the event only updates "meta" properties:
  *
- *   * `kunpeng:modelerTemplate`
- *   * `kunpeng:modelerTemplateVersion`
+ *   * `orcheng:modelerTemplate`
+ *   * `orcheng:modelerTemplateVersion`
  *
  * @param {string} event
  * @param {any} context
@@ -254,7 +254,7 @@ function isMetaUpdate(event, context) {
   return (
     event === 'element.updateProperties' &&
     Object.keys(context.properties).every((key) =>
-      ['kunpeng:modelerTemplate', 'kunpeng:modelerTemplateVersion'].includes(
+      ['orcheng:modelerTemplate', 'orcheng:modelerTemplateVersion'].includes(
         key,
       ),
     )

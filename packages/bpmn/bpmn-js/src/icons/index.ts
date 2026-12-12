@@ -33,4 +33,4 @@
  */
 export * from './BpmnIcons';
 export * from './ToolIcons';
-export { alignIconHtml, alignPadEntryHtml } from '@kunpeng-io/kernel-shared';
+export { alignIconHtml, alignPadEntryHtml } from '@orcheng/kernel-shared';

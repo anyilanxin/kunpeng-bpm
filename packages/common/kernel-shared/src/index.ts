@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 /**
- * @kunpeng-io/kernel-shared 出口：bpmn-js / dmn-js 两内核共享的图标外壳、
+ * @orcheng/kernel-shared 出口：bpmn-js / dmn-js 两内核共享的图标外壳、
  * 对齐图标、DOM/几何工具与工具图标构建器（源码包，内核构建内联自包含）。
  */
 export * from './shell';

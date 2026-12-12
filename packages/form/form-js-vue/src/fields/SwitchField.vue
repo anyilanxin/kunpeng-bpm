@@ -21,7 +21,7 @@
 -->
 <script setup lang="ts">
 import { ElSwitch } from 'element-plus';
-import type { FieldValue, SwitchField } from '@kunpeng-io/form-js';
+import type { FieldValue, SwitchField } from '@orcheng/form-js';
 
 defineProps<{
   field: SwitchField;

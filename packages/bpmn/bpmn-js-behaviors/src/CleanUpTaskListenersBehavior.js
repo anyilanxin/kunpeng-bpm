@@ -1,4 +1,4 @@
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 import { without } from 'min-dash';
 
@@ -34,7 +34,7 @@ export default class CleanUpTaskListenersBehavior extends CommandInterceptor {
         moddleElement
       } = event.context;
 
-      if (!is(moddleElement, 'kunpeng:TaskListeners')) {
+      if (!is(moddleElement, 'orcheng:TaskListeners')) {
         return;
       }
 
@@ -70,10 +70,10 @@ function updateListeners(element, modeling) {
 }
 
 function withoutDisallowedListeners(element, listeners) {
-  // 引擎只有一种用户任务（kunpeng:userTask 标记已拔除），监听器合法性只看元素类型
+  // 引擎只有一种用户任务（orcheng:userTask 标记已拔除），监听器合法性只看元素类型
   return listeners.filter(() => is(element, 'bpmn:UserTask'));
 }
 
 function getTaskListenersContainer(element) {
-  return getExtensionElementsList(element, 'kunpeng:TaskListeners')[0];
+  return getExtensionElementsList(element, 'orcheng:TaskListeners')[0];
 }

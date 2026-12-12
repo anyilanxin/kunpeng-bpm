@@ -46,7 +46,7 @@ export interface ModelerOptions {
   additionalModules?: ModuleDeclaration[];
   /**
    * 扩展命名空间描述符（插件位之一）：组件只内置标准 BPMN/DI 命名空间，
-   * 业务扩展（如 kunpeng）在此以 moddle 资源形式外部提供；未提供时按
+   * 业务扩展（如 orcheng）在此以 moddle 资源形式外部提供；未提供时按
    * 标准 BPMN 2.0 兜底——未知命名空间属性/声明原文保留往返，不解析语义。
    */
   moddleExtensions?: Record<string, ModdleExtension>;
@@ -106,7 +106,7 @@ export class Modeler {
     // 画布尺寸键仅在宿主显式给出时透传——undefined 键会经 Object.assign 压掉
     // diagram-js createContainer 的 '100%' 默认值，.djs-container 拿不到内联
     // 宽高，主 SVG 的 height="100%" 对不确定高度解析失败回退默认 150px，
-    // 宿主侧表现为画布只剩一条小带（2026-11-05 kunpeng-modeler/anyi 接入实测）
+    // 宿主侧表现为画布只剩一条小带（2026-11-05 orcheng-modeler/anyi 接入实测）
     const canvasConfig: { container?: HTMLElement; height?: number; width?: number } = { container };
     if (width !== undefined) canvasConfig.width = width;
     if (height !== undefined) canvasConfig.height = height;

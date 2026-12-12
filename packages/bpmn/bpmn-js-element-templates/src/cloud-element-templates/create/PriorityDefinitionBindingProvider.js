@@ -21,7 +21,7 @@ export default class PriorityDefinitionBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const priorityDefinition = ensureExtension(element, 'kunpeng:PriorityDefinition', bpmnFactory);
+    const priorityDefinition = ensureExtension(element, 'orcheng:PriorityDefinition', bpmnFactory);
 
     priorityDefinition.set(propertyName, value);
   }

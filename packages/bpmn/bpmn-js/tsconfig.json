@@ -3,7 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@kunpeng-io/bpmn-js": ["./src/index.ts"]
+      "@orcheng/bpmn-js": ["./src/index.ts"]
     }
   },
   "include": ["src"]

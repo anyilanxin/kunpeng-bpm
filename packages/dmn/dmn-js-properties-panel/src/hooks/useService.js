@@ -1,6 +1,6 @@
 import {
   useContext
-} from '@kunpeng-io/properties-panel/preact/hooks';
+} from '@orcheng/properties-panel/preact/hooks';
 
 import { DmnPropertiesPanelContext } from '../context';
 

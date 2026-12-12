@@ -7,11 +7,11 @@ import { getExtensionElementsList } from './ExtensionElementsUtil.js';
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 
 /**
- * Get default value for kunpeng:propagateAllChildVariables.
+ * Get default value for orcheng:propagateAllChildVariables.
  *
  * @param {djs.model.Base|ModdleElement} element
  *
@@ -30,7 +30,7 @@ function getPropagateAllChildVariablesDefault(element) {
 }
 
 /**
- * Get kunpeng:CalledElement of an element.
+ * Get orcheng:CalledElement of an element.
  *
  * @param {djs.model.Base|ModdleElement} element
  *
@@ -45,12 +45,12 @@ export function getCalledElement(element) {
 export function getCalledElements(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:CalledElement');
+  return getExtensionElementsList(businessObject, 'orcheng:CalledElement');
 }
 
 /**
- * Check whether kunpeng:propagateAllChildVariables is set on an element.
- * Fall back to default if kunpeng:propagateAllChildVariables not set.
+ * Check whether orcheng:propagateAllChildVariables is set on an element.
+ * Fall back to default if orcheng:propagateAllChildVariables not set.
  *
  * @param {djs.model.Base|ModdleElement} element
  *

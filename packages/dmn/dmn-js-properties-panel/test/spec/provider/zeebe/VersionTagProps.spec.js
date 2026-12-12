@@ -16,13 +16,13 @@ import {
   query as domQuery
 } from 'min-dom';
 
-import { getBusinessObject } from '@kunpeng/dmn-js-shared/lib/util/ModelUtil';
+import { getBusinessObject } from '@orcheng/dmn-js-shared/lib/util/ModelUtil';
 
 import DmnPropertiesPanel from 'src/render';
 
 import DmnPropertiesProvider from 'src/provider/dmn';
 
-import ZeebePropertiesProvider from 'src/provider/kunpeng';
+import ZeebePropertiesProvider from 'src/provider/orcheng';
 
 import ZeebeModdle from 'zeebe-dmn-moddle/resources/zeebe';
 
@@ -35,7 +35,7 @@ import {
 import diagramXML from './VersionTagProps.dmn';
 
 
-describe('provider/kunpeng - VersionTagProps', function() {
+describe('provider/orcheng - VersionTagProps', function() {
 
   const testModules = [
     DmnPropertiesPanel,
@@ -58,7 +58,7 @@ describe('provider/kunpeng - VersionTagProps', function() {
       }
     },
     moddleExtensions: {
-      kunpeng: ZeebeModdle
+      orcheng: ZeebeModdle
     }
   }));
 
@@ -233,7 +233,7 @@ describe('provider/kunpeng - VersionTagProps', function() {
 function getVersionTag(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:VersionTag')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:VersionTag')[ 0 ];
 }
 
 function toggleGroup(id, container) {

@@ -11,10 +11,10 @@ import {
 } from 'semver';
 
 import {
-  validateKunpeng as validateAgainstSchema,
-  getKunpengSchemaPackage as getTemplateSchemaPackage,
-  getKunpengSchemaVersion as getTemplateSchemaVersion
-} from '@kunpeng-io/element-templates-validator';
+  validateOrcheng as validateAgainstSchema,
+  getOrchengSchemaPackage as getTemplateSchemaPackage,
+  getOrchengSchemaVersion as getTemplateSchemaVersion
+} from '@orcheng/element-templates-validator';
 import { forEach } from 'min-dash';
 
 const SUPPORTED_SCHEMA_VERSION = getTemplateSchemaVersion();

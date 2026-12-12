@@ -215,28 +215,28 @@ importers:
       '@codemirror/view':
         specifier: 'catalog:'
         version: 6.43.15
-      '@kunpeng-io/bpm-i18n':
+      '@orcheng/bpm-i18n':
         specifier: workspace:*
         version: link:../../packages/common/bpm-i18n
-      '@kunpeng-io/bpmn-js':
+      '@orcheng/bpmn-js':
         specifier: workspace:*
         version: link:../../packages/bpmn/bpmn-js
-      '@kunpeng-io/bpmn-js-behaviors':
+      '@orcheng/bpmn-js-behaviors':
         specifier: workspace:*
         version: link:../../packages/bpmn/bpmn-js-behaviors
-      '@kunpeng-io/bpmn-js-properties-panel':
+      '@orcheng/bpmn-js-properties-panel':
         specifier: workspace:*
         version: link:../../packages/bpmn/bpmn-js-properties-panel
-      '@kunpeng-io/bpmn-js-toolbar':
+      '@orcheng/bpmn-js-toolbar':
         specifier: workspace:*
         version: link:../../packages/bpmn/bpmn-js-toolbar
-      '@kunpeng-io/kunpeng-bpmn-moddle':
-        specifier: workspace:*
-        version: link:../../packages/bpmn/kunpeng-bpmn-moddle
-      '@kunpeng-io/linting':
+      '@orcheng/linting':
         specifier: workspace:*
         version: link:../../packages/bpmn/linting
-      '@kunpeng-io/properties-panel':
+      '@orcheng/orcheng-bpmn-moddle':
+        specifier: workspace:*
+        version: link:../../packages/bpmn/orcheng-bpmn-moddle
+      '@orcheng/properties-panel':
         specifier: workspace:*
         version: link:../../packages/common/properties-panel
       bpmn-js-color-picker:
@@ -285,21 +285,21 @@ importers:
       '@codemirror/view':
         specifier: 'catalog:'
         version: 6.43.15
-      '@kunpeng-io/bpm-i18n':
+      '@orcheng/bpm-i18n':
         specifier: workspace:*
         version: link:../../packages/common/bpm-i18n
-      '@kunpeng-io/dmn-js':
+      '@orcheng/dmn-js':
         specifier: workspace:*
         version: link:../../packages/dmn/dmn-js
-      '@kunpeng-io/dmn-js-properties-panel':
+      '@orcheng/dmn-js-properties-panel':
         specifier: workspace:*
         version: link:../../packages/dmn/dmn-js-properties-panel
-      '@kunpeng-io/dmn-js-toolbar':
+      '@orcheng/dmn-js-toolbar':
         specifier: workspace:*
         version: link:../../packages/dmn/dmn-js-toolbar
-      '@kunpeng-io/kunpeng-dmn-moddle':
+      '@orcheng/orcheng-dmn-moddle':
         specifier: workspace:*
-        version: link:../../packages/dmn/kunpeng-dmn-moddle
+        version: link:../../packages/dmn/orcheng-dmn-moddle
       diagram-js:
         specifier: 'catalog:'
         version: 15.28.1
@@ -325,16 +325,16 @@ importers:
 
   examples/form-example:
     dependencies:
-      '@kunpeng-io/form-js':
+      '@orcheng/form-js':
         specifier: workspace:*
         version: link:../../packages/form/form-js
-      '@kunpeng-io/form-js-designer':
+      '@orcheng/form-js-designer':
         specifier: workspace:*
         version: link:../../packages/form/form-js-designer
-      '@kunpeng-io/form-js-react':
+      '@orcheng/form-js-react':
         specifier: workspace:*
         version: link:../../packages/form/form-js-react
-      '@kunpeng-io/form-js-vue':
+      '@orcheng/form-js-vue':
         specifier: workspace:*
         version: link:../../packages/form/form-js-vue
       antd:
@@ -377,12 +377,12 @@ importers:
 
   packages/bpmn/bpmn-js:
     dependencies:
-      '@kunpeng-io/kernel-shared':
+      '@orcheng/kernel-shared':
         specifier: workspace:*
         version: link:../../common/kernel-shared
-      '@kunpeng-io/kunpeng-bpmn-moddle':
+      '@orcheng/orcheng-bpmn-moddle':
         specifier: workspace:*
-        version: link:../kunpeng-bpmn-moddle
+        version: link:../orcheng-bpmn-moddle
       bpmn-moddle:
         specifier: ^10.3.1
         version: 10.3.1
@@ -429,7 +429,7 @@ importers:
 
   packages/bpmn/bpmn-js-behaviors:
     dependencies:
-      '@kunpeng-io/bpmn-js':
+      '@orcheng/bpmn-js':
         specifier: workspace:*
         version: link:../bpmn-js
       diagram-js:
@@ -444,10 +444,10 @@ importers:
 
   packages/bpmn/bpmn-js-element-templates:
     dependencies:
-      '@kunpeng-io/element-templates-validator':
+      '@orcheng/element-templates-validator':
         specifier: workspace:*
         version: link:../element-templates-validator
-      '@kunpeng-io/extract-process-variables':
+      '@orcheng/extract-process-variables':
         specifier: workspace:*
         version: link:../extract-process-variables
       bpmn-moddle:
@@ -487,16 +487,16 @@ importers:
       '@babel/plugin-transform-react-jsx':
         specifier: 'catalog:'
         version: 7.29.7(@babel/core@7.29.13)
-      '@kunpeng-io/bpmn-js':
+      '@orcheng/bpmn-js':
         specifier: workspace:*
         version: link:../bpmn-js
-      '@kunpeng-io/bpmn-js-properties-panel':
+      '@orcheng/bpmn-js-properties-panel':
         specifier: workspace:*
         version: link:../bpmn-js-properties-panel
-      '@kunpeng-io/kunpeng-bpmn-moddle':
+      '@orcheng/orcheng-bpmn-moddle':
         specifier: workspace:*
-        version: link:../kunpeng-bpmn-moddle
-      '@kunpeng-io/properties-panel':
+        version: link:../orcheng-bpmn-moddle
+      '@orcheng/properties-panel':
         specifier: workspace:*
         version: link:../../common/properties-panel
       fs-extra:
@@ -514,7 +514,7 @@ importers:
 
   packages/bpmn/bpmn-js-properties-panel:
     dependencies:
-      '@kunpeng-io/extract-process-variables':
+      '@orcheng/extract-process-variables':
         specifier: workspace:*
         version: link:../extract-process-variables
       array-move:
@@ -539,10 +539,10 @@ importers:
       '@babel/plugin-transform-react-jsx':
         specifier: 'catalog:'
         version: 7.29.7(@babel/core@7.29.13)
-      '@kunpeng-io/bpmn-js':
+      '@orcheng/bpmn-js':
         specifier: workspace:*
         version: link:../bpmn-js
-      '@kunpeng-io/properties-panel':
+      '@orcheng/properties-panel':
         specifier: workspace:*
         version: link:../../common/properties-panel
       rimraf:
@@ -557,7 +557,7 @@ importers:
 
   packages/bpmn/bpmn-js-toolbar:
     devDependencies:
-      '@kunpeng-io/bpmn-js':
+      '@orcheng/bpmn-js':
         specifier: workspace:*
         version: link:../bpmn-js
       diagram-js:
@@ -573,7 +573,7 @@ importers:
         specifier: 'catalog:'
         version: 8.3.6(esbuild@0.28.2)
 
-  packages/bpmn/bpmnlint-plugin-kunpeng-compat:
+  packages/bpmn/bpmnlint-plugin-orcheng-compat:
     dependencies:
       '@bpmn-io/moddle-utils':
         specifier: ^0.3.0
@@ -581,13 +581,13 @@ importers:
       '@bpmn-io/semver-compat':
         specifier: ^0.1.0
         version: 0.1.0
-      '@kunpeng-io/expression-analyzer':
+      '@orcheng/expression-analyzer':
         specifier: workspace:*
         version: link:../../common/expression-analyzer
-      '@kunpeng-io/expression-builtins':
+      '@orcheng/expression-builtins':
         specifier: workspace:*
         version: link:../../common/expression-builtins
-      '@kunpeng-io/lezer-expression':
+      '@orcheng/lezer-expression':
         specifier: workspace:*
         version: link:../../common/lezer-expression
       bpmnlint:
@@ -607,7 +607,7 @@ importers:
 
   packages/bpmn/element-templates-validator:
     dependencies:
-      '@kunpeng-io/element-templates-json-schema':
+      '@orcheng/element-templates-json-schema':
         specifier: workspace:*
         version: link:../element-templates-json-schema
       json-source-map:
@@ -643,19 +643,17 @@ importers:
         specifier: 'catalog:'
         version: 8.3.6(esbuild@0.28.2)
 
-  packages/bpmn/kunpeng-bpmn-moddle: {}
-
   packages/bpmn/linting:
     dependencies:
       '@bpmn-io/diagram-js-ui':
         specifier: 'catalog:'
         version: 0.2.4
-      '@kunpeng-io/bpmnlint-plugin-kunpeng-compat':
+      '@orcheng/bpmnlint-plugin-orcheng-compat':
         specifier: workspace:*
-        version: link:../bpmnlint-plugin-kunpeng-compat
-      '@kunpeng-io/kunpeng-bpmn-moddle':
+        version: link:../bpmnlint-plugin-orcheng-compat
+      '@orcheng/orcheng-bpmn-moddle':
         specifier: workspace:*
-        version: link:../kunpeng-bpmn-moddle
+        version: link:../orcheng-bpmn-moddle
       bpmn-moddle:
         specifier: 'catalog:'
         version: 10.3.1
@@ -685,6 +683,8 @@ importers:
         specifier: 'catalog:'
         version: 8.3.6(esbuild@0.28.2)
 
+  packages/bpmn/orcheng-bpmn-moddle: {}
+
   packages/common/bpm-i18n:
     devDependencies:
       rimraf:
@@ -699,12 +699,12 @@ importers:
 
   packages/common/expression-analyzer:
     dependencies:
-      '@kunpeng-io/lezer-expression':
-        specifier: workspace:*
-        version: link:../lezer-expression
       '@lezer/common':
         specifier: 'catalog:'
         version: 1.5.5
+      '@orcheng/lezer-expression':
+        specifier: workspace:*
+        version: link:../lezer-expression
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -748,18 +748,18 @@ importers:
       '@codemirror/view':
         specifier: 'catalog:'
         version: 6.43.15
-      '@kunpeng-io/expression-builtins':
-        specifier: workspace:*
-        version: link:../expression-builtins
-      '@kunpeng-io/expression-lint':
-        specifier: workspace:*
-        version: link:../expression-lint
-      '@kunpeng-io/lang-expression':
-        specifier: workspace:*
-        version: link:../lang-expression
       '@lezer/highlight':
         specifier: 'catalog:'
         version: 1.2.5
+      '@orcheng/expression-builtins':
+        specifier: workspace:*
+        version: link:../expression-builtins
+      '@orcheng/expression-lint':
+        specifier: workspace:*
+        version: link:../expression-lint
+      '@orcheng/lang-expression':
+        specifier: workspace:*
+        version: link:../lang-expression
       min-dom:
         specifier: 'catalog:'
         version: 5.3.0
@@ -779,7 +779,7 @@ importers:
       '@codemirror/language':
         specifier: 'catalog:'
         version: 6.13.1
-      '@kunpeng-io/lezer-expression':
+      '@orcheng/lezer-expression':
         specifier: workspace:*
         version: link:../lezer-expression
     devDependencies:
@@ -800,12 +800,12 @@ importers:
       '@codemirror/language':
         specifier: 'catalog:'
         version: 6.13.1
-      '@kunpeng-io/lezer-expression':
-        specifier: workspace:*
-        version: link:../lezer-expression
       '@lezer/common':
         specifier: 'catalog:'
         version: 1.5.5
+      '@orcheng/lezer-expression':
+        specifier: workspace:*
+        version: link:../lezer-expression
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -865,7 +865,7 @@ importers:
       '@codemirror/view':
         specifier: 'catalog:'
         version: 6.43.15
-      '@kunpeng-io/expression-editor':
+      '@orcheng/expression-editor':
         specifier: workspace:*
         version: link:../expression-editor
       classnames:
@@ -908,15 +908,15 @@ importers:
 
   packages/dmn/dmn-js:
     dependencies:
-      '@kunpeng-io/kernel-shared':
+      '@orcheng/kernel-shared':
         specifier: workspace:*
         version: link:../../common/kernel-shared
-      '@kunpeng-io/kunpeng-bpmn-moddle':
+      '@orcheng/orcheng-bpmn-moddle':
         specifier: workspace:*
-        version: link:../../bpmn/kunpeng-bpmn-moddle
-      '@kunpeng-io/kunpeng-dmn-moddle':
+        version: link:../../bpmn/orcheng-bpmn-moddle
+      '@orcheng/orcheng-dmn-moddle':
         specifier: workspace:*
-        version: link:../kunpeng-dmn-moddle
+        version: link:../orcheng-dmn-moddle
       bpmn-moddle:
         specifier: ^10.3.1
         version: 10.3.1
@@ -991,10 +991,10 @@ importers:
       '@babel/plugin-transform-react-jsx':
         specifier: 'catalog:'
         version: 7.29.7(@babel/core@7.29.13)
-      '@kunpeng-io/dmn-js':
+      '@orcheng/dmn-js':
         specifier: workspace:*
         version: link:../dmn-js
-      '@kunpeng-io/properties-panel':
+      '@orcheng/properties-panel':
         specifier: workspace:*
         version: link:../../common/properties-panel
       fs-extra:
@@ -1012,7 +1012,7 @@ importers:
 
   packages/dmn/dmn-js-toolbar:
     devDependencies:
-      '@kunpeng-io/dmn-js':
+      '@orcheng/dmn-js':
         specifier: workspace:*
         version: link:../dmn-js
       diagram-js:
@@ -1028,7 +1028,7 @@ importers:
         specifier: 'catalog:'
         version: 8.3.6(esbuild@0.28.2)
 
-  packages/dmn/kunpeng-dmn-moddle: {}
+  packages/dmn/orcheng-dmn-moddle: {}
 
   packages/form/form-js:
     devDependencies:
@@ -1044,10 +1044,10 @@ importers:
 
   packages/form/form-js-designer:
     dependencies:
-      '@kunpeng-io/form-js':
+      '@orcheng/form-js':
         specifier: workspace:*
         version: link:../form-js
-      '@kunpeng-io/form-js-vue':
+      '@orcheng/form-js-vue':
         specifier: workspace:*
         version: link:../form-js-vue
       sortablejs:
@@ -1081,7 +1081,7 @@ importers:
 
   packages/form/form-js-react:
     dependencies:
-      '@kunpeng-io/form-js':
+      '@orcheng/form-js':
         specifier: workspace:*
         version: link:../form-js
       dayjs:
@@ -1112,7 +1112,7 @@ importers:
 
   packages/form/form-js-vue:
     dependencies:
-      '@kunpeng-io/form-js':
+      '@orcheng/form-js':
         specifier: workspace:*
         version: link:../form-js
     devDependencies:
@@ -3054,11 +3054,6 @@ packages:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
     hasBin: true
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -3524,7 +3519,7 @@ snapshots:
 
   '@bpmn-io/semver-compat@0.1.0':
     dependencies:
-      semver: 7.8.5
+      semver: 7.8.6
 
   '@carbon/icons@11.92.0':
     dependencies:
@@ -5428,8 +5423,6 @@ snapshots:
   semver-compare@1.0.0: {}
 
   semver@6.3.1: {}
-
-  semver@7.8.5: {}
 
   semver@7.8.6: {}
 

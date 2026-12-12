@@ -1,4 +1,4 @@
-import { TextFieldEntry } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry } from '@orcheng/properties-panel';
 
 import {
   useService

@@ -21,7 +21,7 @@ export class CalledDecisionBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const calledDecision = ensureExtension(element, 'kunpeng:CalledDecision', bpmnFactory);
+    const calledDecision = ensureExtension(element, 'orcheng:CalledDecision', bpmnFactory);
 
     calledDecision.set(propertyName, value);
   }

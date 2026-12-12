@@ -35,7 +35,7 @@ export default defineConfig({
       babelConfig: {
         plugins: [
           ['@babel/plugin-transform-react-jsx', {
-            importSource: '@kunpeng-io/properties-panel/preact',
+            importSource: '@orcheng/properties-panel/preact',
             runtime: 'automatic'
           }]
         ]
@@ -48,8 +48,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      react: '@kunpeng-io/properties-panel/preact/compat',
-      preact: '@kunpeng-io/properties-panel/preact'
+      react: '@orcheng/properties-panel/preact/compat',
+      preact: '@orcheng/properties-panel/preact'
     }
   },
   build: {
@@ -67,8 +67,8 @@ export default defineConfig({
     },
     rollupOptions: {
       external: (id) => {
-        // Also match unscoped names (e.g. bpmn-js-properties-panel for @kunpeng-io/bpmn-js-properties-panel)
-        const unscopedDeps = nonbundledDependencies.map((d) => d.replace(/^@kunpeng-js\//, ''));
+        // Also match unscoped names (e.g. bpmn-js-properties-panel for @orcheng/bpmn-js-properties-panel)
+        const unscopedDeps = nonbundledDependencies.map((d) => d.replace(/^@orcheng\//, ''));
         const allDeps = [...nonbundledDependencies, ...unscopedDeps];
         const isExternal = allDeps.some((dep) => id === dep || id.startsWith(dep + '/'));
         const isForceBundle = nonExternalDependencies.some((dep) => id === dep || id.startsWith(dep + '/'));

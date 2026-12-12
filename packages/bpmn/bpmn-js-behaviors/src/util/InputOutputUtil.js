@@ -1,12 +1,12 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import { createElement } from './ElementUtil.js';
 
 /**
- * Get kunpeng:IoMapping from an element.
+ * Get orcheng:IoMapping from an element.
  *
  * @param {djs.model.Base|ModdleElement} element
  *
@@ -22,12 +22,12 @@ export function getIoMapping(element) {
   }
 
   return extensionElements.get('values').find((value) => {
-    return is(value, 'kunpeng:IoMapping');
+    return is(value, 'orcheng:IoMapping');
   });
 }
 
 /**
- * Get kunpeng:InputParameters from an element.
+ * Get orcheng:InputParameters from an element.
  *
  * @param  {djs.model.Base|ModdleElement} element
  *
@@ -37,14 +37,14 @@ export function getInputParameters(element) {
   const ioMapping = getIoMapping(element);
 
   if (ioMapping) {
-    return ioMapping.get('kunpeng:inputParameters');
+    return ioMapping.get('orcheng:inputParameters');
   }
 
   return [];
 }
 
 /**
- * Get kunpeng:OutputParameters from an element.
+ * Get orcheng:OutputParameters from an element.
  *
  * @param  {djs.model.Base|ModdleElement} element
  *
@@ -54,14 +54,14 @@ export function getOutputParameters(element) {
   const ioMapping = getIoMapping(element);
 
   if (ioMapping) {
-    return ioMapping.get('kunpeng:outputParameters');
+    return ioMapping.get('orcheng:outputParameters');
   }
 
   return [];
 }
 
 /**
- * Get kunpeng:Input at index.
+ * Get orcheng:Input at index.
  *
  * @param {djs.model.Base|ModdleElement} element
  * @param {number} index
@@ -73,7 +73,7 @@ export function getInputParameter(element, index) {
 }
 
 /**
- * Get kunpeng:Output at index.
+ * Get orcheng:Output at index.
  *
  * @param {djs.model.Base|ModdleElement} element
  * @param {number} index
@@ -85,5 +85,5 @@ export function getOutputParameter(element, index) {
 }
 
 export function createIoMapping(parent, bpmnFactory, properties) {
-  return createElement('kunpeng:IoMapping', properties, parent, bpmnFactory);
+  return createElement('orcheng:IoMapping', properties, parent, bpmnFactory);
 }

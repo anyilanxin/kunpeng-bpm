@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/expression-editor",
-  "version": "2026.10.3",
+  "name": "@orcheng/expression-editor",
+  "version": "2026.12.2",
   "description": "Editor for FEEL expressions.",
   "type": "module",
   "main": "./dist/index.js",
@@ -47,9 +47,9 @@
     "@codemirror/lint": "catalog:",
     "@codemirror/state": "catalog:",
     "@codemirror/view": "catalog:",
-    "@kunpeng-io/expression-builtins": "workspace:*",
-    "@kunpeng-io/expression-lint": "workspace:*",
-    "@kunpeng-io/lang-expression": "workspace:*",
+    "@orcheng/expression-builtins": "workspace:*",
+    "@orcheng/expression-lint": "workspace:*",
+    "@orcheng/lang-expression": "workspace:*",
     "@lezer/highlight": "catalog:",
     "min-dom": "catalog:",
     "mitt": "catalog:"

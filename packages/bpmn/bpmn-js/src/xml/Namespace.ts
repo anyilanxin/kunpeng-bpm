@@ -22,7 +22,7 @@
 /**
  * BPMN 2.0 与 DI 命名空间常量（规范 §8.2.1 / BPMN DI 章）。
  *
- * 组件只内置规范命名空间；业务扩展命名空间（kunpeng 等）一律经
+ * 组件只内置规范命名空间；业务扩展命名空间（orcheng 等）一律经
  * Modeler 实例化选项 moddleExtensions 外部注入（见 BpmnNamespaces），
  * 未注入时按标准 BPMN 2.0 处理——未知命名空间原文保留往返。
  */
@@ -37,7 +37,7 @@ export const NS = {
 /** 已知 BPMN/DI 命名空间集合（扩展属性识别用：不在此列的命名空间属性按扩展保留） */
 export const KNOWN_NS = new Set<string>([NS.BPMN, NS.BPMNDI, NS.OMGDC, NS.OMGDI, NS.XSI]);
 
-/** 标准前缀约定（对齐 kunpeng-modeler 产物：bpmn / bpmndi / dc / di / xsi；导入按命名空间 URI 解析，对源文件前缀无要求） */
+/** 标准前缀约定（对齐 orcheng-modeler 产物：bpmn / bpmndi / dc / di / xsi；导入按命名空间 URI 解析，对源文件前缀无要求） */
 export const STANDARD_PREFIXES: readonly { ns: string; prefix: string }[] = [
   { ns: NS.BPMN, prefix: 'bpmn' },
   { ns: NS.BPMNDI, prefix: 'bpmndi' },

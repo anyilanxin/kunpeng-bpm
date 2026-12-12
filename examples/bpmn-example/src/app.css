@@ -13,7 +13,7 @@ html, body {
 
 #app { position: relative; height: 100vh; }
 
-/* 顶部悬浮工具栏已插件化（@kunpeng-io/bpmn-js-toolbar，皮肤随包
+/* 顶部悬浮工具栏已插件化（@orcheng/bpmn-js-toolbar，皮肤随包
    assets/bpmn-js-toolbar.css，相对画布容器居中），示例不再自绘 */
 
 /* 画布缩略图（diagram-js-minimap）：用户定规右上角（折叠态小方块不与
@@ -87,7 +87,7 @@ html, body {
 
 /* 元素面板（palette）观感全部用 diagram-js.css 默认；
  * 单列窄条 + 条目区滚动两条功能性覆写属组件自有样式，
- * 已收进 packages/bpmn-js/src/styles/bpmn-js.css（经 '@kunpeng-io/bpmn-js/styles' 引入）。 */
+ * 已收进 packages/bpmn-js/src/styles/bpmn-js.css（经 '@orcheng/bpmn-js/styles' 引入）。 */
 
 /* ============ 示例插件：事件日志面板 ============ */
 .bpm-event-log {

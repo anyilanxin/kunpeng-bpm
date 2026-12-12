@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/expression-analyzer",
-  "version": "2026.10.3",
+  "name": "@orcheng/expression-analyzer",
+  "version": "2026.12.2",
   "description": "Static FEEL expression analyzer",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@kunpeng-io/lezer-expression": "workspace:*",
+    "@orcheng/lezer-expression": "workspace:*",
     "@lezer/common": "catalog:"
   },
   "devDependencies": {

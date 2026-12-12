@@ -2,13 +2,13 @@
 import {
   is,
   isAny
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   useService
 } from '../hooks';
 
-import { isKunpengUserTask } from '../provider/kunpeng/utils/FormUtil';
+import { isOrchengUserTask } from '../provider/orcheng/utils/FormUtil';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
@@ -83,7 +83,7 @@ const TooltipProvider = {
   'group-form': (element) => {
     const translate = useService('translate');
 
-    if (isKunpengUserTask(element)) {
+    if (isOrchengUserTask(element)) {
       return (
         <div>
           { translate('Link a form created with the Camunda Forms editor. To associate a custom form, application, or URL to the user task, specify an external reference. ')}

@@ -1,4 +1,4 @@
-import { FeelEntry as BaseFeelEntry, FeelTextAreaEntry as BaseFeelTextAreaEntry } from '@kunpeng-io/properties-panel';
+import { FeelEntry as BaseFeelEntry, FeelTextAreaEntry as BaseFeelTextAreaEntry } from '@orcheng/properties-panel';
 import { withTooltipContainer, withVariableContext } from './HOCs';
 
 export const FeelEntry = withTooltipContainer(BaseFeelEntry);

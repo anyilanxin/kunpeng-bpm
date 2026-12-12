@@ -4,10 +4,10 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "@kunpeng-io/form-js": ["../../packages/form/form-js/src/index.ts"],
-      "@kunpeng-io/form-js-vue": ["../../packages/form/form-js-vue/src/index.ts"],
-      "@kunpeng-io/form-js-react": ["../../packages/form/form-js-react/src/index.ts"],
-      "@kunpeng-io/form-js-designer": ["../../packages/form/form-js-designer/src/index.ts"]
+      "@orcheng/form-js": ["../../packages/form/form-js/src/index.ts"],
+      "@orcheng/form-js-vue": ["../../packages/form/form-js-vue/src/index.ts"],
+      "@orcheng/form-js-react": ["../../packages/form/form-js-react/src/index.ts"],
+      "@orcheng/form-js-designer": ["../../packages/form/form-js-designer/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts", "src/**/*.vue"]

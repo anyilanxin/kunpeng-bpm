@@ -1,19 +1,19 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import { getPrefixedId } from './IdsUtil.js';
 
 import { getExtensionElementsList } from './ExtensionElementsUtil.js';
 
-const FORM_KEY_PREFIX = 'kunpeng-forms:bpmn:',
+const FORM_KEY_PREFIX = 'orcheng-forms:bpmn:',
       USER_TASK_FORM_ID_PREFIX = 'UserTaskForm_';
 
 export function getFormDefinition(element) {
   const businessObject = getBusinessObject(element);
 
-  const formDefinitions = getExtensionElementsList(businessObject, 'kunpeng:FormDefinition');
+  const formDefinitions = getExtensionElementsList(businessObject, 'orcheng:FormDefinition');
 
   return formDefinitions[ 0 ];
 }
@@ -36,7 +36,7 @@ export function getUserTaskForm(element, options = {}) {
     formKey = formDefinition.get('formKey');
   }
 
-  const userTaskForms = getExtensionElementsList(rootElement, 'kunpeng:UserTaskForm');
+  const userTaskForms = getExtensionElementsList(rootElement, 'orcheng:UserTaskForm');
 
   return userTaskForms.find(userTaskForm => {
     return userTaskFormIdToFormKey(userTaskForm.get('id')) === formKey;

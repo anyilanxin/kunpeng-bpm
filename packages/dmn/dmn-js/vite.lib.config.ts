@@ -23,10 +23,10 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 /**
- * 组件库构建（npm 发布产物，scope @kunpeng-io）：
+ * 组件库构建（npm 发布产物，scope @orcheng）：
  * - dist/dmn-js.es.js（ESM）/ .cjs（CJS）
  * - 依赖内联自包含（与 bpmn-js 同款策略）：Node 原生 ESM 可直接 import、
- *   使用方 drop-in 即用（kunpeng 扩展描述符内联——组件内置；宿主扩展仍经
+ *   使用方 drop-in 即用（orcheng 扩展描述符内联——组件内置；宿主扩展仍经
  *   moddleExtensions 选项外部注入）
  * - 唯一例外：htm（Apache-2.0）保持外部依赖，守住 GPL-2.0-only 分发物
  *   不含不相容许可代码的合规边界
