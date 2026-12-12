@@ -1,11 +1,11 @@
 import {
   getLabel
-} from '@kunpeng-io/dmn-js';
+} from '@orcheng/dmn-js';
 
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/dmn-js';
+} from '@orcheng/dmn-js';
 
 
 import iconsByType from '../icons';

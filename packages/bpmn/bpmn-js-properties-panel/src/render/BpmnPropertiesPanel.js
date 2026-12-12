@@ -3,7 +3,7 @@ import {
   useMemo,
   useEffect,
   useCallback
-} from '@kunpeng-io/properties-panel/preact/hooks';
+} from '@orcheng/properties-panel/preact/hooks';
 
 import {
   find,
@@ -11,7 +11,7 @@ import {
   reduce
 } from 'min-dash';
 
-import { FeelLanguageContext, PropertiesPanel } from '@kunpeng-io/properties-panel';
+import { FeelLanguageContext, PropertiesPanel } from '@orcheng/properties-panel';
 
 import {
   BpmnPropertiesPanelContext
@@ -23,7 +23,7 @@ import { PanelPlaceholderProvider } from './PanelPlaceholderProvider';
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
 const DEFAULT_FEEL_LANGUAGE_CONTEXT = {
-  parserDialect: 'kunpeng'
+  parserDialect: 'orcheng'
 };
 
 /**

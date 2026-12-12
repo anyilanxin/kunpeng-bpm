@@ -22,7 +22,7 @@
 <!-- 协议日期值为 YYYY-MM-DD 字符串：value-format 让控件层直接吞吐字符串，无需 Date 互转 -->
 <script setup lang="ts">
 import { ElDatePicker } from 'element-plus';
-import type { DateField, FieldValue } from '@kunpeng-io/form-js';
+import type { DateField, FieldValue } from '@orcheng/form-js';
 
 defineProps<{
   field: DateField;

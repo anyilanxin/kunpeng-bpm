@@ -1,7 +1,7 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import ExtensionProperty from './ExtensionProperty';
 
@@ -16,7 +16,7 @@ import {
 import { without } from 'min-dash';
 
 
-export function ExtensionPropertiesProps({ element, injector, namespace = 'kunpeng' }) {
+export function ExtensionPropertiesProps({ element, injector, namespace = 'orcheng' }) {
   let businessObject = getRelevantBusinessObject(element);
 
   // do not offer for empty pools
@@ -185,20 +185,20 @@ export function getRelevantBusinessObject(element) {
   return businessObject;
 }
 
-function getPropertyName(namespace = 'kunpeng') {
-  if (namespace === 'kunpeng') {
+function getPropertyName(namespace = 'orcheng') {
+  if (namespace === 'orcheng') {
     return 'properties';
   }
 
   return 'values';
 }
 
-export function getProperties(element, namespace = 'kunpeng') {
+export function getProperties(element, namespace = 'orcheng') {
   const businessObject = getRelevantBusinessObject(element);
   return getExtensionElementsList(businessObject, `${namespace}:Properties`)[ 0 ];
 }
 
-export function getPropertiesList(element, namespace = 'kunpeng') {
+export function getPropertiesList(element, namespace = 'orcheng') {
   const businessObject = getRelevantBusinessObject(element);
   const properties = getProperties(businessObject, namespace);
 

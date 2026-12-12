@@ -1,4 +1,4 @@
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 import { PropertyDescription } from '../../../../components/PropertyDescription';
 import { PropertyTooltip } from '../../components/PropertyTooltip';
 import {

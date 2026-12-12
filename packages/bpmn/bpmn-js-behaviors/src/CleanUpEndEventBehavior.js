@@ -1,4 +1,4 @@
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 import { find, without } from 'min-dash';
 
@@ -68,5 +68,5 @@ export function getIoMapping(element) {
     return null;
   }
 
-  return find(values, value => is(value, 'kunpeng:IoMapping'));
+  return find(values, value => is(value, 'orcheng:IoMapping'));
 }

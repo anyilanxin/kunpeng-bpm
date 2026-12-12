@@ -21,7 +21,7 @@
 -->
 <script setup lang="ts">
 import { ElInputNumber } from 'element-plus';
-import type { FieldValue, NumberField } from '@kunpeng-io/form-js';
+import type { FieldValue, NumberField } from '@orcheng/form-js';
 
 defineProps<{
   field: NumberField;

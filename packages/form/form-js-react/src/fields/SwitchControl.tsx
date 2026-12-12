@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import { Switch } from 'antd';
-import type { SwitchField } from '@kunpeng-io/form-js';
+import type { SwitchField } from '@orcheng/form-js';
 import type { FieldComponentProps } from '../registry';
 
 export default function SwitchControl({ value, disabled, onChange }: FieldComponentProps<SwitchField>) {

@@ -20,11 +20,11 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 /**
- * @kunpeng-io/bpmn-js 组件自有功能样式。
+ * @orcheng/bpmn-js 组件自有功能样式。
  *
  * 使用方引入（必须在 diagram-js/assets/diagram-js.css 之后，同特异性靠后胜出）：
  *   import 'diagram-js/assets/diagram-js.css';
- *   import '@kunpeng-io/bpmn-js/styles';
+ *   import '@orcheng/bpmn-js/styles';
  *
  * 收录约束（产品决策"观感 = diagram-js.css 默认"，唯弹框家族除外）：
  * - 只放「功能性覆写」——影响布局/交互行为的规则，缺了组件功能不完整；
@@ -408,7 +408,7 @@
   flex-direction: column;
   background: var(--dmn-surface);
 }
-/* 概览工具条（Edit DRD / Open overview，样式对齐 kunpeng-modeler） */
+/* 概览工具条（Edit DRD / Open overview，样式对齐 orcheng-modeler） */
 .dmn-overview-toolbar {
   display: flex;
   gap: 10px;
@@ -622,7 +622,7 @@
   border-radius: 4px;
 }
 
-/* 决策表（table-js 底座，版式对齐 kunpeng-modeler 的 dmn-js 决策表：
+/* 决策表（table-js 底座，版式对齐 orcheng-modeler 的 dmn-js 决策表：
    Arial 14、完整网格线、输入|输出 3px 双线、表头 3px double 底、行号 56 右对齐
    +hover 删行钮、偶数行斑马纹、空输入格 - 居中、蓝 outline 选择、双击浮层编辑、
    hover 骑缝圆钮加列、表头铅笔开列编辑弹层、标题条=表名+Hit policy、footer 整行 hover 加行） */
@@ -1073,7 +1073,7 @@
   margin: 12px 0;
 }
 
-/* 字面表达式（对齐 kunpeng-modeler dmn-js：名字头/表达式区/属性区 三段全宽滚动列） */
+/* 字面表达式（对齐 orcheng-modeler dmn-js：名字头/表达式区/属性区 三段全宽滚动列） */
 .dmn-editor-content .dmn-literal-expression-container {
   --le-border-color: var(--dmn-line);
   width: 100%;
@@ -1154,7 +1154,7 @@
   min-width: 100px;
 }
 
-/* BKM boxed（对齐 kunpeng-modeler dmn-js：header 名 / F(x,y) 网格 body / Result footer） */
+/* BKM boxed（对齐 orcheng-modeler dmn-js：header 名 / F(x,y) 网格 body / Result footer） */
 .dmn-editor-content .dmn-boxed-expression-container {
   --le-border-color: var(--dmn-line);
   width: 100%;

@@ -23,7 +23,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 /**
- * 组件库构建（npm 发布产物，scope @kunpeng-io）：
+ * 组件库构建（npm 发布产物，scope @orcheng）：
  * - dist/bpmn-js.es.js（ESM）/ .cjs（CJS）
  * - 依赖内联自包含（bpmn-js 发布同款策略）：Node 原生 ESM 可直接 import、
  *   使用方 drop-in 即用（扩展命名空间描述符不内联——由使用方经

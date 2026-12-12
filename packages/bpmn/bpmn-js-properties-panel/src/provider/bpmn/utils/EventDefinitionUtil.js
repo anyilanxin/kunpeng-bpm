@@ -1,11 +1,11 @@
 import {
   isAny
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   find

@@ -21,7 +21,7 @@
 -->
 <script setup lang="ts">
 import { ElInput } from 'element-plus';
-import type { FieldValue, TextareaField } from '@kunpeng-io/form-js';
+import type { FieldValue, TextareaField } from '@orcheng/form-js';
 
 defineProps<{
   field: TextareaField;

@@ -3,7 +3,7 @@ import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor';
 import { isObject } from 'min-dash';
 import { applyConditions } from '../Condition';
 import { findExtension } from '../Helper';
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
 /**
  * Restores the original order of the template properties
@@ -38,27 +38,27 @@ export default class UpdateTemplatePropertiesOrder extends CommandInterceptor {
 
     const templateProperties = applyConditions(element, template).properties;
 
-    // kunpeng:Property
-    const kunpengProperties = findExtension(businessObject, 'kunpeng:Properties');
+    // orcheng:Property
+    const orchengProperties = findExtension(businessObject, 'orcheng:Properties');
 
-    if (kunpengProperties) {
-      this._updateKunpengPropertiesOrder(kunpengProperties, templateProperties, commands, context);
+    if (orchengProperties) {
+      this._updateOrchengPropertiesOrder(orchengProperties, templateProperties, commands, context);
     }
 
-    // kunpeng:IoMapping
-    const ioMapping = findExtension(businessObject, 'kunpeng:IoMapping');
+    // orcheng:IoMapping
+    const ioMapping = findExtension(businessObject, 'orcheng:IoMapping');
 
     if (ioMapping) {
 
-      // kunpeng:Input
+      // orcheng:Input
       this._updateInputOrder(ioMapping, templateProperties, commands, context);
 
-      // kunpeng:Output
+      // orcheng:Output
       this._updateOutputOrder(ioMapping, templateProperties, commands, context);
     }
 
-    // kunpeng:additionDynamics
-    const additionDynamics = findExtension(businessObject, 'kunpeng:additionDynamics');
+    // orcheng:additionDynamics
+    const additionDynamics = findExtension(businessObject, 'orcheng:additionDynamics');
 
     if (additionDynamics) {
       this._updateadditionDynamicsOrder(additionDynamics, templateProperties, commands, context);
@@ -77,13 +77,13 @@ export default class UpdateTemplatePropertiesOrder extends CommandInterceptor {
     }
   }
 
-  _updateKunpengPropertiesOrder(kunpengProperties, templateProperties, commands, context) {
+  _updateOrchengPropertiesOrder(orchengProperties, templateProperties, commands, context) {
     const findIndex = (properties, propertyToFind) =>
       properties.findIndex(prop =>
-        prop.binding.type == 'kunpeng:property' && prop.binding.name === propertyToFind.get('name')
+        prop.binding.type == 'orcheng:property' && prop.binding.name === propertyToFind.get('name')
       );
 
-    const properties = kunpengProperties.get('properties');
+    const properties = orchengProperties.get('properties');
 
     if (properties.length < 1)
       return;
@@ -98,7 +98,7 @@ export default class UpdateTemplatePropertiesOrder extends CommandInterceptor {
         cmd: 'element.updateModdleProperties',
         context: {
           ...context,
-          moddleElement: kunpengProperties,
+          moddleElement: orchengProperties,
           properties: {
             properties: newPropertiesOrder
           }
@@ -111,7 +111,7 @@ export default class UpdateTemplatePropertiesOrder extends CommandInterceptor {
 
     const findIndex = (properties, propertyToFind) =>
       properties.findIndex(prop =>
-        prop.binding.type == 'kunpeng:input' && prop.binding.name === propertyToFind.get('target')
+        prop.binding.type == 'orcheng:input' && prop.binding.name === propertyToFind.get('target')
       );
 
     const inputParameters = ioMapping.get('inputParameters');
@@ -140,7 +140,7 @@ export default class UpdateTemplatePropertiesOrder extends CommandInterceptor {
 
     const findIndex = (properties, propertyToFind) =>
       properties.findIndex(prop =>
-        prop.binding.type == 'kunpeng:output' && prop.binding.source === propertyToFind.get('source')
+        prop.binding.type == 'orcheng:output' && prop.binding.source === propertyToFind.get('source')
       );
 
     const outputParameters = ioMapping.get('outputParameters');
@@ -169,10 +169,10 @@ export default class UpdateTemplatePropertiesOrder extends CommandInterceptor {
 
     const findIndex = (properties, propertyToFind) =>
       properties.findIndex(prop =>
-        prop.binding.type == 'kunpeng:taskHeader' && prop.binding.key === propertyToFind.get('key')
+        prop.binding.type == 'orcheng:taskHeader' && prop.binding.key === propertyToFind.get('key')
       );
 
-    const headers = additionDynamics.get('kunpeng:values');
+    const headers = additionDynamics.get('orcheng:values');
 
     if (headers.length < 1)
       return;

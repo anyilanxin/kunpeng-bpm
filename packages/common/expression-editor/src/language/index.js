@@ -1,4 +1,4 @@
-import { qlexpression } from '@kunpeng-io/lang-expression';
+import { qlexpression } from '@orcheng/lang-expression';
 
 /**
  * @typedef { 'expression' | 'unaryTests' } Dialect

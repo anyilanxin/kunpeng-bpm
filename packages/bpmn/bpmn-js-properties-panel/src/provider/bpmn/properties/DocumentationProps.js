@@ -1,12 +1,12 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   TextAreaEntry,
   isTextAreaEntryEdited
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 import {
   useService
@@ -18,7 +18,7 @@ const DOCUMENTATION_TEXT_FORMAT = 'text/plain';
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

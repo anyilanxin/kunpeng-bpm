@@ -1,15 +1,15 @@
 import {
   getBusinessObject
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   sortBy
 } from 'min-dash';
 
-import { isSelectEntryEdited } from '@kunpeng-io/properties-panel';
+import { isSelectEntryEdited } from '@orcheng/properties-panel';
 import ReferenceSelect from '../../../entries/ReferenceSelect';
 
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 
 import {
   getMessage,
@@ -32,7 +32,7 @@ export const CREATE_NEW_OPTION = 'create-new';
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**
@@ -136,7 +136,7 @@ function MessageRef(props) {
 }
 
 function withoutTemplatedMessages(messages) {
-  return messages.filter(message => !message.get('kunpeng:modelerTemplate'));
+  return messages.filter(message => !message.get('orcheng:modelerTemplate'));
 }
 
 

@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { Component } from 'vue';
-import type { FieldDefinition, FieldValue } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FieldValue } from '@orcheng/form-js';
 import { getFieldComponent } from './registry';
 import TextField from './fields/TextField.vue';
 import TextareaField from './fields/TextareaField.vue';

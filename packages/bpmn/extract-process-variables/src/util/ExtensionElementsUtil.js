@@ -9,7 +9,7 @@ import { filter } from 'min-dash';
  * @return {ModdleElement} the inputOutput object
  */
 export function getInputOutput(element) {
-  return (getElements(element, 'kunpeng:IoMapping') || [])[0];
+  return (getElements(element, 'orcheng:IoMapping') || [])[0];
 }
 
 /**
@@ -43,7 +43,7 @@ export function getInputMappings(element) {
 export function getMultiInstanceInputElement(element) {
   const loopCharacteristics = element.loopCharacteristics;
 
-  const extensionElement = loopCharacteristics && getElements(loopCharacteristics, 'kunpeng:LoopCharacteristics')[0];
+  const extensionElement = loopCharacteristics && getElements(loopCharacteristics, 'orcheng:LoopCharacteristics')[0];
 
   return extensionElement && extensionElement.inputElement;
 }
@@ -59,7 +59,7 @@ export function getMultiInstanceOutputCollection(element) {
 
   const loopCharacteristics = element.loopCharacteristics;
 
-  const extensionElement = loopCharacteristics && getElements(loopCharacteristics, 'kunpeng:LoopCharacteristics')[0];
+  const extensionElement = loopCharacteristics && getElements(loopCharacteristics, 'orcheng:LoopCharacteristics')[0];
 
   return extensionElement && extensionElement.outputCollection;
 }
@@ -72,7 +72,7 @@ export function getMultiInstanceOutputCollection(element) {
  * @returns {string|undefined} outputCollection name, if existing
  */
 export function getAdHocOutputCollection(element) {
-  const adHoc = getElements(element, 'kunpeng:AdHoc')[0];
+  const adHoc = getElements(element, 'orcheng:AdHoc')[0];
 
   return adHoc && adHoc.outputCollection;
 }
@@ -84,7 +84,7 @@ export function getAdHocOutputCollection(element) {
  * @returns {MoodleElement} the calledDecision object
  */
 export function getCalledDecision(element) {
-  return (getElements(element, 'kunpeng:CalledDecision') || [])[0];
+  return (getElements(element, 'orcheng:CalledDecision') || [])[0];
 }
 
 
@@ -95,7 +95,7 @@ export function getCalledDecision(element) {
  * @returns {MoodleElement} the script object
  */
 export function getScript(element) {
-  return (getElements(element, 'kunpeng:Script') || [])[0];
+  return (getElements(element, 'orcheng:Script') || [])[0];
 }
 
 // helpers //////////

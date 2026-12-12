@@ -1,6 +1,6 @@
 import {
   createContext
-} from '@kunpeng-io/properties-panel/preact';
+} from '@orcheng/properties-panel/preact';
 
 const BpmnPropertiesPanelContext = createContext({
   selectedElement: null,

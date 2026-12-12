@@ -1,6 +1,6 @@
 import {
   getBusinessObject
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   sortBy
@@ -10,7 +10,7 @@ import {
   TextFieldEntry,
   isTextFieldEntryEdited,
   isSelectEntryEdited
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 import ReferenceSelect from '../../../entries/ReferenceSelect';
 
 import {
@@ -37,7 +37,7 @@ const CREATE_NEW_OPTION = 'create-new';
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

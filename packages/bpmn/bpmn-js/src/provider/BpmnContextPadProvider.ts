@@ -32,7 +32,7 @@ import { BpmnAlignMenuProvider } from './BpmnAlignMenuProvider';
 import { BpmnAppendMenuProvider, BpmnFlowTypeMenuProvider } from './BpmnElementMenuProvider';
 import { bpmnEntryHtml } from '../icons/BpmnIcons';
 import { toolEntryHtml } from '../icons/ToolIcons';
-import { alignPadEntryHtml } from '@kunpeng-io/kernel-shared';
+import { alignPadEntryHtml } from '@orcheng/kernel-shared';
 import { BpmnPopup, type BpmnPopupAnchor } from './BpmnPopup';
 import type { BpmnMode } from '../mode/BpmnMode';
 

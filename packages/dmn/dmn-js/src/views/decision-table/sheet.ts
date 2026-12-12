@@ -22,8 +22,8 @@
 /**
  * 决策表 Sheet 模型派生（DMN 语义树 → table-js 行列结构，纯函数）与
  * 列宽常量、命中策略/内建类型词表、表级几何同步。
- * 版式/交互对齐 kunpeng-modeler 的 dmn-js-decision-table 组件层
- * （2026-10-27 用户裁定「参考 kunpeng-modeler 改」）。
+ * 版式/交互对齐 orcheng-modeler 的 dmn-js-decision-table 组件层
+ * （2026-10-27 用户裁定「参考 orcheng-modeler 改」）。
  */
 
 /** 列规格（模型派生的列描述；key 供列宽 WeakMap 弱引用） */
@@ -43,11 +43,11 @@ const EMPTY_INPUT_COL_KEY: object = { col: 'empty-input' };
 const EMPTY_OUTPUT_COL_KEY: object = { col: 'empty-output' };
 const EMPTY_ANN_COL_KEY: object = { col: 'empty-ann' };
 export const MIN_COL_WIDTH = 40;
-/** 默认列宽（对齐 kunpeng-modeler：行号 56 / 数据列 192） */
+/** 默认列宽（对齐 orcheng-modeler：行号 56 / 数据列 192） */
 export const INDEX_COL_WIDTH = 56;
 export const DEFAULT_COL_WIDTH = 192;
 
-/** 命中策略词表（DMN 1.6 §7.2.4；label/explanation 对齐 kunpeng-modeler） */
+/** 命中策略词表（DMN 1.6 §7.2.4；label/explanation 对齐 orcheng-modeler） */
 export const HIT_POLICIES: Array<{ value: string; label: string; explanation: string }> = [
   { value: 'UNIQUE', label: 'Unique', explanation: 'At most one rule matches (multiple matches raise an error)' },
   { value: 'FIRST', label: 'First', explanation: 'First matching rule from top to bottom' },

@@ -3,7 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@kunpeng-io/dmn-js": ["./src/index.ts"]
+      "@orcheng/dmn-js": ["./src/index.ts"]
     }
   },
   "include": ["src"]

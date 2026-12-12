@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { forwardRef } from 'preact/compat';
 
-import Editor from '@kunpeng-io/expression-editor';
+import Editor from '@orcheng/expression-editor';
 
 import { EditorView, lineNumbers } from '@codemirror/view';
 

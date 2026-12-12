@@ -1,4 +1,4 @@
-import { is } from '@kunpeng-io/dmn-js';
+import { is } from '@orcheng/dmn-js';
 
 import { createElement } from './ElementUtil';
 

@@ -21,7 +21,7 @@
  */
 /* 数据字段的表单行：label/必填星号/错误外显（antd Form.Item 仅作排版与展示载体，不接 form store） */
 import { Form } from 'antd';
-import type { FieldDefinition, FieldValue, FormData, FormEngine } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FieldValue, FormData, FormEngine } from '@orcheng/form-js';
 import FieldControl from './FieldControl';
 
 interface FieldRowProps {

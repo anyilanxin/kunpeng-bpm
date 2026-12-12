@@ -1,10 +1,10 @@
 import {
   getBusinessObject
-} from '@kunpeng-io/dmn-js';
+} from '@orcheng/dmn-js';
 
-import { TextFieldEntry, isTextFieldEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry, isTextFieldEntryEdited } from '@orcheng/properties-panel';
 
-import { useCallback } from '@kunpeng-io/properties-panel/preact/hooks';
+import { useCallback } from '@orcheng/properties-panel/preact/hooks';
 
 import {
   useService
@@ -16,7 +16,7 @@ import {
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import type { ComponentType } from 'react';
-import type { FieldDefinition, FieldValue } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FieldValue } from '@orcheng/form-js';
 
 /**
  * 字段组件契约（与 Vue 版同形，回调名从 update:value 换 React 惯例 onChange）：

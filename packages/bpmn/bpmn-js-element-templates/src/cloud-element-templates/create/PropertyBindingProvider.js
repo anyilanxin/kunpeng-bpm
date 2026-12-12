@@ -1,4 +1,4 @@
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 import { getDefaultValue } from '../Helper';
 import { isExpression, createExpression } from '../util/bpmnExpressionUtil';
 

@@ -22,7 +22,7 @@
 <!-- 选项行编辑器：label/value 行式管理；value 输入按数字/布尔/字符串自动定型；末行不可删（结构校验要求非空） -->
 <script setup lang="ts">
 import { ElButton, ElInput } from 'element-plus';
-import type { FieldOption, RadioField, SelectField, CheckboxField } from '@kunpeng-io/form-js';
+import type { FieldOption, RadioField, SelectField, CheckboxField } from '@orcheng/form-js';
 
 const props = defineProps<{
   field: SelectField | RadioField | CheckboxField;

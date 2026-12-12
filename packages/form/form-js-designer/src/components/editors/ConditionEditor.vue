@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ElButton, ElInput, ElOption, ElSelect } from 'element-plus';
-import type { Condition, FormSchema } from '@kunpeng-io/form-js';
+import type { Condition, FormSchema } from '@orcheng/form-js';
 
 const props = defineProps<{
   schema: FormSchema;

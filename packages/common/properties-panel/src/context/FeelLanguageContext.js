@@ -4,9 +4,9 @@ import {
 
 /**
  * @typedef { {
- *   parserDialect?: import('@kunpeng-io/expression-editor').ParserDialect,
- *   builtins?: import('@kunpeng-io/expression-editor').Variable[],
- *   dialect?: import('@kunpeng-io/expression-editor').Dialect
+ *   parserDialect?: import('@orcheng/expression-editor').ParserDialect,
+ *   builtins?: import('@orcheng/expression-editor').Variable[],
+ *   dialect?: import('@orcheng/expression-editor').Dialect
  * } } FeelLanguageContextType
  */
 

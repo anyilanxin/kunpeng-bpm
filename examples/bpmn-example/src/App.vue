@@ -6,13 +6,13 @@
  * - Modeler 挂载到 div ref，示例插件按 URL 参数加载（?plugin=0 关闭）
  * - 实例形态（编辑/预览/导航）在标题栏左侧菜单切换——编辑器工具栏专注画布
  *   动作，不承载实例形态（导航需求由导航形态单独提供，编辑态自带导航工具）
- * - 工具栏插件（@kunpeng-io/bpmn-js-toolbar）：撤销/重做/横纵布局切换/缩放为
+ * - 工具栏插件（@orcheng/bpmn-js-toolbar）：撤销/重做/横纵布局切换/缩放为
  *   插件内置（布局单钮图标随当前朝向换显、提示写明具体目标朝向），
  *   应用级动作（导入导出/取色器）经 bpmnToolbar.actions 注册，
  *   相对画布水平居中，宽度上限内装不下收「更多」；三形态实例通用装配
  *   （只读底座缺的编辑服务由插件自行非严格解析，相应组不建）；
  *   暗色/面板属宿主应用能力，挂标题栏右区 bar 槽位（视图切换器左侧）
- * - 属性面板（@kunpeng-io/bpmn-js-properties-panel）：编辑态右侧列，可经
+ * - 属性面板（@orcheng/bpmn-js-properties-panel）：编辑态右侧列，可经
  *   标题栏开关收起（additionalModules 装配，容器经 propertiesPanel.parent
  *   透传，插件 config 键，组件不逐键白名单；面板头部记法图标注入内核
  *   透出的 iconOfElement，画布/palette/面板三处同源）
@@ -22,27 +22,27 @@
  *   另接上游 bpmn-js-color-picker（contextPad 调色板弹窗，同一 setColor 通道），
  *   色板经 colorPicker config 键透传
  * - 上游 diagram-js-grid：画布背景网格层，随 gridSnapping 开关显隐，编辑态装配
- * - 上游 diagram-js-minimap：画布缩略图/视口导航（参考 kunpeng-modeler 接法）
+ * - 上游 diagram-js-minimap：画布缩略图/视口导航（参考 orcheng-modeler 接法）
  * - 流程图/XML 视图切换是示例自有的卡片组件（components/XmlViewCard.vue），
  *   只消费组件包公开 API（saveXML/importXML），组件包本身不含视图切换功能
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { Modeler, Viewer, NavigatedViewer, iconOfElement } from '@kunpeng-io/bpmn-js';
-import { BpmnToolbarModule } from '@kunpeng-io/bpmn-js-toolbar';
-import { bpmnI18nConfig, type KunpengLocale } from '@kunpeng-io/bpm-i18n';
-import type { ToolbarActionSpec } from '@kunpeng-io/bpmn-js-toolbar';
+import { Modeler, Viewer, NavigatedViewer, iconOfElement } from '@orcheng/bpmn-js';
+import { BpmnToolbarModule } from '@orcheng/bpmn-js-toolbar';
+import { bpmnI18nConfig, type OrchengLocale } from '@orcheng/bpm-i18n';
+import type { ToolbarActionSpec } from '@orcheng/bpmn-js-toolbar';
 import MinimapModule from 'diagram-js-minimap';
 import {
   BpmnPropertiesPanelModule,
   BpmnPropertiesProviderModule,
-  KunpengPropertiesProviderModule
-} from '@kunpeng-io/bpmn-js-properties-panel';
+  OrchengPropertiesProviderModule
+} from '@orcheng/bpmn-js-properties-panel';
 // 上游 bpmn-io 插件（纯 DI 模块声明，additionalModules 直插；color-picker 须走 /colors 子路径）
 import BpmnColorPickerModule from 'bpmn-js-color-picker/colors';
 import gridModule from 'diagram-js-grid';
-import behaviorsModule from '@kunpeng-io/bpmn-js-behaviors';
-import LintingModelerModule from '@kunpeng-io/linting/modeler';
-// kunpeng 业务协议由组件包内置（BpmnModdle 与上游 bpmn-moddle 标准资源一并注册），宿主无需注入
+import behaviorsModule from '@orcheng/bpmn-js-behaviors';
+import LintingModelerModule from '@orcheng/linting/modeler';
+// orcheng 业务协议由组件包内置（BpmnModdle 与上游 bpmn-moddle 标准资源一并注册），宿主无需注入
 import { SamplePluginModule } from './sample-plugin';
 import { CUSTOM_COLOR_PICKER_COLORS } from './color-palette';
 import { createInitialBpmn } from './bpmn-template';
@@ -75,14 +75,14 @@ function getModeler(): Modeler | null {
 const usePlugin = new URLSearchParams(location.search).get('plugin') !== '0';
 
 /** 编辑态实例的模块装配：组件默认集 + 属性面板三模块 + grid/调色板/缩略图插件
- * + kunpeng 扩展缺省行为集（建形补缺省/XML 卫生，源码直出包直插）+ 校验集成
- * （@kunpeng-io/linting：装上即得工具栏「开启校验」钮——激活开关+画布问题
- * 标注+点击定位，规则=bpmnlint-plugin-kunpeng-compat）+ 示例插件 */
+ * + orcheng 扩展缺省行为集（建形补缺省/XML 卫生，源码直出包直插）+ 校验集成
+ * （@orcheng/linting：装上即得工具栏「开启校验」钮——激活开关+画布问题
+ * 标注+点击定位，规则=bpmnlint-plugin-orcheng-compat）+ 示例插件 */
 function editorModules(): any[] {
   const modules = [
     BpmnPropertiesPanelModule,
     BpmnPropertiesProviderModule,
-    KunpengPropertiesProviderModule,
+    OrchengPropertiesProviderModule,
     gridModule,
     BpmnColorPickerModule,
     MinimapModule,
@@ -109,7 +109,7 @@ function toggleDark(): void {
 
 /** 按形态建实例：工具栏插件三形态通用装配（只读底座缺的编辑组由插件自行不建），
  * 编辑态另挂属性面板（parent 容器 + 面板模块）+ 调色板配置；i18n 词典模块
- * 随 locale 装配（@kunpeng-io/bpm-i18n：zh=面板汉化、en=内核 UI 英文） */
+ * 随 locale 装配（@orcheng/bpm-i18n：zh=面板汉化、en=内核 UI 英文） */
 function createInstance(formKind: 'edit' | 'navigated' | 'view'): Modeler {
   const base = {
     container: canvasHost.value!,
@@ -117,7 +117,7 @@ function createInstance(formKind: 'edit' | 'navigated' | 'view'): Modeler {
     additionalModules: [BpmnToolbarModule],
     bpmnToolbar: { actions: buildToolbarActions() },
     // 词典走 config 通道（palette 等默认模块 __init__ 急切构造，DI 服务替换
-    // 对早捕获消费者不生效——见 @kunpeng-io/bpm-i18n 头注释）
+    // 对早捕获消费者不生效——见 @orcheng/bpm-i18n 头注释）
     bpmnI18n: bpmnI18nConfig(locale.value),
     // 按当前主题给渲染缺省（实例重建后无需再 setTheme）
     bpmnRenderer: { ...RENDERER_THEMES[dark.value ? 'dark' : 'light'] }
@@ -173,9 +173,9 @@ async function switchForm(next: 'edit' | 'navigated' | 'view'): Promise<void> {
   await modeler.importXML(xml);
 }
 
-// ---------- 语言（@kunpeng-io/bpm-i18n 演示：词典为构造期装配，切换=保内容重建） ----------
+// ---------- 语言（@orcheng/bpm-i18n 演示：词典为构造期装配，切换=保内容重建） ----------
 
-const locale = ref<KunpengLocale>('zh-CN');
+const locale = ref<OrchengLocale>('zh-CN');
 
 async function switchLocale(): Promise<void> {
   if (!modeler) {

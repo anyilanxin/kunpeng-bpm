@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ElRadio, ElRadioGroup } from 'element-plus';
-import type { FieldValue, RadioField } from '@kunpeng-io/form-js';
+import type { FieldValue, RadioField } from '@orcheng/form-js';
 
 const props = defineProps<{
   field: RadioField;

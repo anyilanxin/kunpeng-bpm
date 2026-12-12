@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/element-templates-validator",
-  "version": "2026.11.1",
+  "name": "@orcheng/element-templates-validator",
+  "version": "2026.12.2",
   "description": "Validate element templates based on JSON Schema",
   "type": "module",
   "main": "dist/index.cjs",
@@ -37,7 +37,7 @@
     "vite": "catalog:"
   },
   "dependencies": {
-    "@kunpeng-io/element-templates-json-schema": "workspace:*",
+    "@orcheng/element-templates-json-schema": "workspace:*",
     "json-source-map": "catalog:",
     "min-dash": "catalog:"
   },

@@ -21,7 +21,7 @@
  */
 import { DatePicker } from 'antd';
 import dayjs from 'dayjs';
-import type { DateField } from '@kunpeng-io/form-js';
+import type { DateField } from '@orcheng/form-js';
 import type { FieldComponentProps } from '../registry';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

@@ -1,7 +1,7 @@
 import {
   parser,
   trackVariables
-} from '@kunpeng-io/lezer-expression';
+} from '@orcheng/lezer-expression';
 
 import {
   LRLanguage,

@@ -1,4 +1,4 @@
-import type { FormSchema } from '@kunpeng-io/form-js';
+import type { FormSchema } from '@orcheng/form-js';
 
 /**
  * 演示表单定义（请假申请）：覆盖全部 8 类字段 + 分组 + 显隐/禁用联动 + 规则。

@@ -19,7 +19,7 @@ import { coerce, valid as isSemverValid } from 'semver';
 const packageVersion = process.env.PKG_VERSION;
 
 /**
- * @typedef {import('@kunpeng-io/bpmn-js/lib/model/Types').Element} Element
+ * @typedef {import('@orcheng/bpmn-js/lib/model/Types').Element} Element
  */
 
 /**

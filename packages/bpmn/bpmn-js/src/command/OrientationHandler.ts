@@ -69,7 +69,7 @@ import type ElementRegistry from 'diagram-js/lib/core/ElementRegistry';
 import type { OrientationService, ModelOrientation } from '../meta/Orientation';
 import { SIZES, isSubProcessFamily } from '../meta/ElementTypes';
 import { refitLaneBands } from '../util/PoolGeometry';
-import { applyRect, snapshotWaypoints } from '@kunpeng-io/kernel-shared';
+import { applyRect, snapshotWaypoints } from '@orcheng/kernel-shared';
 
 /** 结构容器族：区域随轴换向（宽高互换）；普通图形符号尺寸朝向无关 */
 function isTransposingContainer(element: any): boolean {

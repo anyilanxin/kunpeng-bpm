@@ -1,5 +1,5 @@
 {
-  "name": "kunpeng-bpm",
+  "name": "orcheng-bpm",
   "private": true,
   "version": "0.0.0",
   "description": "BPMN 2.0 建模器 monorepo（组件 + moddle 扩展 + Vue 接入示例）",

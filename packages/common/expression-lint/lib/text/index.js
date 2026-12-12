@@ -1,4 +1,4 @@
-import { parser, trackVariables } from '@kunpeng-io/lezer-expression';
+import { parser, trackVariables } from '@orcheng/lezer-expression';
 import lintAll from '../shared/index.js';
 import { createContext } from './util.js';
 

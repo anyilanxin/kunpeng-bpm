@@ -11,7 +11,7 @@ export default class ElementTemplatesCommands {
     );
 
     commandStack.registerHandler(
-      'propertiesPanel.kunpeng.changeTemplate',
+      'propertiesPanel.orcheng.changeTemplate',
       ChangeElementTemplateHandler
     );
 
@@ -61,7 +61,7 @@ function applyDefaultTemplate(element, elementTemplates, commandStack) {
 
   if (!elementTemplates.get(element) && elementTemplates.getDefault(element)) {
 
-    const command = 'propertiesPanel.kunpeng.changeTemplate';
+    const command = 'propertiesPanel.orcheng.changeTemplate';
     const commandContext = {
       element: element,
       newTemplate: elementTemplates.getDefault(element)

@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 
 import pkg from './package.json' with { type: 'json' };
-import { createStandaloneKunpengValidator } from './tasks/createStandaloneValidator.js';
+import { createStandaloneOrchengValidator } from './tasks/createStandaloneValidator.js';
 
-const standaloneValidatorPath = createStandaloneKunpengValidator();
+const standaloneValidatorPath = createStandaloneOrchengValidator();
 
 const externalDeps = [
   ...Object.keys(pkg.dependencies || {}),
@@ -13,7 +13,7 @@ const externalDeps = [
 export default defineConfig({
   resolve: {
     alias: {
-      './validateKunpeng': standaloneValidatorPath
+      './validateOrcheng': standaloneValidatorPath
     }
   },
   build: {

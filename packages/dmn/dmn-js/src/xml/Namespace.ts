@@ -23,7 +23,7 @@
  * DMN 1.3 与 DMNDI 命名空间常量（规范 §11.3 交换语法；URI 与 dmn-moddle@12
  * 描述符一致，前缀约定对齐官方示例 dmn / dmndi / dc / di / xsi）。
  *
- * 组件只内置规范命名空间；业务扩展命名空间（kunpeng 等）一律经
+ * 组件只内置规范命名空间；业务扩展命名空间（orcheng 等）一律经
  * Modeler 实例化选项 moddleExtensions 外部注入（见 DmnNamespaces），
  * 未注入时按标准 DMN 1.3 处理——未知命名空间原文保留往返。
  */

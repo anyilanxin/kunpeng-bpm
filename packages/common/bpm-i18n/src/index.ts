@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 /**
- * @kunpeng-io/bpm-i18n：鲲鹏建模器语言包（key=英文，2026-11-19 契约翻转；同日目录规范化）。
+ * @orcheng/bpm-i18n：鲲鹏建模器语言包（key=英文，2026-11-19 契约翻转；同日目录规范化）。
  *
  * 契约：内核源码 UI 文案 key=英文原文，未装配词典=英文透传（即缺省观感）；
  * 各语言以 en→xx 词典装配。
@@ -28,14 +28,14 @@
  * **目录约定**：`src/<locale>/{bpmn,dmn,panel}.ts` 每语言一目录三词典
  * （bpmn 线 / dmn 线 / 属性面板共用）；`en` 为源码 key 透传无目录。
  * **新增语言** = 复制任一语言目录为 `<locale>/`、翻译 value、在下方
- * DICTS 与 KunpengLocale 挂载（或宿主用词典资产自行合并定制）。
+ * DICTS 与 OrchengLocale 挂载（或宿主用词典资产自行合并定制）。
  * 现有语言：`zh-CN`（简体，人工维护源）、`zh-TW`（繁體，OpenCC s2twp
  * 由 zh-CN 生成，术语按需手工精调）。
  *
  * 接入（config 词典通道——Modeler 构造项 `bpmnI18n`/`dmnI18n`，随插件 config
  * 透传进内核词典服务构造期，对全部消费者生效；语言为构造期装配，切换=重建实例）：
  * ```ts
- * import { bpmnI18nConfig, dmnI18nConfig } from '@kunpeng-io/bpm-i18n';
+ * import { bpmnI18nConfig, dmnI18nConfig } from '@orcheng/bpm-i18n';
  *
  * new BpmnModeler({ ..., bpmnI18n: bpmnI18nConfig('zh-TW') });
  * new DmnModeler({ ..., dmnI18n: dmnI18nConfig('zh-TW') });
@@ -58,7 +58,7 @@ import { dmnZhTW } from './zh-TW/dmn';
 import { panelZhTW } from './zh-TW/panel';
 
 /** 已支持的语言（en-US=源码 key 透传，无词典目录） */
-export type KunpengLocale = 'en-US' | 'zh-CN' | 'zh-TW';
+export type OrchengLocale = 'en-US' | 'zh-CN' | 'zh-TW';
 
 /** 词典资产出口（宿主自定义语言/增补词条时合并使用） */
 export { bpmnZhCN, dmnZhCN, panelZhCN, bpmnZhTW, dmnZhTW, panelZhTW };

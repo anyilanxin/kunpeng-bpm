@@ -22,7 +22,7 @@
 /**
  * 产物准备（构建后置步骤，同 form-js-vue 模式）：
  * 1) dist JS 产物前置 GPL+CE 版权横幅（react/antd/dayjs 均为 peer 外部化，
- *    内联仅自家 @kunpeng-io/form-js，无第三方内联声明段）；
+ *    内联仅自家 @orcheng/form-js，无第三方内联声明段）；
  *    生成物头部新增 N 行时 sourcemap.mappings 前补 N 个「;」（行数对齐，
  *    段内相对增量不受影响），保证补写后映射不错位；
  * 2) dist/types/**.d.ts 补文件级版权头（tsc 声明产物不带注释）。

@@ -1,6 +1,6 @@
-import { isAny } from '@kunpeng-io/bpmn-js';
+import { isAny } from '@orcheng/bpmn-js';
 
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 
 import { find } from 'min-dash';
 

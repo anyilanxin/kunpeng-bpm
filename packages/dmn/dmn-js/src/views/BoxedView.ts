@@ -16,7 +16,7 @@
  * that accompanied this work).
  */
 /**
- * BKM boxed 视图（DmnBoxedViewModule 载体，版式对齐 kunpeng-modeler）：
+ * BKM boxed 视图（DmnBoxedViewModule 载体，版式对齐 orcheng-modeler）：
  * header 名（21px 就地编辑）+形态标签 / function-definition 网格
  * （F 字符 + 参数 chip〔名/类型/删〕+ 添加参数 + body 表达式）/ Result
  * （Variable name·type 两列 grid）。结构改动全走 DmnModeling 命令。

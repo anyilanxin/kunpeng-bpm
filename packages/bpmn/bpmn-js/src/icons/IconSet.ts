@@ -178,7 +178,7 @@ export interface IconSetAsset {
   stroke?: boolean;
 }
 
-import { svgShellRect } from '@kunpeng-io/kernel-shared';
+import { svgShellRect } from '@orcheng/kernel-shared';
 
 const BODIES: Record<IconSetKey, IconSetAsset> = {
   // icons/bpmn-icon-start-event-none.svg —— 开始事件（单细环）

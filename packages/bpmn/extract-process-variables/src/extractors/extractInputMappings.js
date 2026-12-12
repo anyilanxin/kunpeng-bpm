@@ -10,9 +10,9 @@ import { createProcessVariable, addVariableToList } from '../util/ProcessVariabl
  *
  * <bpmn:serviceTask id="ServiceTask">
  *   <bpmn:extensionElements>
- *     <kunpeng:ioMapping>
- *       <kunpeng:input source="= source" target="variable1" />
- *     </kunpeng:ioMapping>
+ *     <orcheng:ioMapping>
+ *       <orcheng:input source="= source" target="variable1" />
+ *     </orcheng:ioMapping>
  *   </bpmn:extensionElements>
  * </bpmn:serviceTask>
  *

@@ -1,8 +1,8 @@
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
-import { TextFieldEntry, isTextFieldEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry, isTextFieldEntryEdited } from '@orcheng/properties-panel';
 
-import { useCallback } from '@kunpeng-io/properties-panel/preact/hooks';
+import { useCallback } from '@orcheng/properties-panel/preact/hooks';
 
 import {
   useService
@@ -13,7 +13,7 @@ import {
 } from '../../../utils/ValidationUtil';
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

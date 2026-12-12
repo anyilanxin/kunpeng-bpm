@@ -27,5 +27,5 @@ export {
   fieldTemplate
 } from './model/templates';
 export { default as FormDesigner } from './components/FormDesigner.vue';
-export * from '@kunpeng-io/form-js';
+export * from '@orcheng/form-js';
 import './styles.css';

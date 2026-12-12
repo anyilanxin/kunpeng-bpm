@@ -1,4 +1,4 @@
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 import { getDefaultValue, getTemplateId } from '../Helper';
 
 export class MessagePropertyBindingProvider {
@@ -27,7 +27,7 @@ export class MessagePropertyBindingProvider {
     let message = businessObject.get('messageRef');
 
     if (!message) {
-      message = bpmnFactory.create('bpmn:Message', { 'kunpeng:modelerTemplate': getTemplateId(element) });
+      message = bpmnFactory.create('bpmn:Message', { 'orcheng:modelerTemplate': getTemplateId(element) });
       businessObject.set('messageRef', message);
     }
 

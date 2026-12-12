@@ -1,7 +1,7 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 import { isArray } from 'min-dash';
 
 /**

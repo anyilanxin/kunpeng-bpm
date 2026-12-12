@@ -23,8 +23,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ElButton, ElDatePicker, ElInput, ElInputNumber, ElOption, ElSelect } from 'element-plus';
-import { RULE_TYPE_FIT } from '@kunpeng-io/form-js';
-import type { FieldDefinition, ValidationRule, ValidationRuleKind } from '@kunpeng-io/form-js';
+import { RULE_TYPE_FIT } from '@orcheng/form-js';
+import type { FieldDefinition, ValidationRule, ValidationRuleKind } from '@orcheng/form-js';
 
 const props = defineProps<{
   field: FieldDefinition;

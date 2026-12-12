@@ -232,7 +232,7 @@ export default defineConfig({
       babelConfig: {
         plugins: [
           ['@babel/plugin-transform-react-jsx', {
-            importSource: '@kunpeng-io/properties-panel/preact',
+            importSource: '@orcheng/properties-panel/preact',
             runtime: 'automatic'
           }]
         ]
@@ -241,9 +241,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      react: '@kunpeng-io/properties-panel/preact/compat',
-      'react-dom': '@kunpeng-io/properties-panel/preact/compat',
-      preact: '@kunpeng-io/properties-panel/preact'
+      react: '@orcheng/properties-panel/preact/compat',
+      'react-dom': '@orcheng/properties-panel/preact/compat',
+      preact: '@orcheng/properties-panel/preact'
     }
   },
   build: {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 流程图 / XML 视图卡片组件（示例自有，不属于 @kunpeng-io/bpmn-js 组件包）：
+ * 流程图 / XML 视图卡片组件（示例自有，不属于 @orcheng/bpmn-js 组件包）：
  * - 卡片内容区整体切换：流程图视图 = 宿主画布（常驻渲染），XML 视图 = 本组件的不透明
  *   编辑区占满标题栏以下整个区域（非弹框、也非 display:none 隐藏画布——隐藏会让导入时
  *   视口计算得到 0 尺寸，SVGMatrix 出 NaN）
@@ -8,14 +8,14 @@
  *   排切换器左侧——宿主应用级动作钮挂这里）；左侧仅出错时显示导入失败提示
  * - XML 编辑器 = CodeMirror 6（行号/换行/语法高亮，13px monospace）；
  *   暗色 = oneDark 主题（编辑区底 #282c34，dark prop 切换=重建编辑器）
- *   ——设置对齐 kunpeng-modeler 的 XML 视图
+ *   ——设置对齐 orcheng-modeler 的 XML 视图
  * - 只消费 Modeler 公开 API（saveXML / importXML），编辑状态机（进入快照 /
  *   脏检查 / 应用失败回滚快照）全部在组件内
  * - 受控视图：v-model:view；暴露 loadText（XML 视图下导入文件载入编辑器）与
  *   getText（XML 视图下导出编辑器内容）给宿主
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import type { Modeler } from '@kunpeng-io/bpmn-js';
+import type { Modeler } from '@orcheng/bpmn-js';
 import { EditorState } from '@codemirror/state';
 import { EditorView, lineNumbers } from '@codemirror/view';
 import { xml } from '@codemirror/lang-xml';

@@ -239,7 +239,7 @@
       "properties",
       "type"
     ],
-    "errorMessage": "optional is not supported for binding type ${0}; must be any of { kunpeng:input, kunpeng:output, kunpeng:property, kunpeng:taskHeader }"
+    "errorMessage": "optional is not supported for binding type ${0}; must be any of { orcheng:input, orcheng:output, orcheng:property, orcheng:taskHeader }"
   },
   {
     "path": [
@@ -330,7 +330,7 @@
       "properties",
       "type"
     ],
-    "errorMessage": "invalid property.binding type ${0}; must be any of { property, kunpeng:taskDefinition:type, kunpeng:input, kunpeng:output, kunpeng:property, kunpeng:taskHeader, bpmn:Message#property, bpmn:Message#kunpeng:subscription#property, kunpeng:taskDefinition, kunpeng:calledElement, kunpeng:linkedResource, kunpeng:formDefinition, kunpeng:calledDecision, kunpeng:script, kunpeng:assignmentDefinition, kunpeng:priorityDefinition, kunpeng:adHoc, kunpeng:taskSchedule, bpmn:Signal#property, bpmn:TimerEventDefinition#property }"
+    "errorMessage": "invalid property.binding type ${0}; must be any of { property, orcheng:taskDefinition:type, orcheng:input, orcheng:output, orcheng:property, orcheng:taskHeader, bpmn:Message#property, bpmn:Message#orcheng:subscription#property, orcheng:taskDefinition, orcheng:calledElement, orcheng:linkedResource, orcheng:formDefinition, orcheng:calledDecision, orcheng:script, orcheng:assignmentDefinition, orcheng:priorityDefinition, orcheng:adHoc, orcheng:taskSchedule, bpmn:Signal#property, bpmn:TimerEventDefinition#property }"
   },
   {
     "path": [
@@ -407,7 +407,7 @@
       "properties",
       "property"
     ],
-    "errorMessage": "Binding type \"kunpeng:calledDecision\" must contain property \"decisionId\""
+    "errorMessage": "Binding type \"orcheng:calledDecision\" must contain property \"decisionId\""
   },
   {
     "path": [
@@ -428,7 +428,7 @@
       "properties",
       "property"
     ],
-    "errorMessage": "Binding type \"kunpeng:calledDecision\" must contain property \"resultVariable\""
+    "errorMessage": "Binding type \"orcheng:calledDecision\" must contain property \"resultVariable\""
   },
   {
     "path": [
@@ -442,7 +442,7 @@
       "allOf",
       2
     ],
-    "errorMessage": "Binding type \"kunpeng:taskDefinition\" or \"kunpeng:taskDefinition:type\" cannot be set when binding type \"kunpeng:calledDecision\" is set."
+    "errorMessage": "Binding type \"orcheng:taskDefinition\" or \"orcheng:taskDefinition:type\" cannot be set when binding type \"orcheng:calledDecision\" is set."
   },
   {
     "path": [
@@ -456,7 +456,7 @@
       "allOf",
       2
     ],
-    "errorMessage": "Binding type \"kunpeng:taskDefinition\" or \"kunpeng:taskDefinition:type\" cannot be set when binding type \"kunpeng:script\" is set."
+    "errorMessage": "Binding type \"orcheng:taskDefinition\" or \"orcheng:taskDefinition:type\" cannot be set when binding type \"orcheng:script\" is set."
   },
   {
     "path": [
@@ -597,7 +597,7 @@
       "properties",
       "properties"
     ],
-    "errorMessage": "Binding with `property`=`processId` and `type`=`kunpeng:calledElement` is required, when using a binding with `type`=`kunpeng:calledElement`"
+    "errorMessage": "Binding with `property`=`processId` and `type`=`orcheng:calledElement` is required, when using a binding with `type`=`orcheng:calledElement`"
   },
   {
     "path": [
@@ -681,7 +681,7 @@
       "allOf",
       0
     ],
-    "errorMessage": "When \"outputCollection\" is defined for \"kunpeng:adHoc\", \"outputElement\" must be defined, too"
+    "errorMessage": "When \"outputCollection\" is defined for \"orcheng:adHoc\", \"outputElement\" must be defined, too"
   },
   {
     "path": [
@@ -699,7 +699,7 @@
       "allOf",
       1
     ],
-    "errorMessage": "When \"outputElement\" is defined for \"kunpeng:adHoc\", \"outputCollection\" must be defined, too"
+    "errorMessage": "When \"outputElement\" is defined for \"orcheng:adHoc\", \"outputCollection\" must be defined, too"
   },
   {
     "path": [
@@ -718,7 +718,7 @@
       "properties",
       "items"
     ],
-    "errorMessage": "Property ${0/binding/name} must not be set when using a \"kunpeng:taskDefinition\" implementation for a \"bpmn:AdHocSubProcess\""
+    "errorMessage": "Property ${0/binding/name} must not be set when using a \"orcheng:taskDefinition\" implementation for a \"bpmn:AdHocSubProcess\""
   },
   {
     "path": [
@@ -737,7 +737,7 @@
       "properties",
       "items"
     ],
-    "errorMessage": "Property ${0/binding/property} must not be set when using a \"kunpeng:taskDefinition\" implementation for a \"bpmn:AdHocSubProcess\""
+    "errorMessage": "Property ${0/binding/property} must not be set when using a \"orcheng:taskDefinition\" implementation for a \"bpmn:AdHocSubProcess\""
   },
   {
     "path": [
@@ -783,7 +783,7 @@
       25,
       "then"
     ],
-    "errorMessage": "FEEL is not supported for `kunpeng:calledElement` variable propagation properties"
+    "errorMessage": "FEEL is not supported for `orcheng:calledElement` variable propagation properties"
   },
   {
     "path": [

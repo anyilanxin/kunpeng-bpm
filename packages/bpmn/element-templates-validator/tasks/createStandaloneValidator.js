@@ -2,12 +2,12 @@ import standaloneCode from 'ajv/dist/standalone/index.js';
 import { writeFileSync as writeFile, mkdirSync as mkdir } from 'fs';
 import { resolve, dirname } from 'path';
 
-import validateKunpeng, { ajv as zeebeAjv } from '../src/validateKunpeng.js';
+import validateOrcheng, { ajv as zeebeAjv } from '../src/validateOrcheng.js';
 
 
-export function createStandaloneKunpengValidator() {
-  const code = standaloneCode(zeebeAjv, validateKunpeng);
-  const filePath = resolve('tmp', 'standaloneKunpengValidator.js');
+export function createStandaloneOrchengValidator() {
+  const code = standaloneCode(zeebeAjv, validateOrcheng);
+  const filePath = resolve('tmp', 'standaloneOrchengValidator.js');
 
   try {
     mkdir(dirname(filePath));

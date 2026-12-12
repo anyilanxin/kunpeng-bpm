@@ -1,7 +1,7 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
@@ -12,16 +12,16 @@ import { getExtensionElementsList } from './util/ExtensionElementsUtil.js';
 const HIGH_PRIORITY = 5000;
 
 /**
- * Kunpeng BPMN behavior ensuring that bpmn:AdHocSubProcess is cleaned up
- * when kunpeng:TaskDefinition is added or removed.
+ * Orcheng BPMN behavior ensuring that bpmn:AdHocSubProcess is cleaned up
+ * when orcheng:TaskDefinition is added or removed.
  */
 export default class CleanUpAdHocSubProcessBehavior extends CommandInterceptor {
   constructor(eventBus, modeling) {
     super(eventBus);
 
     /**
-     * Remove kunpeng:AdHoc properties (kunpeng:activeElementsCollection, kunpeng:completionCondition)
-     * and remove bpmn:cancelRemainingInstances when kunpeng:TaskDefinition is added.
+     * Remove orcheng:AdHoc properties (orcheng:activeElementsCollection, orcheng:completionCondition)
+     * and remove bpmn:cancelRemainingInstances when orcheng:TaskDefinition is added.
      */
     this.postExecute('element.updateModdleProperties', HIGH_PRIORITY, function(context) {
       const {
@@ -54,8 +54,8 @@ export default class CleanUpAdHocSubProcessBehavior extends CommandInterceptor {
     }, true);
 
     /**
-     * Remove kunpeng:DynamicAdditions when kunpeng:TaskDefinition is removed.
-     * （旧线名 kunpeng:additionDynamics，新 moddle 描述符为 DynamicAdditions）
+     * Remove orcheng:DynamicAdditions when orcheng:TaskDefinition is removed.
+     * （旧线名 orcheng:additionDynamics，新 moddle 描述符为 DynamicAdditions）
      */
     this.postExecute('element.updateModdleProperties', HIGH_PRIORITY, function(context) {
       const {
@@ -93,17 +93,17 @@ CleanUpAdHocSubProcessBehavior.$inject = [
 function getAdHoc(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:AdHoc')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:AdHoc')[ 0 ];
 }
 
 function getAdditionDynamics(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:DynamicAdditions')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:DynamicAdditions')[ 0 ];
 }
 
 function getTaskDefinition(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:TaskDefinition')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:TaskDefinition')[ 0 ];
 }

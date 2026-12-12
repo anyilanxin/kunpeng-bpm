@@ -1,4 +1,4 @@
-import { getBusinessObject, is, isAny } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is, isAny } from '@orcheng/bpmn-js';
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 import { find, without } from 'min-dash';
 
@@ -37,7 +37,7 @@ export default class CleanUpExecutionListenersBehavior extends CommandIntercepto
         moddleElement
       } = event.context;
 
-      if (!is(moddleElement, 'kunpeng:ExecutionListeners')) {
+      if (!is(moddleElement, 'orcheng:ExecutionListeners')) {
         return;
       }
 
@@ -113,5 +113,5 @@ function getEventDefinitions(element) {
 }
 
 function getExecutionListenersContainer(element) {
-  return getExtensionElementsList(element, 'kunpeng:ExecutionListeners')[0];
+  return getExtensionElementsList(element, 'orcheng:ExecutionListeners')[0];
 }

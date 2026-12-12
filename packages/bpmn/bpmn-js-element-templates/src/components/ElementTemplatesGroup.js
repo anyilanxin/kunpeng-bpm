@@ -4,13 +4,13 @@ import {
   DropdownButton,
   HeaderButton,
   useLayoutState
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 import classnames from 'classnames';
 
 import {
   useService
-} from '@kunpeng-io/bpmn-js-properties-panel';
+} from '@orcheng/bpmn-js-properties-panel';
 
 import {
   getVersionOrDateFromTemplate

@@ -1,4 +1,4 @@
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 import { createElement } from '../../utils/ElementUtil';
 
 import {
@@ -24,12 +24,12 @@ export default class LinkedResourcePropertyBindingProvider {
     const value = getDefaultValue(property);
 
     const bo = getBusinessObject(element);
-    const linkedResources = ensureExtension(element, 'kunpeng:LinkedResources', bpmnFactory);
+    const linkedResources = ensureExtension(element, 'orcheng:LinkedResources', bpmnFactory);
 
     let linkedResource = linkedResources.get('values').find(linkedResource => linkedResource.get('linkName') === linkName);
 
     if (!linkedResource) {
-      linkedResource = createElement('kunpeng:LinkedResource', { linkName }, bo, bpmnFactory);
+      linkedResource = createElement('orcheng:LinkedResource', { linkName }, bo, bpmnFactory);
       linkedResources.get('values').push(linkedResource);
     }
 

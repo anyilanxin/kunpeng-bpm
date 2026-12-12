@@ -1,5 +1,5 @@
 /**
- * @kunpeng-io/linting/modeler —— 画布 linting 集成模块（didi 装配单元）。
+ * @orcheng/linting/modeler —— 画布 linting 集成模块（didi 装配单元）。
  *
  * 手写薄声明（JS 源码直出包，无 tsc 产线）：经 Modeler additionalModules
  * 装配后提供 `linting`（activate/deactivate/lint）与 `lintingAnnotations`

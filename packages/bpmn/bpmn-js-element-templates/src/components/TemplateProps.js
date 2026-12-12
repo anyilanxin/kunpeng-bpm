@@ -1,4 +1,4 @@
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 
 import { getVersionOrDateFromTemplate } from '../utils/templateUtil';
 

@@ -12,8 +12,8 @@ export const shouldCastToFeel = (property) => {
 };
 
 const ALWAYS_CAST_TO_FEEL = [
-  'kunpeng:input',
-  'kunpeng:output'
+  'orcheng:input',
+  'orcheng:output'
 ];
 
 function getFeelValue(property) {

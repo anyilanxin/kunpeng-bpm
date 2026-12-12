@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 /* 字段分发：注册表自定义类型优先，回落内置 antd 字段 */
-import type { FieldDefinition, FieldValue } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FieldValue } from '@orcheng/form-js';
 import { getFieldComponent } from './registry';
 import type { FieldComponent } from './registry';
 import TextControl from './fields/TextControl';

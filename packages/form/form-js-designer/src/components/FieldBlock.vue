@@ -27,7 +27,7 @@
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 import { ElButton } from 'element-plus';
 import { FIELD_TYPE_LABELS } from '../model/templates';
-import type { FieldDefinition } from '@kunpeng-io/form-js';
+import type { FieldDefinition } from '@orcheng/form-js';
 import { DESIGNER_CONTEXT } from '../context';
 import { attachCanvasSortable } from '../dnd';
 import type Sortable from 'sortablejs';

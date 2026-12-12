@@ -1,6 +1,6 @@
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor';
 
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
 import { assign } from 'min-dash';
 

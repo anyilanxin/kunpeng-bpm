@@ -1,17 +1,17 @@
-# Kunpeng BPM
+# Orcheng BPM
 
 English | [简体中文](README.zh-CN.md)
 
-[![Stars](https://img.shields.io/github/stars/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/stargazers)
-[![Forks](https://img.shields.io/github/forks/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/network/members)
-[![Contributors](https://img.shields.io/github/contributors/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/graphs/contributors)
-[![Commit Activity](https://img.shields.io/github/commit-activity/m/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/commits)
-[![Release](https://img.shields.io/github/v/release/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/releases)
-[![Issues](https://img.shields.io/github/issues/anyilanxin/kunpeng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/kunpeng-bpm/issues)
+[![Stars](https://img.shields.io/github/stars/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/stargazers)
+[![Forks](https://img.shields.io/github/forks/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/network/members)
+[![Contributors](https://img.shields.io/github/contributors/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/graphs/contributors)
+[![Commit Activity](https://img.shields.io/github/commit-activity/m/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/commits)
+[![Release](https://img.shields.io/github/v/release/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/releases)
+[![Issues](https://img.shields.io/github/issues/anyilanxin/orcheng-bpm?style=flat-square&logo=github)](https://github.com/anyilanxin/orcheng-bpm/issues)
 
-Kunpeng BPM is a web-based **BPMN 2.0** modeling toolchain (**pnpm + turbo** monorepo, built with **Vite** and **TypeScript**): a full-featured process modeler (events, tasks, gateways, subprocesses, pools & lanes, horizontal / vertical layout switching, connection and label editing, element colors, undo / redo, standard BPMN 2.0 XML round-trip and SVG export), plus properties panels, a FEEL expression toolchain and Vue 3 integration examples.
+Orcheng BPM is a web-based **BPMN 2.0** modeling toolchain (**pnpm + turbo** monorepo, built with **Vite** and **TypeScript**): a full-featured process modeler (events, tasks, gateways, subprocesses, pools & lanes, horizontal / vertical layout switching, connection and label editing, element colors, undo / redo, standard BPMN 2.0 XML round-trip and SVG export), plus properties panels, a FEEL expression toolchain and Vue 3 integration examples.
 
-**Why Kunpeng BPM?**
+**Why Orcheng BPM?**
 
 * Model with the open [BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2) standard; standard XML in and out
 * Self-contained ESM / CJS bundles with complete TypeScript declarations — works in Node and bundlers out of the box
@@ -24,16 +24,16 @@ Kunpeng BPM is a web-based **BPMN 2.0** modeling toolchain (**pnpm + turbo** mon
 
 | Package | Description | License |
 | --- | --- | --- |
-| `@kunpeng-io/bpmn-js` | BPMN 2.0 modeler / viewer core (TypeScript) | GPL-2.0-with-CE |
-| `@kunpeng-io/kunpeng-bpmn-moddle` | Kunpeng BPMN extension metamodel | MIT |
-| `@kunpeng-io/bpmn-js-properties-panel` | BPMN properties panel | MIT |
-| `@kunpeng-io/bpmn-js-element-templates` | Element templates | MIT |
-| `@kunpeng-io/element-templates-json-schema` / `-validator` | Template JSON schema and validation | MIT |
-| `@kunpeng-io/extract-process-variables` | Process variable extraction | MIT |
-| `@kunpeng-io/bpmn-js-behaviors` / `@kunpeng-io/linting` | Behavior extensions / linting integration | MIT |
-| `@kunpeng-io/properties-panel` | Shared properties panel foundation | MIT |
-| `@kunpeng-io/expression-analyzer` / `-builtins` / `-editor` / `-lint` | Expression parsing / builtins / editor / linting | MIT |
-| `@kunpeng-io/lang-expression` / `@kunpeng-io/lezer-expression` | Expression language support and Lezer grammar | MIT |
+| `@orcheng/bpmn-js` | BPMN 2.0 modeler / viewer core (TypeScript) | GPL-2.0-with-CE |
+| `@orcheng/orcheng-bpmn-moddle` | Orcheng BPMN extension metamodel | MIT |
+| `@orcheng/bpmn-js-properties-panel` | BPMN properties panel | MIT |
+| `@orcheng/bpmn-js-element-templates` | Element templates | MIT |
+| `@orcheng/element-templates-json-schema` / `-validator` | Template JSON schema and validation | MIT |
+| `@orcheng/extract-process-variables` | Process variable extraction | MIT |
+| `@orcheng/bpmn-js-behaviors` / `@orcheng/linting` | Behavior extensions / linting integration | MIT |
+| `@orcheng/properties-panel` | Shared properties panel foundation | MIT |
+| `@orcheng/expression-analyzer` / `-builtins` / `-editor` / `-lint` | Expression parsing / builtins / editor / linting | MIT |
+| `@orcheng/lang-expression` / `@orcheng/lezer-expression` | Expression language support and Lezer grammar | MIT |
 
 ## Getting Started
 
@@ -48,9 +48,9 @@ pnpm smoke       # Node smoke test of the built artifacts
 Use as a library:
 
 ```ts
-import { Modeler } from '@kunpeng-io/bpmn-js';
+import { Modeler } from '@orcheng/bpmn-js';
 import 'diagram-js/assets/diagram-js.css';
-import '@kunpeng-io/bpmn-js/styles';
+import '@orcheng/bpmn-js/styles';
 
 const modeler = new Modeler({ container: '#canvas' });
 await modeler.importXML(xml);
@@ -60,7 +60,7 @@ const { xml: out } = await modeler.saveXML();
 Three instantiation flavors — edit services are wired per flavor, so programmatic paths are restricted as well, not just the UI:
 
 ```ts
-import { Modeler, NavigatedViewer, Viewer } from '@kunpeng-io/bpmn-js';
+import { Modeler, NavigatedViewer, Viewer } from '@orcheng/bpmn-js';
 
 new Modeler({ container });          // full modeling (palette / context pad / undo / direct editing …)
 new NavigatedViewer({ container });  // read-only + canvas navigation
@@ -72,8 +72,8 @@ Highlights:
 * **Preview / edit modes** — `mode: 'preview'` option or runtime `modeler.setMode('preview')`, with a `mode.changed` event for host UI sync
 * **Element colors** — `modeling.setColor(element, { fill?, stroke? })`, stored as `bioc:fill` / `bioc:stroke` DI attributes and round-tripped through XML
 * **Horizontal / vertical layout** — switch the whole model between horizontal and vertical pools with a single command, XML round-trip stable
-* **Extension namespaces** — the Kunpeng extension ships built-in; inject further business namespaces via `moddleExtensions`, round-trip lossless
-* **Properties panel** — drop-in modules from `@kunpeng-io/bpmn-js-properties-panel` (see the [example](/examples/bpmn-example) for wiring)
+* **Extension namespaces** — the Orcheng extension ships built-in; inject further business namespaces via `moddleExtensions`, round-trip lossless
+* **Properties panel** — drop-in modules from `@orcheng/bpmn-js-properties-panel` (see the [example](/examples/bpmn-example) for wiring)
 * **Model utilities** — public exports `is` / `isAny` / `getBusinessObject` / `getLabel` / `setLabel` and friends for plugins and host code
 
 ## Helpful Links
@@ -85,15 +85,15 @@ Highlights:
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=anyilanxin/kunpeng-bpm&type=Date)](https://star-history.com/#anyilanxin/kunpeng-bpm&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=anyilanxin/orcheng-bpm&type=Date)](https://star-history.com/#anyilanxin/orcheng-bpm&Date)
 
 ## License
 
-**Default license: MIT** — everything in this repository is MIT unless explicitly stated otherwise. **Exception:** the modeler core — `@kunpeng-io/bpmn-js` — is **GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0** (distributing modified or extended versions of the library itself must stay open under the GPL with source, while independent modules linking or calling the library are free to use any license). The root [LICENSE](/LICENSE) states this designation, the root [NOTICE](/NOTICE) carries the copyright attribution, and full license texts are kept under [`licenses/`](/licenses).
+**Default license: MIT** — everything in this repository is MIT unless explicitly stated otherwise. **Exception:** the modeler core — `@orcheng/bpmn-js` — is **GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0** (distributing modified or extended versions of the library itself must stay open under the GPL with source, while independent modules linking or calling the library are free to use any license). The root [LICENSE](/LICENSE) states this designation, the root [NOTICE](/NOTICE) carries the copyright attribution, and full license texts are kept under [`licenses/`](/licenses).
 
 ### 1. Available Licenses
 
-1. [MIT](./licenses/MIT.txt) — the default; all packages except the modeler core (including `@kunpeng-io/kunpeng-bpmn-moddle`)
+1. [MIT](./licenses/MIT.txt) — the default; all packages except the modeler core (including `@orcheng/orcheng-bpmn-moddle`)
 2. [GPL-2.0](./licenses/GPL-2.0.txt) WITH [CLASSPATH-EXCEPTION-2.0](./licenses/CLASSPATH-EXCEPTION-2.0.txt) — the sole exception package `packages/bpmn/bpmn-js`
 
 ### 2. License Notices
@@ -109,7 +109,7 @@ This repository incorporates and adapts multiple third-party open-source project
 
 If you find a license violation, copyright misattribution, or any other compliance concern, please reach out:
 
-1. Open a [GitHub Issue](https://github.com/anyilanxin/kunpeng-bpm/issues/new)
+1. Open a [GitHub Issue](https://github.com/anyilanxin/orcheng-bpm/issues/new)
 2. Email anyilanxin@aliyun.com
 
 We commit to verifying every report promptly and, once confirmed, fixing it within a reasonable timeframe (fixing attribution, re-designating the license, or removing the code) with the outcome published on the issue.

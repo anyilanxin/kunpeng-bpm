@@ -26,7 +26,7 @@ import { defineConfig } from 'vite';
  * React 渲染器构建：
  * - peer（react / react-dom / antd / dayjs）外部化——含子路径（automatic JSX
  *   运行时 import "react/jsx-runtime"、antd 组件深路径），用前缀正则一体的外置；
- * - @kunpeng-io/form-js 内联自包含（宿主免单独安装协议包）；
+ * - @orcheng/form-js 内联自包含（宿主免单独安装协议包）；
  * - JSX 走 esbuild automatic 模式，无需 babel/react 插件（lib 构建无 HMR 需求）。
  */
 const peerExternal = /^(react|react-dom|antd|dayjs)(\/.*)?$/;

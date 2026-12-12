@@ -6,14 +6,14 @@
  * - 实例形态（编辑/导航/预览）在标题栏左侧菜单切换——工具栏专注画布动作，
  *   不承载实例形态；切换=保留图内容按形态重建实例（Modeler/NavigatedViewer/
  *   Viewer，对齐 bpmn-example「按形态建实例」）
- * - 工具栏插件（@kunpeng-io/dmn-js-toolbar，对齐 bpmn 线插件、无布局切换钮）：
+ * - 工具栏插件（@orcheng/dmn-js-toolbar，对齐 bpmn 线插件、无布局切换钮）：
  *   撤销/重做/缩放为插件内置，应用级动作（导入/导出/往返自检）经
  *   dmnToolbar.actions 注册，相对画布水平居中，宽度上限内装不下收「更多」；
  *   三形态实例通用装配（只读底座缺的编辑服务由插件自行非严格解析，相应组不建）
  * - 网格背景（上游 diagram-js-grid）：编辑态装配（建模辅助，只读形态不装）；
  *   纯 SVG pattern 绘制，无样式依赖
- * - 属性面板（@kunpeng-io/dmn-js-properties-panel 家族包）：编辑态右侧列
- *   （340px），三模块装配（渲染基座 + 通用组 General/Documentation + kunpeng
+ * - 属性面板（@orcheng/dmn-js-properties-panel 家族包）：编辑态右侧列
+ *   （340px），三模块装配（渲染基座 + 通用组 General/Documentation + orcheng
  *   组〔Decision 的 versionTag/historyTimeToLive〕）；面板开关在标题栏右区
  *   bar 槽位；XML 视图下隐藏（panelVisible 联动）
  * - 暗色（标题栏右区钮）：壳层令牌 + html.dark 作用域（--dmn- 与 --bio- 令牌）
@@ -22,15 +22,15 @@
  *   只消费组件包公开 API（saveXML/importXML）
  */
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
-import { Modeler, Viewer, NavigatedViewer } from '@kunpeng-io/dmn-js';
-import { DmnToolbarModule } from '@kunpeng-io/dmn-js-toolbar';
-import type { ToolbarActionSpec } from '@kunpeng-io/dmn-js-toolbar';
-import { dmnI18nConfig, type KunpengLocale } from '@kunpeng-io/bpm-i18n';
+import { Modeler, Viewer, NavigatedViewer } from '@orcheng/dmn-js';
+import { DmnToolbarModule } from '@orcheng/dmn-js-toolbar';
+import type { ToolbarActionSpec } from '@orcheng/dmn-js-toolbar';
+import { dmnI18nConfig, type OrchengLocale } from '@orcheng/bpm-i18n';
 import {
   DmnPropertiesPanelModule,
   DmnPropertiesProviderModule,
-  KunpengPropertiesProviderModule
-} from '@kunpeng-io/dmn-js-properties-panel';
+  OrchengPropertiesProviderModule
+} from '@orcheng/dmn-js-properties-panel';
 import gridModule from 'diagram-js-grid';
 import { sampleDmn } from './dmn-template';
 import XmlViewCard from './components/XmlViewCard.vue';
@@ -60,9 +60,9 @@ const RENDERER_THEMES = {
   dark: { defaultStrokeColor: '#d6d6da', defaultFillColor: '#26262a', labelColor: '#d6d6da' }
 } as const;
 
-/** 编辑态独有模块：网格背景 + 属性面板三模块（渲染基座 + 通用组 + kunpeng 组） */
+/** 编辑态独有模块：网格背景 + 属性面板三模块（渲染基座 + 通用组 + orcheng 组） */
 function editorModules() {
-  return [gridModule, DmnPropertiesPanelModule, DmnPropertiesProviderModule, KunpengPropertiesProviderModule];
+  return [gridModule, DmnPropertiesPanelModule, DmnPropertiesProviderModule, OrchengPropertiesProviderModule];
 }
 
 /** 按形态建实例（对齐 bpmn-example）：编辑=Modeler / 导航=NavigatedViewer /
@@ -85,16 +85,16 @@ function instanceBase() {
     container: canvasHost.value!,
     additionalModules: [DmnToolbarModule],
     // 词典走 config 通道（默认模块 __init__ 急切构造，DI 服务替换对早捕获
-    // 消费者不生效——见 @kunpeng-io/bpm-i18n 头注释）
+    // 消费者不生效——见 @orcheng/bpm-i18n 头注释）
     dmnI18n: dmnI18nConfig(locale.value),
     dmnToolbar: { actions: buildToolbarActions() },
     dmnRenderer: { ...RENDERER_THEMES[dark.value ? 'dark' : 'light'] }
   };
 }
 
-// ---------- 语言（@kunpeng-io/bpm-i18n 演示：词典为构造期装配，切换=保内容重建） ----------
+// ---------- 语言（@orcheng/bpm-i18n 演示：词典为构造期装配，切换=保内容重建） ----------
 
-const locale = ref<KunpengLocale>('zh-CN');
+const locale = ref<OrchengLocale>('zh-CN');
 
 async function switchLocale(): Promise<void> {
   if (!modeler.value) {

@@ -1,6 +1,6 @@
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
-import { is, isAny } from '@kunpeng-io/bpmn-js';
+import { is, isAny } from '@orcheng/bpmn-js';
 
 import {
   filter,

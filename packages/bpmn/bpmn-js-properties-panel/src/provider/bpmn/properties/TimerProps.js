@@ -1,6 +1,6 @@
 import {
   getBusinessObject
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   useService
@@ -17,13 +17,13 @@ import {
   isSelectEntryEdited,
   TextFieldEntry,
   isTextFieldEntryEdited
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

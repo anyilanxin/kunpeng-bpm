@@ -30,7 +30,7 @@ import {
   ElSelect,
   ElSwitch
 } from 'element-plus';
-import type { FieldDefinition, FieldOption, FormSchema } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FieldOption, FormSchema } from '@orcheng/form-js';
 import { DESIGNER_CONTEXT } from '../context';
 import OptionsEditor from './editors/OptionsEditor.vue';
 import RulesEditor from './editors/RulesEditor.vue';

@@ -7,15 +7,15 @@ declare module '*.vue' {
 }
 
 // 属性面板家族包（JS 源码包，随仓构建）：示例按包名引用其产物
-declare module '@kunpeng-io/bpmn-js-properties-panel' {
+declare module '@orcheng/bpmn-js-properties-panel' {
   export const BpmnPropertiesPanelModule: any;
   export const BpmnPropertiesProviderModule: any;
-  export const KunpengPropertiesProviderModule: any;
-  export const KunpengTooltipProvider: any;
+  export const OrchengPropertiesProviderModule: any;
+  export const OrchengTooltipProvider: any;
   export const useService: any;
 }
 
-declare module '@kunpeng-io/properties-panel' {
+declare module '@orcheng/properties-panel' {
   export const Group: any;
   export const ListGroup: any;
   export const CheckboxEntry: any;

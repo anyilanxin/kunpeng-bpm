@@ -1,4 +1,4 @@
-import { ListGroup } from '@kunpeng-io/properties-panel';
+import { ListGroup } from '@orcheng/properties-panel';
 
 import { createElementTemplatesGroup, TemplateProps } from '../../components';
 

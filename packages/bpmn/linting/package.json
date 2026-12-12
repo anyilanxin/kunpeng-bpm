@@ -1,7 +1,7 @@
 {
-  "name": "@kunpeng-io/linting",
-  "version": "2026.11.1",
-  "description": "BPMN linting for @kunpeng-io/bpmn-js（XML 驱动 Linter 核心 + 画布 linting 集成模块，规则=@kunpeng-io/bpmnlint-plugin-kunpeng-compat）",
+  "name": "@orcheng/linting",
+  "version": "2026.12.2",
+  "description": "BPMN linting for @orcheng/bpmn-js（XML 驱动 Linter 核心 + 画布 linting 集成模块，规则=@orcheng/bpmnlint-plugin-orcheng-compat）",
   "main": "./dist/index.js",
   "type": "module",
   "exports": {
@@ -21,7 +21,7 @@
   },
   "keywords": [
     "bpmnlint",
-    "kunpeng"
+    "orcheng"
   ],
   "author": {
     "name": "anyilanxin",
@@ -30,8 +30,8 @@
   "license": "MIT",
   "dependencies": {
     "@bpmn-io/diagram-js-ui": "catalog:",
-    "@kunpeng-io/bpmnlint-plugin-kunpeng-compat": "workspace:*",
-    "@kunpeng-io/kunpeng-bpmn-moddle": "workspace:*",
+    "@orcheng/bpmnlint-plugin-orcheng-compat": "workspace:*",
+    "@orcheng/orcheng-bpmn-moddle": "workspace:*",
     "bpmn-moddle": "catalog:",
     "bpmnlint": "catalog:",
     "bpmnlint-utils": "catalog:",

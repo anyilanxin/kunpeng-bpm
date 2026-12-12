@@ -2,7 +2,7 @@ import { Ids } from 'ids';
 
 import {
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 /**
  * Create a new element and set its parent.

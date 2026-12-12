@@ -22,12 +22,12 @@
 /**
  * moddle 引擎接入（引擎=npm `moddle`+`moddle-xml`；标准描述=dmn-moddle@12.2.1
  * 官方资源（DMN 1.3 交换命名空间/DMNDI/DC/DI，MIT，即 OMG 规范的机械映射，
- * 不自行重写）；自有描述=kunpeng-dmn-moddle 资源 + 宿主 moddleExtensions）。
+ * 不自行重写）；自有描述=orcheng-dmn-moddle 资源 + 宿主 moddleExtensions）。
  *
  * 元模型层单一注册点：标准描述、自有业务协议与宿主扩展描述合并为一个
  * Moddle 实例——读写器（DmnReader/DmnWriter，基于 moddle-xml 的描述驱动
  * Reader/Writer）与元素工厂（DmnFactory→moddle.create）共用，新元素接入
- * 只需补描述条目（标准类型走上游资源，业务扩展走 kunpeng/宿主包），解析/
+ * 只需补描述条目（标准类型走上游资源，业务扩展走 orcheng/宿主包），解析/
  * 序列化/类型化/引用管理全部引擎自动。
  */
 import { Moddle } from 'moddle';
@@ -35,8 +35,8 @@ import dmnDescriptor from 'dmn-moddle/resources/dmn/json/dmn13.json';
 import dmndiDescriptor from 'dmn-moddle/resources/dmn/json/dmndi13.json';
 import dcDescriptor from 'dmn-moddle/resources/dmn/json/dc.json';
 import diDescriptor from 'dmn-moddle/resources/dmn/json/di.json';
-import kunpengDescriptor from '@kunpeng-io/kunpeng-dmn-moddle/resources/kunpeng.json';
-import biocDescriptor from '@kunpeng-io/kunpeng-dmn-moddle/resources/bioc.json';
+import orchengDescriptor from '@orcheng/orcheng-dmn-moddle/resources/orcheng.json';
+import biocDescriptor from '@orcheng/orcheng-dmn-moddle/resources/bioc.json';
 import type { ModdleExtension } from './ModdleExtension';
 
 export class DmnModdle {
@@ -57,7 +57,7 @@ export class DmnModdle {
         dmndiDescriptor,
         dcDescriptor,
         diDescriptor,
-        kunpengDescriptor,
+        orchengDescriptor,
         biocDescriptor,
         ...Object.values(this.extensions)
       ];

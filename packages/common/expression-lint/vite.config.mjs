@@ -17,7 +17,7 @@ export default defineConfig({
     rollupOptions: {
       external: (id) =>
         nonbundledDependencies.some((d) => id === d || id.startsWith(d + '/')) ||
-        id.startsWith('@kunpeng-io/'),
+        id.startsWith('@orcheng/'),
     },
   },
 });

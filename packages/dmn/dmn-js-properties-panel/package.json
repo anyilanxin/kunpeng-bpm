@@ -1,7 +1,7 @@
 {
-  "name": "@kunpeng-io/dmn-js-properties-panel",
-  "version": "2026.11.13",
-  "description": "A properties panel for @kunpeng-io/dmn-js",
+  "name": "@orcheng/dmn-js-properties-panel",
+  "version": "2026.12.2",
+  "description": "A properties panel for @orcheng/dmn-js",
   "files": [
     "dist"
   ],
@@ -37,8 +37,8 @@
   "devDependencies": {
     "@babel/core": "catalog:",
     "@babel/plugin-transform-react-jsx": "catalog:",
-    "@kunpeng-io/dmn-js": "workspace:*",
-    "@kunpeng-io/properties-panel": "workspace:*",
+    "@orcheng/dmn-js": "workspace:*",
+    "@orcheng/properties-panel": "workspace:*",
     "fs-extra": "catalog:",
     "rimraf": "catalog:",
     "vite": "catalog:",
@@ -46,8 +46,8 @@
   },
   "peerDependencies": {
     "diagram-js": "*",
-    "@kunpeng-io/dmn-js": "*",
-    "@kunpeng-io/properties-panel": "*"
+    "@orcheng/dmn-js": "*",
+    "@orcheng/properties-panel": "*"
   },
   "publishConfig": {
     "access": "public",

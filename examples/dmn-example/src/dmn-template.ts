@@ -1,14 +1,14 @@
 /**
  * P1 验证样例：覆盖全部 DRG 形状（Decision/BKM/InputData/KS/注记）、
  * 三类需求连线（信息/知识/授权——含 Decision→Decision 信息需求）与关联、
- * kunpeng 扩展属性（versionTag/historyTimeToLive）。
+ * orcheng 扩展属性（versionTag/historyTimeToLive）。
  * 命名空间为 DMN 1.3 交换域（dmn-moddle@12 描述符域）。
  */
 export const sampleDmn = `<?xml version="1.0" encoding="UTF-8"?>
-<dmn:definitions xmlns:dmn="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kunpeng="http://anyilanxin.com/schema/dmn/1.0" id="Definitions_1" name="信贷评审决策模型" namespace="http://anyilanxin.com/schema/dmn">
+<dmn:definitions xmlns:dmn="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:orcheng="http://anyilanxin.com/schema/dmn/1.0" id="Definitions_1" name="信贷评审决策模型" namespace="http://anyilanxin.com/schema/dmn">
   <dmn:inputData id="InputData_1" name="申请人年龄"/>
   <dmn:inputData id="InputData_2" name="信用分"/>
-  <dmn:decision id="Decision_1" name="风险评级" kunpeng:versionTag="v1.2" kunpeng:historyTimeToLive="30">
+  <dmn:decision id="Decision_1" name="风险评级" orcheng:versionTag="v1.2" orcheng:historyTimeToLive="30">
     <dmn:variable name="风险等级" typeRef="string"/>
     <dmn:informationRequirement id="InfoReq_1">
       <dmn:requiredInput href="#InputData_1"/>

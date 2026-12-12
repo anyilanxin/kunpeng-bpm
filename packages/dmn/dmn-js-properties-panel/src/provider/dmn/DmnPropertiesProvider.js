@@ -1,4 +1,4 @@
-import { Group } from '@kunpeng-io/properties-panel';
+import { Group } from '@orcheng/properties-panel';
 
 import {
   DocumentationProps,

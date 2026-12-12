@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/bpmn-js-element-templates",
-  "version": "2026.11.1",
+  "name": "@orcheng/bpmn-js-element-templates",
+  "version": "2026.12.2",
   "description": "Element templates for bpmn-js",
   "files": [
     "dist"
@@ -46,8 +46,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@kunpeng-io/element-templates-validator": "workspace:*",
-    "@kunpeng-io/extract-process-variables": "workspace:*",
+    "@orcheng/element-templates-validator": "workspace:*",
+    "@orcheng/extract-process-variables": "workspace:*",
     "bpmn-moddle": "catalog:",
     "bpmnlint": "catalog:",
     "classnames": "catalog:",
@@ -61,17 +61,17 @@
   },
   "devDependencies": {
     "@babel/plugin-transform-react-jsx": "catalog:",
-    "@kunpeng-io/bpmn-js": "workspace:*",
-    "@kunpeng-io/bpmn-js-properties-panel": "workspace:*",
-    "@kunpeng-io/kunpeng-bpmn-moddle": "workspace:*",
-    "@kunpeng-io/properties-panel": "workspace:*",
+    "@orcheng/bpmn-js": "workspace:*",
+    "@orcheng/bpmn-js-properties-panel": "workspace:*",
+    "@orcheng/orcheng-bpmn-moddle": "workspace:*",
+    "@orcheng/properties-panel": "workspace:*",
     "fs-extra": "catalog:",
     "rimraf": "catalog:",
     "vite": "catalog:",
     "vite-plugin-babel": "catalog:"
   },
   "peerDependencies": {
-    "@kunpeng-io/bpmn-js": "*",
+    "@orcheng/bpmn-js": "*",
     "diagram-js": ">= 11.9"
   },
   "types": "./dist/index.d.ts",

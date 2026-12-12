@@ -20,7 +20,7 @@
  * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 import { Input } from 'antd';
-import type { TextField } from '@kunpeng-io/form-js';
+import type { TextField } from '@orcheng/form-js';
 import type { FieldComponentProps } from '../registry';
 
 export default function TextControl({ field, value, disabled, onChange }: FieldComponentProps<TextField>) {

@@ -3,7 +3,7 @@ import { isArray } from 'min-dash';
 import { Linter } from '../Linter.js';
 import { getErrors, getReportEntryIds } from '../utils/properties-panel.js';
 
-// 移植注（2026-10-29，@kunpeng-io/bpmn-js 接入）：原文件从
+// 移植注（2026-10-29，@orcheng/bpmn-js 接入）：原文件从
 // bpmn-js/lib/util/ModelUtil 引入 is/getBusinessObject——家族包禁止构建期
 // 依赖自研内核（GPL/MIT 分发边界 + 依赖方向，见内核 AGENTS 插件契约），
 // 两者改为本地结构访问实现，判定语义同 ModelUtil（moddle $instanceOf

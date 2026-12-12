@@ -1,10 +1,10 @@
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
-import { ToggleSwitchEntry } from '@kunpeng-io/properties-panel';
+import { ToggleSwitchEntry } from '@orcheng/properties-panel';
 
 import { findExtension, findInputParameter } from '../../Helper';
 
-import { useService } from '@kunpeng-io/bpmn-js-properties-panel';
+import { useService } from '@orcheng/bpmn-js-properties-panel';
 
 import { without } from 'min-dash';
 

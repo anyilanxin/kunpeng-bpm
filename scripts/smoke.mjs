@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 组件产物冒烟：@kunpeng-io/bpmn-js 构建后快速自检。
- * ESM/CJS 导出齐全性 + kunpeng 扩展命名空间常量就位。
+ * 组件产物冒烟：@orcheng/bpmn-js 构建后快速自检。
+ * ESM/CJS 导出齐全性 + orcheng 扩展命名空间常量就位。
  * （Node 无 DOM 不能实例化 Modeler，属预期；浏览器链路由 examples 验收。）
  */
 import { createRequire } from 'node:module';
@@ -57,7 +57,7 @@ if (!dts.includes('Copyright (c) 2026 anyilanxin zxh') || !dts.includes('"Classp
 
 console.log(`smoke ok：ESM ${Object.keys(esm).length} 个导出，CJS Modeler=${typeof cjs.Modeler}，styles 就位，版权横幅就位`);
 
-// ---------- @kunpeng-io/form-js 协议核心冒烟 ----------
+// ---------- @orcheng/form-js 协议核心冒烟 ----------
 const formEsm = await import('../packages/form/form-js/dist/form-js.es.js');
 const formExpected = ['FormEngine', 'serializeSchema', 'parseSchema', 'validateSchema', 'FormSchemaError', 'SCHEMA_VERSION'];
 const formMissing = formExpected.filter((name) => !(name in formEsm));
@@ -272,7 +272,7 @@ if (!tableEngine.isVisible('note', { trips: [{ place: '北京' }], note: '' }) |
   process.exit(1);
 }
 
-// ---------- 设计器模型层（@kunpeng-io/form-js-designer）冒烟 ----------
+// ---------- 设计器模型层（@orcheng/form-js-designer）冒烟 ----------
 const designerEsm = await import('../packages/form/form-js-designer/dist/form-js-designer.es.js');
 const { DesignerModel: DM } = designerEsm;
 const dm = new DM();
@@ -374,7 +374,7 @@ for (const rel of ['form-js.es.js', 'form-js.cjs']) {
 
 console.log('form-js smoke ok：ESM/CJS 导出、字节级往返、引擎行为（默认值/隐藏跳过/必填/越界/非法抛错）、table（结构校验正反例/emptyRow/三段定位/行数界/表引用联动）、版权横幅');
 
-// ---------- @kunpeng-io/dmn-js 冒烟（U2：fork bpmn-js 内核 + DMN 域层） ----------
+// ---------- @orcheng/dmn-js 冒烟（U2：fork bpmn-js 内核 + DMN 域层） ----------
 const dmnEsm = await import('../packages/dmn/dmn-js/dist/dmn-js.es.js');
 const dmnExpected = [
   'Modeler', 'Viewer', 'NavigatedViewer',
@@ -483,14 +483,14 @@ if (!dmnDts.includes('Copyright (c) 2026 anyilanxin zxh') || !dmnDts.includes('"
 
 console.log('dmn-js smoke ok：ESM/CJS 导出、需求连线端点对级矩阵、styles、版权横幅（U2 域层；浏览器交互+字节级往返见 design-docs/dmn-js基于bpmn内核重写U2.md）');
 
-// ---------- @kunpeng-io/bpmn-js-behaviors 源码直出冒烟 ----------
+// ---------- @orcheng/bpmn-js-behaviors 源码直出冒烟 ----------
 // 源码直出包（exports→src/index.js，无构建）：Node ESM 必须可裸导入——
 // 相对/diagram-js 子路径 import 全带 .js 后缀是硬约束（kernel-shared 教训）
 const behaviorsModule = (await import('../packages/bpmn/bpmn-js-behaviors/src/index.js')).default;
 if (
   !Array.isArray(behaviorsModule.__init__) ||
   behaviorsModule.__init__.length !== 14 ||
-  !behaviorsModule.__init__.includes('createKunpengCallActivityBehavior') ||
+  !behaviorsModule.__init__.includes('createOrchengCallActivityBehavior') ||
   !behaviorsModule.__init__.includes('formsBehavior')
 ) {
   console.error('bpmn-js-behaviors 模块形态异常（期望 14 个行为服务）');
@@ -504,13 +504,13 @@ if (danglingInit.length) {
   process.exit(1);
 }
 // 移植裁决落位：CopyPaste/DeleteParticipant 两个死行为不得回流注册；
-// createKunpengUserTaskBehavior 已随 kunpeng:userTask 标记拔除（引擎只有一种用户任务）
+// createOrchengUserTaskBehavior 已随 orcheng:userTask 标记拔除（引擎只有一种用户任务）
 if (
   behaviorsModule.__init__.includes('copyPasteBehavior') ||
   behaviorsModule.__init__.includes('deleteParticipantBehaviour') ||
-  behaviorsModule.__init__.includes('createKunpengUserTaskBehavior')
+  behaviorsModule.__init__.includes('createOrchengUserTaskBehavior')
 ) {
   console.error('bpmn-js-behaviors 含已裁决删除的行为注册');
   process.exit(1);
 }
-console.log('bpmn-js-behaviors smoke ok：源码直出 ESM 导入、14 行为装载（CopyPaste/DeleteParticipant/CreateKunpengUserTask 已按裁决移除、__init__ 零悬空）');
+console.log('bpmn-js-behaviors smoke ok：源码直出 ESM 导入、14 行为装载（CopyPaste/DeleteParticipant/CreateOrchengUserTask 已按裁决移除、__init__ 零悬空）');

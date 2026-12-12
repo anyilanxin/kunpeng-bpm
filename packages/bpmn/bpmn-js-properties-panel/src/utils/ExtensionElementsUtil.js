@@ -1,4 +1,4 @@
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
 import { createElement } from './ElementUtil';
 

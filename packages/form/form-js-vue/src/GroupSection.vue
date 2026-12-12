@@ -22,7 +22,7 @@
 <!-- 分组容器（单层，协议已保证组内不再嵌组）：组级 visibleWhen/disabled 由引擎链式求值 -->
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { FieldValue, FormData, FormEngine, GroupField } from '@kunpeng-io/form-js';
+import type { FieldValue, FormData, FormEngine, GroupField } from '@orcheng/form-js';
 import FieldRow from './FieldRow.vue';
 
 const props = defineProps<{

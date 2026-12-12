@@ -22,7 +22,7 @@
 <!-- 设计画布：根级容器（sortable 挂载点）+ 字段块树渲染 -->
 <script setup lang="ts">
 import { inject, onBeforeUnmount, onMounted, ref } from 'vue';
-import type { FieldDefinition } from '@kunpeng-io/form-js';
+import type { FieldDefinition } from '@orcheng/form-js';
 import { DESIGNER_CONTEXT } from '../context';
 import { attachCanvasSortable } from '../dnd';
 import type Sortable from 'sortablejs';

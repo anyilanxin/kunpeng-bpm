@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { ElRadioButton, ElRadioGroup } from 'element-plus';
-import { FormEngine, FormRenderer } from '@kunpeng-io/form-js-vue';
-import type { FormValidationResult } from '@kunpeng-io/form-js-vue';
-import type { FormSchema } from '@kunpeng-io/form-js';
+import { FormEngine, FormRenderer } from '@orcheng/form-js-vue';
+import type { FormValidationResult } from '@orcheng/form-js-vue';
+import type { FormSchema } from '@orcheng/form-js';
 import { mountReactPanel } from './react/mount';
 import DesignerView from './DesignerView.vue';
 import { demoSchema } from './schema';

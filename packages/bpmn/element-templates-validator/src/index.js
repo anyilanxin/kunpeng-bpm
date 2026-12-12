@@ -1,1 +1,1 @@
-export * from './KunpengValidator';
+export * from './OrchengValidator';

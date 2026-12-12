@@ -1,7 +1,7 @@
 import {
   DebounceInputModule,
   ExpressionPopupModule
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 import DmnPropertiesPanelRenderer from './DmnPropertiesPanelRenderer';
 

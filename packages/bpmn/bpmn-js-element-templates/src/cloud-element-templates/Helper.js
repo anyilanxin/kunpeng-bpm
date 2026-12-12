@@ -1,6 +1,6 @@
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
-import { is, isAny } from '@kunpeng-io/bpmn-js';
+import { is, isAny } from '@orcheng/bpmn-js';
 
 import { v4 as uuid } from 'uuid';
 import { shouldCastToFeel, toFeelExpression } from './util/FeelUtil';
@@ -11,7 +11,7 @@ import { shouldCastToFeel, toFeelExpression } from './util/FeelUtil';
  *
  * @type {String}
  */
-export const TEMPLATE_ID_ATTR = 'kunpeng:modelerTemplate';
+export const TEMPLATE_ID_ATTR = 'orcheng:modelerTemplate';
 
 /**
  * The BPMN 2.0 extension attribute name under
@@ -19,7 +19,7 @@ export const TEMPLATE_ID_ATTR = 'kunpeng:modelerTemplate';
  *
  * @type {String}
  */
-export const TEMPLATE_VERSION_ATTR = 'kunpeng:modelerTemplateVersion';
+export const TEMPLATE_VERSION_ATTR = 'orcheng:modelerTemplateVersion';
 
 /**
  * The BPMN 2.0 extension attribute name under
@@ -27,7 +27,7 @@ export const TEMPLATE_VERSION_ATTR = 'kunpeng:modelerTemplateVersion';
  *
  * @type {String}
  */
-export const TEMPLATE_ICON_ATTR = 'kunpeng:modelerTemplateIcon';
+export const TEMPLATE_ICON_ATTR = 'orcheng:modelerTemplateIcon';
 
 
 /**
@@ -124,7 +124,7 @@ export function findExtensions(element, types) {
   });
 }
 
-export function findKunpengProperty(zeebeProperties, binding) {
+export function findOrchengProperty(zeebeProperties, binding) {
   return zeebeProperties.get('properties').find((value) => {
     return value.name === binding.name;
   });
@@ -215,8 +215,8 @@ export function findTimerEventDefinition(element) {
   }
 }
 
-export function findKunpengSubscription(message) {
-  return findExtension(message, 'kunpeng:Subscription');
+export function findOrchengSubscription(message) {
+  return findExtension(message, 'orcheng:Subscription');
 }
 
 /**

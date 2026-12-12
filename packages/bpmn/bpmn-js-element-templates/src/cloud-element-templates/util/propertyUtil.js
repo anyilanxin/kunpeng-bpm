@@ -1,7 +1,7 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   isString,
@@ -13,26 +13,26 @@ import {
   IO_BINDING_TYPES,
   MESSAGE_BINDING_TYPES,
   MESSAGE_PROPERTY_TYPE,
-  MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE,
+  MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE,
   PROPERTY_BINDING_TYPES,
   SIGNAL_PROPERTY_TYPE,
   TIMER_EVENT_DEFINITION_PROPERTY_TYPE,
   TASK_DEFINITION_TYPES,
-  KUNPENG_TASK_DEFINITION_TYPE_TYPE,
-  KUNPENG_TASK_DEFINITION,
+  ORCHENG_TASK_DEFINITION_TYPE_TYPE,
+  ORCHENG_TASK_DEFINITION,
   KUNNG_INPUT_TYPE,
-  KUNPENG_OUTPUT_TYPE,
-  KUNPENG_PROPERTY_TYPE,
-  KUNPENG_TASK_HEADER_TYPE,
-  KUNPENG_CALLED_ELEMENT,
-  KUNPENG_LINKED_RESOURCE_PROPERTY,
-  KUNPENG_CALLED_DECISION,
-  KUNPENG_FORM_DEFINITION,
-  KUNPENG_SCRIPT_TASK,
-  KUNPENG_ASSIGNMENT_DEFINITION,
-  KUNPENG_PRIORITY_DEFINITION,
-  KUNPENG_AD_HOC,
-  KUNPENG_TASK_SCHEDULE
+  ORCHENG_OUTPUT_TYPE,
+  ORCHENG_PROPERTY_TYPE,
+  ORCHENG_TASK_HEADER_TYPE,
+  ORCHENG_CALLED_ELEMENT,
+  ORCHENG_LINKED_RESOURCE_PROPERTY,
+  ORCHENG_CALLED_DECISION,
+  ORCHENG_FORM_DEFINITION,
+  ORCHENG_SCRIPT_TASK,
+  ORCHENG_ASSIGNMENT_DEFINITION,
+  ORCHENG_PRIORITY_DEFINITION,
+  ORCHENG_AD_HOC,
+  ORCHENG_TASK_SCHEDULE
 } from './bindingTypes';
 
 import {
@@ -47,7 +47,7 @@ import {
   findOutputParameter,
   findSignal,
   findTimerEventDefinition,
-  findKunpengProperty,
+  findOrchengProperty,
   getTemplateId
 } from '../Helper';
 
@@ -56,7 +56,7 @@ import {
   createOutputParameter,
   createTaskDefinition,
   createTaskHeader,
-  createKunpengProperty,
+  createOrchengProperty,
   shouldUpdate
 } from '../CreateHelper';
 
@@ -109,15 +109,15 @@ function getRawPropertyValue(element, property) {
     return defaultValue;
   }
 
-  // kunpeng:taskDefinition
+  // orcheng:taskDefinition
   if (TASK_DEFINITION_TYPES.includes(type)) {
 
-    const taskDefinition = findExtension(businessObject, 'kunpeng:TaskDefinition');
+    const taskDefinition = findExtension(businessObject, 'orcheng:TaskDefinition');
 
     if (taskDefinition) {
-      if (type === KUNPENG_TASK_DEFINITION_TYPE_TYPE) {
+      if (type === ORCHENG_TASK_DEFINITION_TYPE_TYPE) {
         return taskDefinition.get('type');
-      } else if (type === KUNPENG_TASK_DEFINITION) {
+      } else if (type === ORCHENG_TASK_DEFINITION) {
         return taskDefinition.get(bindingProperty);
       }
     }
@@ -126,13 +126,13 @@ function getRawPropertyValue(element, property) {
   }
 
   if (IO_BINDING_TYPES.includes(type)) {
-    const ioMapping = findExtension(businessObject, 'kunpeng:IoMapping');
+    const ioMapping = findExtension(businessObject, 'orcheng:IoMapping');
 
     if (!ioMapping) {
       return defaultValue;
     }
 
-    // kunpeng:Input
+    // orcheng:Input
     if (type === KUNNG_INPUT_TYPE) {
       const inputParameter = findInputParameter(ioMapping, binding);
 
@@ -143,8 +143,8 @@ function getRawPropertyValue(element, property) {
       return defaultValue;
     }
 
-    // kunpeng:Output
-    if (type === KUNPENG_OUTPUT_TYPE) {
+    // orcheng:Output
+    if (type === ORCHENG_OUTPUT_TYPE) {
       const outputParameter = findOutputParameter(ioMapping, binding);
 
       if (outputParameter) {
@@ -155,9 +155,9 @@ function getRawPropertyValue(element, property) {
     }
   }
 
-  // kunpeng:additionDynamics
-  if (type === KUNPENG_TASK_HEADER_TYPE) {
-    const additionDynamics = findExtension(businessObject, 'kunpeng:additionDynamics');
+  // orcheng:additionDynamics
+  if (type === ORCHENG_TASK_HEADER_TYPE) {
+    const additionDynamics = findExtension(businessObject, 'orcheng:additionDynamics');
 
     if (!additionDynamics) {
       return defaultValue;
@@ -172,15 +172,15 @@ function getRawPropertyValue(element, property) {
     return defaultValue;
   }
 
-  // kunpeng:Property
-  if (type === KUNPENG_PROPERTY_TYPE) {
-    const KUNPENGProperties = findExtension(businessObject, 'kunpeng:Properties');
+  // orcheng:Property
+  if (type === ORCHENG_PROPERTY_TYPE) {
+    const ORCHENGProperties = findExtension(businessObject, 'orcheng:Properties');
 
-    if (KUNPENGProperties) {
-      const KUNPENGProperty = findKunpengProperty(KUNPENGProperties, binding);
+    if (ORCHENGProperties) {
+      const ORCHENGProperty = findOrchengProperty(ORCHENGProperties, binding);
 
-      if (KUNPENGProperty) {
-        return KUNPENGProperty.get('value');
+      if (ORCHENGProperty) {
+        return ORCHENGProperty.get('value');
       }
     }
 
@@ -200,12 +200,12 @@ function getRawPropertyValue(element, property) {
     return defaultValue;
   }
 
-  // bpmn:Message#kunpeng:subscription#property
-  if (type === MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE) {
+  // bpmn:Message#orcheng:subscription#property
+  if (type === MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE) {
     const message = findMessage(businessObject);
 
     if (message) {
-      const subscription = findExtension(message, 'kunpeng:Subscription');
+      const subscription = findExtension(message, 'orcheng:Subscription');
 
       const value = subscription ? subscription.get(name) : undefined;
 
@@ -247,15 +247,15 @@ function getRawPropertyValue(element, property) {
     return defaultValue;
   }
 
-  // kunpeng:calledElement
-  if (type === KUNPENG_CALLED_ELEMENT) {
-    const calledElement = findExtension(businessObject, 'kunpeng:CalledElement');
+  // orcheng:calledElement
+  if (type === ORCHENG_CALLED_ELEMENT) {
+    const calledElement = findExtension(businessObject, 'orcheng:CalledElement');
 
     return calledElement ? calledElement.get(bindingProperty) : defaultValue;
   }
 
-  if (type === KUNPENG_LINKED_RESOURCE_PROPERTY) {
-    const linkedResources = findExtension(businessObject, 'kunpeng:LinkedResources');
+  if (type === ORCHENG_LINKED_RESOURCE_PROPERTY) {
+    const linkedResources = findExtension(businessObject, 'orcheng:LinkedResources');
 
     if (!linkedResources) {
       return defaultValue;
@@ -267,49 +267,49 @@ function getRawPropertyValue(element, property) {
   }
 
 
-  // kunpeng:calledDecision
-  if (type === KUNPENG_CALLED_DECISION) {
+  // orcheng:calledDecision
+  if (type === ORCHENG_CALLED_DECISION) {
 
-    const calledDecision = findExtension(businessObject, 'kunpeng:CalledDecision');
+    const calledDecision = findExtension(businessObject, 'orcheng:CalledDecision');
 
     return calledDecision ? calledDecision.get(bindingProperty) : defaultValue;
   }
 
-  // kunpeng:formDefinition
-  if (type === KUNPENG_FORM_DEFINITION) {
-    const formDefinition = findExtension(businessObject, 'kunpeng:FormDefinition');
+  // orcheng:formDefinition
+  if (type === ORCHENG_FORM_DEFINITION) {
+    const formDefinition = findExtension(businessObject, 'orcheng:FormDefinition');
 
     return formDefinition ? formDefinition.get(bindingProperty) : defaultValue;
   }
 
-  // kunpeng:script
-  if (type === KUNPENG_SCRIPT_TASK) {
+  // orcheng:script
+  if (type === ORCHENG_SCRIPT_TASK) {
 
-    const scriptTask = findExtension(businessObject, 'kunpeng:Script');
+    const scriptTask = findExtension(businessObject, 'orcheng:Script');
 
     return scriptTask ? scriptTask.get(bindingProperty) : defaultValue;
   }
 
-  if (type === KUNPENG_ASSIGNMENT_DEFINITION) {
-    const assignmentDefinition = findExtension(businessObject, 'kunpeng:AssignmentDefinition');
+  if (type === ORCHENG_ASSIGNMENT_DEFINITION) {
+    const assignmentDefinition = findExtension(businessObject, 'orcheng:AssignmentDefinition');
 
     return assignmentDefinition ? assignmentDefinition.get(bindingProperty) : defaultValue;
   }
 
-  if (type === KUNPENG_TASK_SCHEDULE) {
-    const taskSchedule = findExtension(businessObject, 'kunpeng:TaskSchedule');
+  if (type === ORCHENG_TASK_SCHEDULE) {
+    const taskSchedule = findExtension(businessObject, 'orcheng:TaskSchedule');
 
     return taskSchedule ? taskSchedule.get(bindingProperty) : defaultValue;
   }
 
-  if (type === KUNPENG_PRIORITY_DEFINITION) {
-    const priorityDefinition = findExtension(businessObject, 'kunpeng:PriorityDefinition');
+  if (type === ORCHENG_PRIORITY_DEFINITION) {
+    const priorityDefinition = findExtension(businessObject, 'orcheng:PriorityDefinition');
 
     return priorityDefinition ? priorityDefinition.get(bindingProperty) : defaultValue;
   }
 
-  if (type === KUNPENG_AD_HOC) {
-    const adHoc = findExtension(businessObject, 'kunpeng:AdHoc');
+  if (type === ORCHENG_AD_HOC) {
+    const adHoc = findExtension(businessObject, 'orcheng:AdHoc');
     return adHoc ? adHoc.get(bindingProperty) : defaultValue;
   }
 
@@ -370,7 +370,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     let message = findMessage(businessObject);
 
     if (!message) {
-      message = bpmnFactory.create('bpmn:Message', { 'kunpeng:modelerTemplate': getTemplateId(element) });
+      message = bpmnFactory.create('bpmn:Message', { 'orcheng:modelerTemplate': getTemplateId(element) });
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -394,7 +394,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     let signal = findSignal(businessObject);
 
     if (!signal) {
-      signal = bpmnFactory.create('bpmn:Signal', { 'kunpeng:modelerTemplate': getTemplateId(element) });
+      signal = bpmnFactory.create('bpmn:Signal', { 'orcheng:modelerTemplate': getTemplateId(element) });
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -515,9 +515,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:taskDefinition
+  // orcheng:taskDefinition
   if (TASK_DEFINITION_TYPES.includes(type)) {
-    const oldTaskDefinition = findExtension(extensionElements, 'kunpeng:TaskDefinition'),
+    const oldTaskDefinition = findExtension(extensionElements, 'orcheng:TaskDefinition'),
           propertyName = getTaskDefinitionPropertyName(binding),
           properties = {
             [ propertyName ]: value || ''
@@ -550,10 +550,10 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
   }
 
   if (IO_BINDING_TYPES.includes(type)) {
-    let ioMapping = findExtension(extensionElements, 'kunpeng:IoMapping');
+    let ioMapping = findExtension(extensionElements, 'orcheng:IoMapping');
 
     if (!ioMapping) {
-      ioMapping = createElement('kunpeng:IoMapping', null, businessObject, bpmnFactory);
+      ioMapping = createElement('orcheng:IoMapping', null, businessObject, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -565,15 +565,15 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
       });
     }
 
-    // kunpeng:Input
+    // orcheng:Input
     if (type === KUNNG_INPUT_TYPE) {
-      const oldKunpengInputParameter = findInputParameter(ioMapping, binding);
-      const values = ioMapping.get('inputParameters').filter((value) => value !== oldKunpengInputParameter);
+      const oldOrchengInputParameter = findInputParameter(ioMapping, binding);
+      const values = ioMapping.get('inputParameters').filter((value) => value !== oldOrchengInputParameter);
 
       // do not persist empty parameters when configured as <optional>
       if (shouldUpdate(value, property)) {
-        const newKunpengInputParameter = createInputParameter(binding, value, bpmnFactory);
-        values.push(newKunpengInputParameter);
+        const newOrchengInputParameter = createInputParameter(binding, value, bpmnFactory);
+        values.push(newOrchengInputParameter);
       }
 
       commands.push({
@@ -586,15 +586,15 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
       });
     }
 
-    // kunpeng:Output
-    if (type === KUNPENG_OUTPUT_TYPE) {
-      const oldKunpengOutputParameter = findOutputParameter(ioMapping, binding);
-      const values = ioMapping.get('outputParameters').filter((value) => value !== oldKunpengOutputParameter);
+    // orcheng:Output
+    if (type === ORCHENG_OUTPUT_TYPE) {
+      const oldOrchengOutputParameter = findOutputParameter(ioMapping, binding);
+      const values = ioMapping.get('outputParameters').filter((value) => value !== oldOrchengOutputParameter);
 
       // do not persist empty parameters when configured as <optional>
       if (shouldUpdate(value, property)) {
-        const newKunpengOutputParameter = createOutputParameter(binding, value, bpmnFactory);
-        values.push(newKunpengOutputParameter);
+        const newOrchengOutputParameter = createOutputParameter(binding, value, bpmnFactory);
+        values.push(newOrchengOutputParameter);
       }
 
       commands.push({
@@ -608,12 +608,12 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:additionDynamics
-  if (type === KUNPENG_TASK_HEADER_TYPE) {
-    let additionDynamics = findExtension(extensionElements, 'kunpeng:additionDynamics');
+  // orcheng:additionDynamics
+  if (type === ORCHENG_TASK_HEADER_TYPE) {
+    let additionDynamics = findExtension(extensionElements, 'orcheng:additionDynamics');
 
     if (!additionDynamics) {
-      additionDynamics = createElement('kunpeng:additionDynamics', null, businessObject, bpmnFactory);
+      additionDynamics = createElement('orcheng:additionDynamics', null, businessObject, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -653,12 +653,12 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:Property
-  if (type === KUNPENG_PROPERTY_TYPE) {
-    let KUNPENGProperties = findExtension(extensionElements, 'kunpeng:Properties');
+  // orcheng:Property
+  if (type === ORCHENG_PROPERTY_TYPE) {
+    let ORCHENGProperties = findExtension(extensionElements, 'orcheng:Properties');
 
-    if (!KUNPENGProperties) {
-      KUNPENGProperties = createElement('kunpeng:Properties', null, businessObject, bpmnFactory);
+    if (!ORCHENGProperties) {
+      ORCHENGProperties = createElement('orcheng:Properties', null, businessObject, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -666,27 +666,27 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
           element,
           moddleElement: extensionElements,
           properties: {
-            values: [ ...extensionElements.get('values'), KUNPENGProperties ]
+            values: [ ...extensionElements.get('values'), ORCHENGProperties ]
           }
         }
       });
     }
 
-    const oldKunpengProperty = findKunpengProperty(KUNPENGProperties, binding);
+    const oldOrchengProperty = findOrchengProperty(ORCHENGProperties, binding);
 
-    const properties = KUNPENGProperties.get('properties').filter((property) => property !== oldKunpengProperty);
+    const properties = ORCHENGProperties.get('properties').filter((property) => property !== oldOrchengProperty);
 
     if (shouldUpdate(value, property)) {
-      const newKunpengProperty = createKunpengProperty(binding, value, bpmnFactory);
+      const newOrchengProperty = createOrchengProperty(binding, value, bpmnFactory);
 
-      properties.push(newKunpengProperty);
+      properties.push(newOrchengProperty);
     }
 
     commands.push({
       cmd: 'element.updateModdleProperties',
       context: {
         element,
-        moddleElement: KUNPENGProperties,
+        moddleElement: ORCHENGProperties,
         properties: {
           properties
         }
@@ -694,9 +694,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     });
   }
 
-  // bpmn:Message#kunpeng:subscription#property
-  if (type === MESSAGE_KUNPENG_SUBSCRIPTION_PROPERTY_TYPE) {
-    let subscription = findExtension(extensionElements, 'kunpeng:Subscription');
+  // bpmn:Message#orcheng:subscription#property
+  if (type === MESSAGE_ORCHENG_SUBSCRIPTION_PROPERTY_TYPE) {
+    let subscription = findExtension(extensionElements, 'orcheng:Subscription');
     const properties = {
       [ name ]: value || ''
     };
@@ -711,7 +711,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      subscription = createElement('kunpeng:Subscription', properties, extensionElements, bpmnFactory);
+      subscription = createElement('orcheng:Subscription', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -724,9 +724,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:calledElement
-  if (type === KUNPENG_CALLED_ELEMENT) {
-    let calledElement = findExtension(element, 'kunpeng:CalledElement');
+  // orcheng:calledElement
+  if (type === ORCHENG_CALLED_ELEMENT) {
+    let calledElement = findExtension(element, 'orcheng:CalledElement');
     const propertyName = binding.property;
 
     const properties = {
@@ -743,7 +743,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      calledElement = createElement('kunpeng:CalledElement', properties, extensionElements, bpmnFactory);
+      calledElement = createElement('orcheng:CalledElement', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -756,12 +756,12 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:linkedResource
-  if (type === KUNPENG_LINKED_RESOURCE_PROPERTY) {
-    let linkedResources = findExtension(businessObject, 'kunpeng:LinkedResources');
+  // orcheng:linkedResource
+  if (type === ORCHENG_LINKED_RESOURCE_PROPERTY) {
+    let linkedResources = findExtension(businessObject, 'orcheng:LinkedResources');
 
     if (!linkedResources) {
-      linkedResources = createElement('kunpeng:LinkedResources', null, businessObject, bpmnFactory);
+      linkedResources = createElement('orcheng:LinkedResources', null, businessObject, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -776,7 +776,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     let linkedResource = linkedResources.get('values').find((value) => value.get('linkName') === linkName);
 
     if (!linkedResource) {
-      linkedResource = createElement('kunpeng:LinkedResource', { linkName }, businessObject, bpmnFactory);
+      linkedResource = createElement('orcheng:LinkedResource', { linkName }, businessObject, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -798,9 +798,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     });
   }
 
-  // kunpeng:calledDecision
-  if (type === KUNPENG_CALLED_DECISION) {
-    let calledDecision = findExtension(element, 'kunpeng:CalledDecision');
+  // orcheng:calledDecision
+  if (type === ORCHENG_CALLED_DECISION) {
+    let calledDecision = findExtension(element, 'orcheng:CalledDecision');
     const propertyName = binding.property;
 
     const properties = {
@@ -817,7 +817,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      calledDecision = createElement('kunpeng:CalledDecision', properties, extensionElements, bpmnFactory);
+      calledDecision = createElement('orcheng:CalledDecision', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -830,9 +830,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:script
-  if (type === KUNPENG_SCRIPT_TASK) {
-    let scriptTask = findExtension(element, 'kunpeng:Script');
+  // orcheng:script
+  if (type === ORCHENG_SCRIPT_TASK) {
+    let scriptTask = findExtension(element, 'orcheng:Script');
     const propertyName = binding.property;
 
     const properties = {
@@ -849,7 +849,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      scriptTask = createElement('kunpeng:Script', properties, extensionElements, bpmnFactory);
+      scriptTask = createElement('orcheng:Script', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -862,9 +862,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:formDefinition
-  if (type === KUNPENG_FORM_DEFINITION) {
-    let formDefinition = findExtension(element, 'kunpeng:FormDefinition');
+  // orcheng:formDefinition
+  if (type === ORCHENG_FORM_DEFINITION) {
+    let formDefinition = findExtension(element, 'orcheng:FormDefinition');
     const propertyName = binding.property;
 
     const properties = {
@@ -881,7 +881,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      formDefinition = createElement('kunpeng:FormDefinition', properties, extensionElements, bpmnFactory);
+      formDefinition = createElement('orcheng:FormDefinition', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -894,9 +894,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:assignmentDefinition
-  if (type === KUNPENG_ASSIGNMENT_DEFINITION) {
-    let assignmentDefinition = findExtension(element, 'kunpeng:AssignmentDefinition');
+  // orcheng:assignmentDefinition
+  if (type === ORCHENG_ASSIGNMENT_DEFINITION) {
+    let assignmentDefinition = findExtension(element, 'orcheng:AssignmentDefinition');
     const propertyName = binding.property;
 
     const properties = {
@@ -913,7 +913,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      assignmentDefinition = createElement('kunpeng:AssignmentDefinition', properties, extensionElements, bpmnFactory);
+      assignmentDefinition = createElement('orcheng:AssignmentDefinition', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -926,9 +926,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:taskSchedule
-  if (type === KUNPENG_TASK_SCHEDULE) {
-    let taskSchedule = findExtension(element, 'kunpeng:TaskSchedule');
+  // orcheng:taskSchedule
+  if (type === ORCHENG_TASK_SCHEDULE) {
+    let taskSchedule = findExtension(element, 'orcheng:TaskSchedule');
     const propertyName = binding.property;
 
     const properties = {
@@ -945,7 +945,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      taskSchedule = createElement('kunpeng:TaskSchedule', properties, extensionElements, bpmnFactory);
+      taskSchedule = createElement('orcheng:TaskSchedule', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -958,9 +958,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:priorityDefinition
-  if (type === KUNPENG_PRIORITY_DEFINITION) {
-    let priorityDefinition = findExtension(element, 'kunpeng:PriorityDefinition');
+  // orcheng:priorityDefinition
+  if (type === ORCHENG_PRIORITY_DEFINITION) {
+    let priorityDefinition = findExtension(element, 'orcheng:PriorityDefinition');
     const propertyName = binding.property;
 
     const properties = {
@@ -977,7 +977,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      priorityDefinition = createElement('kunpeng:PriorityDefinition', properties, extensionElements, bpmnFactory);
+      priorityDefinition = createElement('orcheng:PriorityDefinition', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',
@@ -990,9 +990,9 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
     }
   }
 
-  // kunpeng:adHoc
-  if (type === KUNPENG_AD_HOC) {
-    let adHoc = findExtension(element, 'kunpeng:AdHoc');
+  // orcheng:adHoc
+  if (type === ORCHENG_AD_HOC) {
+    let adHoc = findExtension(element, 'orcheng:AdHoc');
     const propertyName = binding.property;
 
     const properties = {
@@ -1009,7 +1009,7 @@ export function setPropertyValue(bpmnFactory, commandStack, element, property, v
         }
       });
     } else {
-      adHoc = createElement('kunpeng:AdHoc', properties, extensionElements, bpmnFactory);
+      adHoc = createElement('orcheng:AdHoc', properties, extensionElements, bpmnFactory);
 
       commands.push({
         cmd: 'element.updateModdleProperties',

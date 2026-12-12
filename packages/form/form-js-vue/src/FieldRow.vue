@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ElFormItem } from 'element-plus';
-import type { FieldDefinition, FieldValue, FormData, FormEngine } from '@kunpeng-io/form-js';
+import type { FieldDefinition, FieldValue, FormData, FormEngine } from '@orcheng/form-js';
 import FieldControl from './FieldControl.vue';
 
 const props = defineProps<{

@@ -1,12 +1,12 @@
 import {
   getBusinessObject
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import {
   sortBy
 } from 'min-dash';
 
-import { TextFieldEntry, isSelectEntryEdited, isTextFieldEntryEdited } from '@kunpeng-io/properties-panel';
+import { TextFieldEntry, isSelectEntryEdited, isTextFieldEntryEdited } from '@orcheng/properties-panel';
 import ReferenceSelect from '../../../entries/ReferenceSelect';
 
 import {
@@ -30,7 +30,7 @@ import {
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 export const EMPTY_OPTION = '';

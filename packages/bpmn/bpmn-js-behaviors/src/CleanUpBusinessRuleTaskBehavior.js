@@ -1,7 +1,7 @@
 import {
   getBusinessObject,
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
@@ -13,18 +13,18 @@ const HIGH_PRIORITY = 5000;
 
 
 /**
- * Kunpeng BPMN behavior ensuring that bpmn:BusinessRuleTask only has one of the following:
+ * Orcheng BPMN behavior ensuring that bpmn:BusinessRuleTask only has one of the following:
  *
- * (1) kunpeng:CalledDecision
- * (2) kunpeng:TaskDefinition and kunpeng:DynamicAdditions
- * （旧线名 kunpeng:additionDynamics，新 moddle 描述符为 DynamicAdditions）
+ * (1) orcheng:CalledDecision
+ * (2) orcheng:TaskDefinition and orcheng:DynamicAdditions
+ * （旧线名 orcheng:additionDynamics，新 moddle 描述符为 DynamicAdditions）
  */
 export default class CleanUpBusinessRuleTaskBehavior extends CommandInterceptor {
   constructor(commandStack, eventBus) {
     super(eventBus);
 
     /**
-     * Remove kunpeng:CalledDecision if kunpeng:TaskDefinition is about to be added.
+     * Remove orcheng:CalledDecision if orcheng:TaskDefinition is about to be added.
      */
     this.preExecute('element.updateModdleProperties' , HIGH_PRIORITY, function(context) {
       const {
@@ -47,15 +47,15 @@ export default class CleanUpBusinessRuleTaskBehavior extends CommandInterceptor 
       if (
         calledDecision
         && !taskDefinition
-        && properties.values.find(value => is(value, 'kunpeng:CalledDecision'))
-        && properties.values.find(value => is(value, 'kunpeng:TaskDefinition'))
+        && properties.values.find(value => is(value, 'orcheng:CalledDecision'))
+        && properties.values.find(value => is(value, 'orcheng:TaskDefinition'))
       ) {
         properties.values = without(properties.values, calledDecision);
       }
     }, true);
 
     /**
-     * Remove kunpeng:TaskDefinition and kunpeng:DynamicAdditions if kunpeng:CalledDecision is about to be added.
+     * Remove orcheng:TaskDefinition and orcheng:DynamicAdditions if orcheng:CalledDecision is about to be added.
      */
     this.preExecute('element.updateModdleProperties', HIGH_PRIORITY, function(context) {
       const {
@@ -79,8 +79,8 @@ export default class CleanUpBusinessRuleTaskBehavior extends CommandInterceptor 
       if (
         !calledDecision
         && (taskDefinition || additionDynamics)
-        && properties.values.find(value => is(value, 'kunpeng:CalledDecision'))
-        && properties.values.find(value => is(value, 'kunpeng:TaskDefinition') || is(value, 'kunpeng:DynamicAdditions'))
+        && properties.values.find(value => is(value, 'orcheng:CalledDecision'))
+        && properties.values.find(value => is(value, 'orcheng:TaskDefinition') || is(value, 'orcheng:DynamicAdditions'))
       ) {
         properties.values = without(properties.values, (value) => value === taskDefinition || value === additionDynamics);
       }
@@ -100,17 +100,17 @@ CleanUpBusinessRuleTaskBehavior.$inject = [
 function getCalledDecision(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:CalledDecision')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:CalledDecision')[ 0 ];
 }
 
 function getTaskDefinition(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:TaskDefinition')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:TaskDefinition')[ 0 ];
 }
 
 function getAdditionDynamics(element) {
   const businessObject = getBusinessObject(element);
 
-  return getExtensionElementsList(businessObject, 'kunpeng:DynamicAdditions')[ 0 ];
+  return getExtensionElementsList(businessObject, 'orcheng:DynamicAdditions')[ 0 ];
 }

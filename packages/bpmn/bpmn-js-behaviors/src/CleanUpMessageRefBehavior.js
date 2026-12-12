@@ -1,4 +1,4 @@
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
 

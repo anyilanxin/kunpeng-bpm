@@ -99,7 +99,7 @@ export const panelZhCN: Record<string, string> = {
   'Form JSON configuration': '表单 JSON 配置',
   'Custom form key': '自定义表单键',
   'External form reference': '外部表单引用',
-  'Kunpeng Form': '鲲鹏表单',
+  'Orcheng Form': '鲲鹏表单',
   'Job type': '任务类型',
   'Job worker': 'Job worker',
   'Retries': '重试次数',

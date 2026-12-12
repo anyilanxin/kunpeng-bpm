@@ -6,7 +6,7 @@ import CleanUpMessageRefBehavior from './CleanUpMessageRefBehavior.js';
 import CleanUpTaskListenersBehavior from './CleanUpTaskListenersBehavior.js';
 import CleanUpSubscriptionBehavior from './CleanUpSubscriptionBehavior.js';
 import CleanUpTimerExpressionBehavior from './CleanUpTimerExpressionBehavior.js';
-import CreateKunpengCallActivityBehavior from './CreateKunpengCallActivityBehavior.js';
+import CreateOrchengCallActivityBehavior from './CreateOrchengCallActivityBehavior.js';
 import FormsBehavior from './FormsBehavior.js';
 import RemoveAssignmentDefinitionBehavior from './RemoveAssignmentDefinitionBehavior.js';
 import RemoveTaskScheduleBehavior from './RemoveTaskScheduleBehavior.js';
@@ -14,9 +14,9 @@ import CallActivityVariablesPropagationBehavior from './CallActivityVariablesPro
 import VersionTagBehavior from './VersionTagBehavior.js';
 
 /**
- * kunpeng 扩展缺省行为集（面向 @kunpeng-io/bpmn-js 新内核）。
+ * orcheng 扩展缺省行为集（面向 @orcheng/bpmn-js 新内核）。
  *
- * 移植裁决（2026-10-29，@kunpeng-js 线撤架全清，见 design-docs/@kunpeng-js遗留全清评估与计划.md）：
+ * 移植裁决（2026-10-29，@orcheng 线撤架全清，见 design-docs/@orcheng遗留全清评估与计划.md）：
  * - CopyPasteBehavior 删除——事件源 moddleCopy.canCopyProperty 属 bpmn.io BpmnModdleCopy，
  *   新内核未装配 copy-paste，钩子永不触发；
  * - DeleteParticipantBehaviour 删除——依赖旧线 shape.delete 的 context.collaborationRoot
@@ -34,7 +34,7 @@ export default {
     'cleanUpTaskListenersBehavior',
     'cleanUpSubscriptionBehavior',
     'cleanUpTimerExpressionBehavior',
-    'createKunpengCallActivityBehavior',
+    'createOrchengCallActivityBehavior',
     'formsBehavior',
     'removeAssignmentDefinitionBehavior',
     'removeTaskScheduleBehavior',
@@ -49,7 +49,7 @@ export default {
   cleanUpTaskListenersBehavior: [ 'type', CleanUpTaskListenersBehavior ],
   cleanUpSubscriptionBehavior: [ 'type', CleanUpSubscriptionBehavior ],
   cleanUpTimerExpressionBehavior: [ 'type', CleanUpTimerExpressionBehavior ],
-  createKunpengCallActivityBehavior: [ 'type', CreateKunpengCallActivityBehavior ],
+  createOrchengCallActivityBehavior: [ 'type', CreateOrchengCallActivityBehavior ],
   formsBehavior: [ 'type', FormsBehavior ],
   removeAssignmentDefinitionBehavior: [ 'type', RemoveAssignmentDefinitionBehavior ],
   removeTaskScheduleBehavior: [ 'type', RemoveTaskScheduleBehavior ],

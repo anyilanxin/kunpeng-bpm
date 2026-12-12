@@ -1,6 +1,6 @@
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
-import { getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject } from '@orcheng/bpmn-js';
 
 import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
@@ -12,8 +12,8 @@ const HIGH_PRIORITY = 5000;
 
 
 /**
- * Kunpeng BPMN behavior removing kunpeng:AssignmentDefinition elements without
- * kunpeng:assignee, kunpeng:candidateGroups or kunpeng:candidateUsers.
+ * Orcheng BPMN behavior removing orcheng:AssignmentDefinition elements without
+ * orcheng:assignee, orcheng:candidateGroups or orcheng:candidateUsers.
  */
 export default class RemoveAssignmentDefinitionBehavior extends CommandInterceptor {
   constructor(commandStack, eventBus) {
@@ -25,7 +25,7 @@ export default class RemoveAssignmentDefinitionBehavior extends CommandIntercept
         moddleElement
       } = context;
 
-      if (!is(moddleElement, 'kunpeng:AssignmentDefinition')) {
+      if (!is(moddleElement, 'orcheng:AssignmentDefinition')) {
         return;
       }
 
@@ -33,9 +33,9 @@ export default class RemoveAssignmentDefinitionBehavior extends CommandIntercept
 
       if (
         is(element, 'bpmn:UserTask')
-          && isUndefined(assignmentDefinition.get('kunpeng:assignee'))
-          && isUndefined(assignmentDefinition.get('kunpeng:candidateGroups'))
-          && isUndefined(assignmentDefinition.get('kunpeng:candidateUsers'))
+          && isUndefined(assignmentDefinition.get('orcheng:assignee'))
+          && isUndefined(assignmentDefinition.get('orcheng:candidateGroups'))
+          && isUndefined(assignmentDefinition.get('orcheng:candidateUsers'))
       ) {
         const businessObject = getBusinessObject(element);
 

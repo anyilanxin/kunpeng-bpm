@@ -2,17 +2,17 @@ import { Ids } from 'ids';
 
 import {
   is
-} from '@kunpeng-io/bpmn-js';
+} from '@orcheng/bpmn-js';
 
 /**
  * Create a new element and (optionally) set its parent.
  *
  * @param {string} type
  * @param {Object} properties
- * @param {import('@kunpeng-io/bpmn-js/lib/model/Types').ModdleElement} parent
- * @param {import('@kunpeng-io/bpmn-js/lib/features/modeling/BpmnFactory').default} bpmnFactory
+ * @param {import('@orcheng/bpmn-js/lib/model/Types').ModdleElement} parent
+ * @param {import('@orcheng/bpmn-js/lib/features/modeling/BpmnFactory').default} bpmnFactory
  *
- * @returns {import('@kunpeng-io/bpmn-js/lib/model/Types').ModdleElement}
+ * @returns {import('@orcheng/bpmn-js/lib/model/Types').ModdleElement}
  */
 export function createElement(type, properties, parent, bpmnFactory) {
   const element = bpmnFactory.create(type, properties);

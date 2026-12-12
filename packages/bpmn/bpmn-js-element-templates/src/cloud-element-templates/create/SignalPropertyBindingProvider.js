@@ -1,4 +1,4 @@
-import { getBusinessObject, is } from '@kunpeng-io/bpmn-js';
+import { getBusinessObject, is } from '@orcheng/bpmn-js';
 import { getDefaultValue, getTemplateId } from '../Helper';
 
 export class SignalPropertyBindingProvider {
@@ -27,7 +27,7 @@ export class SignalPropertyBindingProvider {
     let signal = businessObject.get('signalRef');
 
     if (!signal) {
-      signal = bpmnFactory.create('bpmn:Signal', { 'kunpeng:modelerTemplate': getTemplateId(element) });
+      signal = bpmnFactory.create('bpmn:Signal', { 'orcheng:modelerTemplate': getTemplateId(element) });
       businessObject.set('signalRef', signal);
     }
 

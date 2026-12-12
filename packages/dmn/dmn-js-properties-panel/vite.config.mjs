@@ -24,8 +24,8 @@ function svgComponentPlugin() {
       const escaped = svg.replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
 
       const code = [
-        `import { h } from '@kunpeng-io/properties-panel/preact';`,
-        `import { useEffect, useRef } from '@kunpeng-io/properties-panel/preact/hooks';`,
+        `import { h } from '@orcheng/properties-panel/preact';`,
+        `import { useEffect, useRef } from '@orcheng/properties-panel/preact/hooks';`,
         ``,
         `const svgMarkup = \`${escaped}\`;`,
         ``,
@@ -62,7 +62,7 @@ function copyCssPlugin() {
 
       // Copy properties-panel CSS
       try {
-        const ppDir = 'node_modules/@kunpeng-io/properties-panel/dist/assets';
+        const ppDir = 'node_modules/@orcheng/properties-panel/dist/assets';
         const entries = await fsp.readdir(ppDir);
         for (const entry of entries) {
           if (entry.endsWith('.css')) {
@@ -91,7 +91,7 @@ export default defineConfig({
       babelConfig: {
         plugins: [
           ['@babel/plugin-transform-react-jsx', {
-            importSource: '@kunpeng-io/properties-panel/preact',
+            importSource: '@orcheng/properties-panel/preact',
             runtime: 'automatic'
           }]
         ]
@@ -101,8 +101,8 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      react: '@kunpeng-io/properties-panel/preact/compat',
-      preact: '@kunpeng-io/properties-panel/preact'
+      react: '@orcheng/properties-panel/preact/compat',
+      preact: '@orcheng/properties-panel/preact'
     }
   },
   build: {

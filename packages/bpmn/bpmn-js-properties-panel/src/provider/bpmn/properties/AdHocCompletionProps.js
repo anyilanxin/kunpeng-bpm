@@ -1,16 +1,16 @@
-import { is, getBusinessObject } from '@kunpeng-io/bpmn-js';
+import { is, getBusinessObject } from '@orcheng/bpmn-js';
 
 import {
   CheckboxEntry,
   isTextFieldEntryEdited,
   TextFieldEntry,
-} from '@kunpeng-io/properties-panel';
+} from '@orcheng/properties-panel';
 
 import { useService } from '../../../hooks';
 import { createOrUpdateFormalExpression } from '../../../utils/FormalExpressionUtil';
 
 /**
- * @typedef { import('@kunpeng-io/properties-panel').EntryDefinition } Entry
+ * @typedef { import('@orcheng/properties-panel').EntryDefinition } Entry
  */
 
 /**

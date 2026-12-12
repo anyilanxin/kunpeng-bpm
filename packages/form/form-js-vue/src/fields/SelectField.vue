@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ElOption, ElSelect } from 'element-plus';
-import type { FieldValue, SelectField } from '@kunpeng-io/form-js';
+import type { FieldValue, SelectField } from '@orcheng/form-js';
 
 const props = defineProps<{
   field: SelectField;

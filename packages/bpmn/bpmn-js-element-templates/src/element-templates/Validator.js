@@ -5,9 +5,9 @@ import semverCompare from 'semver-compare';
 import { validRange as isSemverRangeValid } from 'semver';
 
 import {
-  validateKunpeng as validateAgainstSchema,
-  getKunpengSchemaVersion as getTemplateSchemaVersion,
-} from '@kunpeng-io/element-templates-validator';
+  validateOrcheng as validateAgainstSchema,
+  getOrchengSchemaVersion as getTemplateSchemaVersion,
+} from '@orcheng/element-templates-validator';
 
 const SUPPORTED_SCHEMA_VERSION = getTemplateSchemaVersion();
 const MORPHABLE_TYPES = ['bpmn:Activity', 'bpmn:Event', 'bpmn:Gateway'];

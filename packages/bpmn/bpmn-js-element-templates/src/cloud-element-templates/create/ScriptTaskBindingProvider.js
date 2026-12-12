@@ -21,7 +21,7 @@ export class ScriptTaskBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const scriptTask = ensureExtension(element, 'kunpeng:Script', bpmnFactory);
+    const scriptTask = ensureExtension(element, 'orcheng:Script', bpmnFactory);
 
     scriptTask.set(propertyName, value);
   }

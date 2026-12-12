@@ -1,7 +1,7 @@
 {
-  "name": "@kunpeng-io/bpmn-js-properties-panel",
-  "version": "2026.11.13",
-  "description": "A simple properties panel for @kunpeng-io/bpmn-js",
+  "name": "@orcheng/bpmn-js-properties-panel",
+  "version": "2026.12.2",
+  "description": "A simple properties panel for @orcheng/bpmn-js",
   "files": [
     "dist"
   ],
@@ -33,7 +33,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@kunpeng-io/extract-process-variables": "workspace:*",
+    "@orcheng/extract-process-variables": "workspace:*",
     "array-move": "catalog:",
     "ids": "catalog:",
     "min-dash": "catalog:",
@@ -42,16 +42,16 @@
   "devDependencies": {
     "@babel/core": "catalog:",
     "@babel/plugin-transform-react-jsx": "catalog:",
-    "@kunpeng-io/bpmn-js": "workspace:*",
-    "@kunpeng-io/properties-panel": "workspace:*",
+    "@orcheng/bpmn-js": "workspace:*",
+    "@orcheng/properties-panel": "workspace:*",
     "rimraf": "catalog:",
     "vite": "catalog:",
     "vite-plugin-babel": "catalog:"
   },
   "peerDependencies": {
     "diagram-js": "*",
-    "@kunpeng-io/properties-panel": "*",
-    "@kunpeng-io/bpmn-js": "*"
+    "@orcheng/properties-panel": "*",
+    "@orcheng/bpmn-js": "*"
   },
   "publishConfig": {
     "access": "public",

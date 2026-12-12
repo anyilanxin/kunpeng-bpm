@@ -15,7 +15,7 @@ import {
   query as domQuery
 } from 'min-dom';
 
-import { getBusinessObject } from '@kunpeng/dmn-js-shared/lib/util/ModelUtil';
+import { getBusinessObject } from '@orcheng/dmn-js-shared/lib/util/ModelUtil';
 
 import DmnPropertiesPanel from 'src/render';
 

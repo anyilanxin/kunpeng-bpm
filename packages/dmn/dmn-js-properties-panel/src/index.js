@@ -1,8 +1,8 @@
 export { default as DmnPropertiesPanelModule } from './render';
 export { default as DmnPropertiesProviderModule } from './provider/dmn';
-export { default as KunpengPropertiesProviderModule } from './provider/kunpeng';
+export { default as OrchengPropertiesProviderModule } from './provider/orcheng';
 
-export { TooltipProvider as KunpengTooltipProvider } from './contextProvider';
+export { TooltipProvider as OrchengTooltipProvider } from './contextProvider';
 
 // hooks
 export { useService } from './hooks';

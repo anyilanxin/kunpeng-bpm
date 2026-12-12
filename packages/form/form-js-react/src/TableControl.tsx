@@ -26,7 +26,7 @@
  */
 import { Button, Form, Table } from 'antd';
 import type { TableProps } from 'antd';
-import type { FieldValue, FormData, FormEngine, TableField as TableFieldType } from '@kunpeng-io/form-js';
+import type { FieldValue, FormData, FormEngine, TableField as TableFieldType } from '@orcheng/form-js';
 import FieldControl from './FieldControl';
 
 interface TableControlProps {

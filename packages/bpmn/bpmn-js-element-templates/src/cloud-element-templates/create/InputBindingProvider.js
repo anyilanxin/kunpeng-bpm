@@ -20,7 +20,7 @@ export default class InputBindingProvider {
 
     const value = getDefaultValue(property);
 
-    const ioMapping = ensureExtension(element, 'kunpeng:IoMapping', bpmnFactory);
+    const ioMapping = ensureExtension(element, 'orcheng:IoMapping', bpmnFactory);
 
     if (!shouldUpdate(value, property)) {
       return;

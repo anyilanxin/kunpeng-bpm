@@ -1,6 +1,6 @@
 {
-  "name": "@kunpeng-io/form-js-vue",
-  "version": "2026.10.3",
+  "name": "@orcheng/form-js-vue",
+  "version": "2026.12.2",
   "description": "form-js Vue 3 渲染器——消费统一设计协议，element-plus 直绑，FormEngine 为校验单一事实源",
   "license": "GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0",
   "type": "module",
@@ -26,7 +26,7 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@kunpeng-io/form-js": "workspace:*"
+    "@orcheng/form-js": "workspace:*"
   },
   "peerDependencies": {
     "vue": "^3.5.0",

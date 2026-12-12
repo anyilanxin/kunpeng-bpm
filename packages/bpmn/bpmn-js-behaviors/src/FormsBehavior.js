@@ -4,7 +4,7 @@ import CommandInterceptor from 'diagram-js/lib/command/CommandInterceptor.js';
 
 import { createElement } from './util/ElementUtil.js';
 
-import { is } from '@kunpeng-io/bpmn-js';
+import { is } from '@orcheng/bpmn-js';
 
 import {
   createUserTaskFormId,
@@ -18,7 +18,7 @@ import {
 
 
 /**
- * Kunpeng BPMN specific forms behavior.
+ * Orcheng BPMN specific forms behavior.
  */
 export default class FormsBehavior extends CommandInterceptor {
   constructor(bpmnFactory, elementRegistry, eventBus, modeling) {
@@ -43,7 +43,7 @@ export default class FormsBehavior extends CommandInterceptor {
     }
 
     /**
-     * Remove kunpeng:UserTaskForm on user task removed.
+     * Remove orcheng:UserTaskForm on user task removed.
      * （新内核删除走 elements.delete 批量命令：preExecute 时语义树 parent 链完好，
      * oldParent 语境由 elements 数组 + getRootElement 爬链替代）
      */
@@ -69,8 +69,8 @@ export default class FormsBehavior extends CommandInterceptor {
 
 
     /**
-     * Create and reference new kunpeng:UserTaskForm when user task is created
-     * that references existing kunpeng:UserTaskForm that is already referenced by
+     * Create and reference new orcheng:UserTaskForm when user task is created
+     * that references existing orcheng:UserTaskForm that is already referenced by
      * existing user task.
      */
     this.postExecute('shape.create', function(context) {
@@ -126,7 +126,7 @@ export default class FormsBehavior extends CommandInterceptor {
       // (2) create new user task form
       const userTaskFormId = createUserTaskFormId();
 
-      const userTaskForm = createElement('kunpeng:UserTaskForm', {
+      const userTaskForm = createElement('orcheng:UserTaskForm', {
         id: userTaskFormId,
         body: oldUserTaskForm.get('body')
       }, extensionElements, bpmnFactory);
@@ -148,14 +148,14 @@ export default class FormsBehavior extends CommandInterceptor {
     /**
      * Ensure that a user task only has one of the following:
      *
-     * 1. kunpeng:FormDefinition with kunpeng:formId (linked Camunda form)
-     * 2. kunpeng:FormDefinition with kunpeng:formKey in the format of camunda-forms:bpmn:UserTaskForm_1 (embedded Camunda form)
-     * 3. kunpeng:FormDefinition with kunpeng:formKey (custom form)
-     * 4. kunpeng:FormDefinition with kunpeng:externalReference (external form)
+     * 1. orcheng:FormDefinition with orcheng:formId (linked Camunda form)
+     * 2. orcheng:FormDefinition with orcheng:formKey in the format of camunda-forms:bpmn:UserTaskForm_1 (embedded Camunda form)
+     * 3. orcheng:FormDefinition with orcheng:formKey (custom form)
+     * 4. orcheng:FormDefinition with orcheng:externalReference (external form)
      *
      * Furthermore, ensure that:
      *
-     * 1. kunpeng:bindingType only exists if kunpeng:formId is set (linked Camunda form)
+     * 1. orcheng:bindingType only exists if orcheng:formId is set (linked Camunda form)
      */
     this.preExecute('element.updateModdleProperties', function(context) {
       const {
@@ -163,7 +163,7 @@ export default class FormsBehavior extends CommandInterceptor {
         properties
       } = context;
 
-      if (is(moddleElement, 'kunpeng:FormDefinition')) {
+      if (is(moddleElement, 'orcheng:FormDefinition')) {
         if ('formId' in properties) {
           properties.formKey = undefined;
           properties.externalReference = undefined;
@@ -196,7 +196,7 @@ export default class FormsBehavior extends CommandInterceptor {
         oldProperties
       } = context;
 
-      if (is(moddleElement, 'kunpeng:FormDefinition')) {
+      if (is(moddleElement, 'orcheng:FormDefinition')) {
         const formKey = moddleElement.get('formKey');
 
         if (!formKey || !isUserTaskFormKey(formKey)) {
@@ -206,8 +206,8 @@ export default class FormsBehavior extends CommandInterceptor {
             removeUserTaskForm(element, getRootElement(element), userTaskForm);
           }
         }
-      } else if (isExtensionElementRemoved(context, 'kunpeng:FormDefinition')) {
-        const formDefinition = oldProperties.values.find(value => is(value, 'kunpeng:FormDefinition'));
+      } else if (isExtensionElementRemoved(context, 'orcheng:FormDefinition')) {
+        const formDefinition = oldProperties.values.find(value => is(value, 'orcheng:FormDefinition'));
 
         const userTaskForm = getUserTaskForm(element, { formKey: formDefinition.get('formKey') });
 
@@ -223,13 +223,13 @@ export default class FormsBehavior extends CommandInterceptor {
       }
     }, true);
 
-    this._registerKunpengUserTaskSupport();
+    this._registerOrchengUserTaskSupport();
   }
 
-  _registerKunpengUserTaskSupport() {
+  _registerOrchengUserTaskSupport() {
 
     /**
-     * Handle `formKey` for user tasks（引擎只有一种用户任务，kunpeng:userTask 标记已拔除）.
+     * Handle `formKey` for user tasks（引擎只有一种用户任务，orcheng:userTask 标记已拔除）.
      * 1. Remove if embedded form is used.
      * 2. Convert to externalReference if custom form key.
      */
