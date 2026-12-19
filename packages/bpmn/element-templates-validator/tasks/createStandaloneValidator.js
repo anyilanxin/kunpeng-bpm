@@ -16,9 +16,13 @@ export function createStandaloneOrchengValidator() {
     // ignore; directory may already exist
   }
 
-  // ajv standalone 产出为 CJS；追加同名 ESM 导出，别名目标才能被当作混合模块解析
+  // ajv standalone 产出为 CJS；在 type:module 包内剥离 module.exports 并改为纯 ESM 导出，
+  // 避免 rolldown 将裸 module.exports 混入 ESM 产物导致浏览器报 module is not defined
   const m = /module\.exports = (\w+);/.exec(code);
-  writeFile(filePath, m ? code + "\nexport default " + m[1] + ";\n" : code);
+  const esmCode = m
+    ? code.replace(/module\.exports(?:\.default)? = \w+;/g, '') + "\nexport default " + m[1] + ";\n"
+    : code;
+  writeFile(filePath, esmCode);
 
   return filePath;
 }

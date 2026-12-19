@@ -1,0 +1,41 @@
+{
+  "name": "@orcheng/element-template-editor",
+  "version": "2026.12.5",
+  "description": "连接器模版 JSON 编辑器（Monaco）：JSON Schema 校验/结构补全、右键格式化、orcheng 绑定类型片段补全、粘贴图片写入 icon.contents（源自 element-template-playground 编辑体验）",
+  "license": "GPL-2.0-only WITH CLASSPATH-EXCEPTION-2.0",
+  "type": "module",
+  "main": "./dist/element-template-editor.es.js",
+  "module": "./dist/element-template-editor.es.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/element-template-editor.es.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "licenses"
+  ],
+  "scripts": {
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "clean": "rimraf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "monaco-editor": ">= 0.46"
+  },
+  "devDependencies": {
+    "@orcheng/element-templates-json-schema": "workspace:*",
+    "monaco-editor": "catalog:",
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

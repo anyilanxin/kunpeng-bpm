@@ -1,0 +1,43 @@
+{
+  "name": "@orcheng/element-template-chooser",
+  "version": "2026.12.4",
+  "description": "连接器模版选择器：属性面板「选择模版」弹层（基于 @bpmn-io/element-template-chooser@3.0.0 (MIT) 自维护，适配 @orcheng/bpmn-js：getBusinessObject 内核导出、orcheng:modelerTemplate 属性名）",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/element-template-chooser.es.js",
+  "module": "./dist/element-template-chooser.es.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/element-template-chooser.es.js"
+    },
+    "./styles": "./assets/element-template-chooser.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "assets",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build --config vite.lib.config.ts",
+    "clean": "rimraf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@orcheng/bpmn-js": "*",
+    "diagram-js": ">= 11.9"
+  },
+  "devDependencies": {
+    "@orcheng/bpmn-js": "workspace:*",
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

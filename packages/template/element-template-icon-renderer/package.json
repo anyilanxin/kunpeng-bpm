@@ -1,0 +1,45 @@
+{
+  "name": "@orcheng/element-template-icon-renderer",
+  "version": "2026.12.3",
+  "description": "BPMN 元素模版图标渲染器：基于 @bpmn-io/element-template-icon-renderer@1.0.1 (MIT) 自维护，适配 @orcheng/bpmn-js 渲染内核与 append/拖拽预览（模版自定义图标替代默认任务字形）",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/element-template-icon-renderer.es.js",
+  "module": "./dist/element-template-icon-renderer.es.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/element-template-icon-renderer.es.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build --config vite.lib.config.ts",
+    "clean": "rimraf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "inherits-browser": "catalog:",
+    "tiny-svg": "catalog:"
+  },
+  "peerDependencies": {
+    "@orcheng/bpmn-js": "*",
+    "diagram-js": ">= 11.9"
+  },
+  "devDependencies": {
+    "@orcheng/bpmn-js": "workspace:*",
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

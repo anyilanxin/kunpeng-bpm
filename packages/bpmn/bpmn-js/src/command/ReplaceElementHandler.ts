@@ -128,6 +128,37 @@ export class ReplaceElementHandler implements CommandHandler {
       newBo.triggeredByEvent = true;
     }
 
+    // 其余描述符属性整体迁移（对齐经典 bpmn-js 替换语义）：模版元数据
+    // （orcheng:modelerTemplate / modelerTemplateVersion / modelerTemplateIcon）
+    // 在替换前已写入旧 bo，白名单之外的属性若不带入新 bo，模版插件元数据
+    // 随替换丢失——属性面板将不再识别为已应用模版、图标也不再渲染。
+    // 排除：白名单已迁移项、eventDefinitions（applyEventSymbol 重建）、
+    // extensionElements（扩展元素 $parent 指向旧 bo，由后续模版更新流程重建）、
+    // default（网关默认流出线，语义随形态变化不迁移，同经典 moddleCopy 排除表）
+    for (const property of (oldBo.$descriptor?.properties ?? []) as any[]) {
+      const name: string = property.name;
+      if (
+        name === 'id' ||
+        name === 'name' ||
+        name === 'incoming' ||
+        name === 'outgoing' ||
+        name === 'dataInputAssociations' ||
+        name === 'dataOutputAssociations' ||
+        name === 'flowElements' ||
+        name === 'laneSets' ||
+        name === 'attachedToRef' ||
+        name === 'loopCharacteristics' ||
+        name === 'eventDefinitions' ||
+        name === 'extensionElements' ||
+        name === 'default'
+      ) {
+        continue;
+      }
+      const value = oldBo.get(name);
+      if (value === undefined) continue;
+      newBo.set(name, value);
+    }
+
     // 全树引用置换 + 画布元素回挂
     swapReferences(this.state.definitions, oldBo, newBo);
     element.businessObject = newBo;
